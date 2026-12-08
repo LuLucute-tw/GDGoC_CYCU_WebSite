@@ -1,6 +1,7 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./game/home.css";
+@import "./game/scene.css";
 @import "../../style.css";
 @import "./effects.css";
 @import "./site.css";
