@@ -1,17 +1,9 @@
+/* --site-* and --gdg-* tokens live in tokens.css (promoted to :root, values unchanged). */
 .club-site {
-  --site-bg: #070a12;
-  --site-panel: #0d1220;
-  --site-ink: #f5f7ff;
-  --site-muted: #9ba6bd;
-  --site-line: rgba(255, 255, 255, 0.11);
-  --gdg-blue: #4285f4;
-  --gdg-red: #ea4335;
-  --gdg-yellow: #fbbc04;
-  --gdg-green: #34a853;
   min-height: 100vh;
   color: var(--site-ink);
   background: var(--site-bg);
-  font-family: Inter, "Noto Sans TC", sans-serif;
+  font-family: var(--body);
 }
 
 .club-site a { color: inherit; text-decoration: none; }
@@ -21,7 +13,7 @@
 
 .club-header {
   position: sticky;
-  z-index: 100;
+  z-index: var(--z-site-header);
   top: 0;
   height: 72px;
   padding: 0 max(24px, calc((100vw - 1180px) / 2));
@@ -38,7 +30,7 @@
 .club-logo { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 0 1px #ffffff80); }
 .club-brand__mark { width: 58px; height: auto; flex: 0 0 auto; }
 .community-orbit__core .club-logo { width: 90%; }
-.activity-recap { margin: 52px 0 0; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; background: #10151b; color: #f5f7ff; overflow: hidden; }
+.activity-recap { margin: 52px 0 0; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; background: #10151b; color: var(--site-ink); overflow: hidden; }
 .activity-recap img { display: block; width: 100%; height: auto; }
 .activity-recap figcaption { padding: clamp(24px, 4vw, 48px); }
 .activity-recap figcaption span { color: #a3c6ff; font: .65rem var(--mono); letter-spacing: .1em; }
@@ -51,10 +43,10 @@
 .header-game-button, .primary-action {
   border: 0;
   background: #f4f7ff;
-  color: #070a12 !important;
+  color: var(--site-bg) !important;
   font-weight: 800;
   cursor: pointer;
-  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+  transition: transform .25s var(--spring-smooth), box-shadow .25s ease;
 }
 .header-game-button { padding: 11px 15px; font: 700 .68rem var(--mono); letter-spacing: .08em; }
 .header-game-button span { margin-left: 8px; }
@@ -148,7 +140,7 @@
 .calendar-link-arrow { position: absolute; right: 7px; bottom: 6px; color: #a3c6ff; }
 .calendar-event-link { display: block; font-size: .6rem; overflow-wrap: anywhere; }
 .event-registration { display: inline-block; margin-top: 12px; color: #a3c6ff !important; border-bottom: 1px solid currentColor; font-size: .75rem; padding: 4px 0; }
-.agenda-item .event-tentative { display: inline-block; margin-left: 8px; padding: 3px 6px; color: #fbbc04; border: 1px solid #fbbc0460; font-size: .65rem; }
+.agenda-item .event-tentative { display: inline-block; margin-left: 8px; padding: 3px 6px; color: var(--gdg-yellow); border: 1px solid #fbbc0460; font-size: .65rem; }
 .calendar-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); border: 1px solid var(--site-line); }
 .calendar-panel { padding: 32px; border-right: 1px solid var(--site-line); }.calendar-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; text-align: center; }
 .calendar-toolbar button { width: 42px; height: 42px; border: 1px solid var(--site-line); background: transparent; cursor: pointer; transition: background .2s ease; }.calendar-toolbar button:hover { background: rgba(255,255,255,.08); }
@@ -157,7 +149,7 @@
 .calendar-grid { transition: opacity .2s ease; }.calendar-grid.is-loading { opacity: .35; }.calendar-day { position: relative; min-height: 74px; padding: 10px; border-top: 1px solid var(--site-line); border-right: 1px solid var(--site-line); color: #70798b; }
 .calendar-day:nth-child(7n) { border-right: 0; }.calendar-day b { font: 500 .7rem var(--mono); }.calendar-day.has-event { color: white; background: rgba(255,255,255,.025); }.calendar-day.is-today { outline: 1px solid #7eb0ff; outline-offset: -1px; background: rgba(66,133,244,.12); }.calendar-day.is-today b { color: #9fc5ff; }
 .event-dot { display: inline-block; width: 6px; height: 6px; margin: 28px 3px 0 0; border-radius: 50%; background: var(--gdg-blue); }.event-dot--activity { background: var(--gdg-yellow); }.event-dot--course { background: var(--gdg-green); }.event-dot--meeting { background: var(--gdg-red); }.event-dot--holiday { background: #8b93a4; }
-.calendar-agenda { min-height: 480px; padding: 32px; background: #0d1220; }.agenda-label { display: flex; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--site-line); color: #7d879b; font: .58rem var(--mono); }.agenda-label strong { color: white; }
+.calendar-agenda { min-height: 480px; padding: 32px; background: var(--site-panel); }.agenda-label { display: flex; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--site-line); color: #7d879b; font: .58rem var(--mono); }.agenda-label strong { color: white; }
 .agenda-item { display: grid; grid-template-columns: 48px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--site-line); }.agenda-item time { color: #9fc5ff; font: 700 .67rem var(--mono); }.agenda-item span { color: #707a8c; font: .52rem var(--mono); letter-spacing: .12em; }.agenda-item h4 { margin: 5px 0 6px; font-size: .98rem; }.agenda-item p, .agenda-item small { display: block; margin: 0; color: #a0a9ba; font-size: .72rem; line-height: 1.55; }.agenda-item small { margin-top: 7px; color: #6f788a; }.agenda-state { color: #707a8c; font: .65rem var(--mono); margin-top: 30px; }
 
 .vision-section { color: #10141b; background: #f1f2ed; }.vision-section .section-heading > span { color: #245bb7; }
@@ -165,9 +157,9 @@
 .vision-terminal { color: #dbe8ff; background: #0c111d; box-shadow: 20px 22px 0 #d9ddd6; }.vision-terminal__bar { height: 42px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.1); }.vision-terminal__bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--gdg-red); }.vision-terminal__bar i:nth-child(2){background:var(--gdg-yellow)}.vision-terminal__bar i:nth-child(3){background:var(--gdg-green)}.vision-terminal__bar span { margin-left: 8px; color: #69758a; font: .58rem var(--mono); }
 .vision-terminal pre { margin: 0; padding: 36px; font: .85rem/1.9 var(--mono); }.vision-terminal code span { color: #72e29a; }
 .social-row { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 90px; border-top: 1px solid #cbd0d7; border-left: 1px solid #cbd0d7; }.social-row a { display: flex; justify-content: space-between; padding: 20px; border-right: 1px solid #cbd0d7; border-bottom: 1px solid #cbd0d7; font-size: .72rem; transition: background .2s ease; }.social-row a:hover { background: white; }
-.club-footer { padding: 34px 0; border-top: 1px solid var(--site-line); background: #070a12; }.club-footer .club-shell { display: flex; justify-content: space-between; align-items: center; }.club-footer strong, .club-footer span { display: block; }.club-footer strong { font-size: .78rem; }.club-footer span, .club-footer p { color: #626b7c; font: .56rem var(--mono); letter-spacing: .08em; }
+.club-footer { padding: 34px 0; border-top: 1px solid var(--site-line); background: var(--site-bg); }.club-footer .club-shell { display: flex; justify-content: space-between; align-items: center; }.club-footer strong, .club-footer span { display: block; }.club-footer strong { font-size: .78rem; }.club-footer span, .club-footer p { color: #626b7c; font: .56rem var(--mono); letter-spacing: .08em; }
 
-.game-experience { position: relative; min-height: 100vh; }.game-exit { position: fixed; z-index: 1000; top: 18px; left: 18px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.22); color: white; background: rgba(7,10,18,.72); backdrop-filter: blur(10px); cursor: pointer; font: 600 .62rem var(--mono); letter-spacing: .08em; }
+.game-experience { position: relative; min-height: 100vh; }.game-exit { position: fixed; z-index: var(--z-game-exit); top: 18px; left: 18px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.22); color: white; background: rgba(7,10,18,.72); backdrop-filter: blur(10px); cursor: pointer; font: 600 .62rem var(--mono); letter-spacing: .08em; }
 
 @keyframes site-spin { to { transform: rotate(360deg); } }
 @keyframes site-float { 50% { transform: translate3d(0, 28px, 0) scale(1.08); } }

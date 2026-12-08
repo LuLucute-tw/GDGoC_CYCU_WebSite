@@ -1,0 +1,73 @@
+/* =========================================================
+   DESIGN TOKENS — single source of truth (refactor Phase 1)
+   Imported first by src/styles/index.css. Values are unchanged from the
+   original definitions; this file only centralises them.
+   ========================================================= */
+
+:root {
+  /* ---- Game palette (moved from style.css) ---- */
+  --bg: #080b16; /* index.html <meta name="theme-color"> repeats this value; HTML cannot read CSS variables. */
+  --bg-soft: #0d1222;
+  --panel: rgba(15, 21, 39, 0.78);
+  --panel-solid: #10172a;
+
+  /* 主頁面與遊戲頁面共用色系 */
+  --primary: #8b7cff;
+  --primary-bright: #b5adff;
+  --secondary: #63d8ff;
+  --accent: #cf9cff;
+
+  --text: #f4f5ff;
+  --muted: #9da5c0;
+  --line: rgba(173, 181, 255, 0.22);
+
+  --danger: #ff6f91;
+  --success: #79e8bd;
+
+  /* ---- Club site palette (promoted from the .club-site scope in site.css) ---- */
+  --site-bg: #070a12;
+  --site-panel: #0d1220;
+  --site-ink: #f5f7ff;
+  --site-muted: #9ba6bd;
+  --site-line: rgba(255, 255, 255, 0.11);
+
+  /* ---- Google brand colours (promoted from the .club-site scope in site.css) ---- */
+  --gdg-blue: #4285f4;
+  --gdg-red: #ea4335;
+  --gdg-yellow: #fbbc04;
+  --gdg-green: #34a853;
+
+  /* ---- Typography (moved from style.css) ---- */
+  --mono: "JetBrains Mono", monospace;
+  --display: "Orbitron", sans-serif;
+  --body: "Inter", "Noto Sans TC", sans-serif; /* Noto Sans TC is not loaded by index.html; falls back to system fonts. */
+
+  /* ---- Motion (moved from effects.css) ---- */
+  --spring-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring-bouncy: cubic-bezier(0.16, 1.35, 0.3, 1);
+  --glow-primary: rgba(139, 124, 255, 0.3);
+  --glow-secondary: rgba(99, 216, 255, 0.24);
+
+  /* ---- Page-level stacking layers ----
+     Small local values (-1 … 10) that only lift content above a component's own
+     decorative layers stay as literals next to their component. */
+  --z-ui-controls: 50;     /* .ui-controls (MOTION / SOUND) */
+  --z-site-header: 100;    /* sticky .club-header */
+  --z-boot-overlay: 500;   /* .game-experience--completing during the boot handoff */
+  --z-boot-controls: 700;  /* .ui-controls raised above the boot overlay */
+  --z-game-exit: 1000;     /* ← BACK TO CLUB */
+}
+
+/* ---- Reference only (not tokens) ----
+   Breakpoints in use — CSS custom properties cannot be used in media queries,
+   so new rules should pick from this set:
+     max-width: 430px | 600px | 720px | 900px | 1000px;  max-height: 600px
+
+   Near-duplicate values left untouched in Phase 1 (merging would change pixels;
+   see refactor-risks.md R7):
+     --muted #9da5c0  ≈ --site-muted #9ba6bd
+     light blue: #7eb0ff, #a3c6ff, #9fc5ff, #a9c9ff
+     near-black: #070a12, #080b16, #080c14, #080b13, #080808
+     tokens with no consumers yet: --bg-soft, --panel, --panel-solid, --accent, --line, --glow-secondary
+     (removal is a Phase 2 decision)
+*/

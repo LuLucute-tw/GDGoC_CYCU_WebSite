@@ -4,9 +4,9 @@
   --boot-origin-x: 50%;
   --boot-origin-y: 40%;
 }
-.club-site-stage { min-height: 100svh; background: #070a12; }
+.club-site-stage { min-height: 100svh; background: var(--site-bg); }
 .club-site-stage--entered :is(.club-header,.club-hero__copy,.club-hero__visual,.community-stats) { animation: none; }
-.app-shell:has(.boot-completion) .ui-controls { z-index: 700; top: 16px; bottom: auto; }
+.app-shell:has(.boot-completion) .ui-controls { z-index: var(--z-boot-controls); top: 16px; bottom: auto; }
 .club-site-stage--preparing,
 .club-site-stage--revealing {
   position: fixed;
@@ -47,7 +47,7 @@
 .club-site-stage--revealing .community-stats {
   animation: linux-stats-arrive 850ms cubic-bezier(.16,1,.3,1) 400ms both;
 }
-.game-experience--completing { position: fixed; inset: 0; z-index: 500; overflow: hidden; }
+.game-experience--completing { position: fixed; inset: 0; z-index: var(--z-boot-overlay); overflow: hidden; }
 .game-experience--completing .game-scene { animation: none; }
 .boot-completion { position: fixed; inset: 0; color: #d5d7d8; font-family: var(--mono); isolation: isolate; }
 .boot-blackout { position: absolute; inset: 0; background: #080808; z-index: -1; }

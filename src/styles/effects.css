@@ -1,10 +1,4 @@
-/* Modern interaction layer. The legacy visual tokens remain the shared source of truth. */
-:root {
-  --spring-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --spring-bouncy: cubic-bezier(0.16, 1.35, 0.3, 1);
-  --glow-primary: rgba(139, 124, 255, 0.3);
-  --glow-secondary: rgba(99, 216, 255, 0.24);
-}
+/* Modern interaction layer. Tokens (including --spring-* and --glow-*) live in tokens.css. */
 
 .home-page,
 .game-page {
@@ -143,7 +137,7 @@
 
 .ui-controls {
   position: fixed;
-  z-index: 50;
+  z-index: var(--z-ui-controls);
   right: clamp(14px, 2vw, 28px);
   bottom: clamp(14px, 2vw, 28px);
   display: flex;
