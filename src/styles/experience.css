@@ -34,7 +34,3 @@
   .club-header nav a { white-space: nowrap; flex: 0 0 auto; }
   .club-section { scroll-margin-top: 125px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="full"]) :is(.club-site *, .club-site *::before, .club-site *::after, .game-scene, .terminal-cursor) { animation: none !important; transition: none !important; }
-}
-html[data-motion="reduced"] .game-scene, html[data-motion="reduced"] .terminal-cursor { animation: none; }

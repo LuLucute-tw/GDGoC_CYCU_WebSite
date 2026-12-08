@@ -183,7 +183,3 @@
 @media (max-width: 430px) {
   .club-hero h1 { font-size: 3rem; }.club-eyebrow { font-size: .52rem; }.club-hero__actions { align-items: stretch; flex-direction: column; gap: 10px; }.secondary-action { width: max-content; }.community-stats div { min-width: 62px; }.officer-grid { grid-template-columns: 1fr; }.activity-card__body p { font-size: .86rem; }.course-card { grid-template-columns: 48px 1fr; padding: 24px 20px; }.course-card__code { width: 42px; height: 42px; }.calendar-day { min-height: 48px; }.calendar-day b { font-size: .6rem; }.event-dot { width: 5px; height: 5px; margin-top: 12px; }.vision-terminal pre { padding: 24px; font-size: .7rem; }
 }
-
-html[data-motion="reduced"] .club-site *,
-html[data-motion="reduced"] .club-site *::before,
-html[data-motion="reduced"] .club-site *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .001ms !important; }

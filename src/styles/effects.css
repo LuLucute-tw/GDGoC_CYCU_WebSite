@@ -291,22 +291,3 @@
   0%, 100% { opacity: 0.65; transform: rotate(0deg) scale(0.9); }
   50% { opacity: 1; transform: rotate(90deg) scale(1.15); }
 }
-
-html[data-motion="reduced"] .home-page,
-html[data-motion="reduced"] .game-page,
-html[data-motion="reduced"] .site-header,
-html[data-motion="reduced"] .game-topbar,
-html[data-motion="reduced"] .hero-copy,
-html[data-motion="reduced"] .story-panel,
-html[data-motion="reduced"] .module-dialogue,
-html[data-motion="reduced"] .glass-card,
-html[data-motion="reduced"] .feedback-panel,
-html[data-motion="reduced"] .restore-core,
-html[data-motion="reduced"] .project-card,
-html[data-motion="reduced"] .orbit-core,
-html[data-motion="reduced"] .feedback-icon,
-html[data-motion="reduced"] .restore-icon,
-html[data-motion="reduced"] .sound-toggle__waves i,
-html[data-motion="reduced"] .motion-toggle__glyph {
-  animation: none !important;
-}

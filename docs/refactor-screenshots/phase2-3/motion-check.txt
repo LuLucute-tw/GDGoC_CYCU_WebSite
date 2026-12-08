@@ -1,0 +1,16 @@
+Phase 2.3 extra check: computed motion properties, MOTION on and off.
+In-app browser, http://localhost:4173, desktop pane.
+  before: index-CtWekCHx.css (commit af7f9d9)   after: index-xgT54Qp7.css (this commit)
+Scenes: club site (.club-site *, .ui-controls *: 418 elements) and game home (.app-shell *: 48 elements),
+each with MOTION on and off. Per element: animation-name/duration/delay/iteration-count/fill-mode/
+play-state/timing-function, transition-property/duration/delay, scroll-behavior, clip-path, opacity,
+transform, plus the animation/transition longhands of ::before and ::after.
+14,912 values compared; same element list in every scene.
+  animation-*, transition-*, scroll-behavior, clip-path, ::before/::after: 0 differences
+  opacity/transform with MOTION on: 29 differences, all on elements with running animations
+    (hero aurora, orbit rings, motion/sound glyphs, game-scene entrance), i.e. sampled at different
+    moments of the same animation
+  opacity with MOTION off: 1 difference, .calendar-grid 0.35 vs 1 = the .is-loading state caught
+    mid-fetch; re-sampled after load and during a month switch: 1
+Not checked separately: the OS prefers-reduced-motion media query (not emulated); its rule text and
+its order relative to the site rule are unchanged.

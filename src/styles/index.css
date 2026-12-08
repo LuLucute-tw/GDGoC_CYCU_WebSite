@@ -4,6 +4,7 @@
 @import "./site.css";
 @import "./experience.css";
 @import "./boot-completion.css";
+@import "./reduced-motion.css";
 
 .hero h1,
 .hero p,

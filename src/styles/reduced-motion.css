@@ -1,0 +1,58 @@
+/* =========================================================
+   REDUCED MOTION — every rule driven by the MOTION toggle
+   (html[data-motion], set by src/motion/MotionUIProvider.tsx) or by the
+   OS prefers-reduced-motion setting, collected from five places in Phase 2.
+   Imported last by src/styles/index.css.
+
+   Selectors, values and relative order are unchanged. Order matters where two
+   !important rules have equal specificity:
+   - section 2 must come after effects.css (.sound-toggle__waves i:nth-child
+     animation-delay !important) so animation: none still resets the delay;
+   - section 3 (site) must come before section 4 (OS preference), which wins
+     over it for .club-site descendants.
+
+   Not here: the boot handoff's reduced mode in boot-completion.css
+   (.app-shell[data-boot-motion] / .boot-completion--low-motion). It is part of
+   the boot sequence (refactor-risks.md R1) and stays with it.
+   ========================================================= */
+
+/* 1. Global fallback (from style.css) */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* 2. Game screens and UI controls: no entrance or idle animations (from effects.css) */
+html[data-motion="reduced"] .home-page,
+html[data-motion="reduced"] .game-page,
+html[data-motion="reduced"] .site-header,
+html[data-motion="reduced"] .game-topbar,
+html[data-motion="reduced"] .hero-copy,
+html[data-motion="reduced"] .story-panel,
+html[data-motion="reduced"] .module-dialogue,
+html[data-motion="reduced"] .glass-card,
+html[data-motion="reduced"] .feedback-panel,
+html[data-motion="reduced"] .restore-core,
+html[data-motion="reduced"] .project-card,
+html[data-motion="reduced"] .orbit-core,
+html[data-motion="reduced"] .feedback-icon,
+html[data-motion="reduced"] .restore-icon,
+html[data-motion="reduced"] .sound-toggle__waves i,
+html[data-motion="reduced"] .motion-toggle__glyph {
+  animation: none !important;
+}
+
+/* 3. Club site (from site.css) */
+html[data-motion="reduced"] .club-site *,
+html[data-motion="reduced"] .club-site *::before,
+html[data-motion="reduced"] .club-site *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .001ms !important; }
+
+/* 4. OS preference, unless the visitor turned MOTION on; 5. game scene / cursor (from experience.css) */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) :is(.club-site *, .club-site *::before, .club-site *::after, .game-scene, .terminal-cursor) { animation: none !important; transition: none !important; }
+}
+html[data-motion="reduced"] .game-scene, html[data-motion="reduced"] .terminal-cursor { animation: none; }
