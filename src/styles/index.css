@@ -9,6 +9,7 @@
 @import "./game/module.css";
 @import "./game/buttons.css";
 @import "./game/quiz.css";
+@import "./game/feedback.css";
 @import "../../style.css";
 @import "./effects.css";
 @import "./site.css";
