@@ -9,6 +9,7 @@ import { readGameCompleted } from "../lib/storage";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { HANDOFF_DURATION_MS } from "../features/ending/boot-sequence";
 import { EndingScreen } from "../features/ending/components/EndingScreen";
+import { Button } from "../components/ui/Button";
 
 export function App() {
   return <MotionUIProvider><AudioUIProvider><AppShell /></AudioUIProvider></MotionUIProvider>;
@@ -40,7 +41,7 @@ function AppShell() {
       <div className="club-site-surface"><ClubSite onPlay={start} onReady={() => setDesktopReady(true)} /></div>
     </div>}
     {gameOpen && <div className={`game-experience ${ending ? "game-experience--completing" : ""}`}>
-      {!ending && <button className="game-exit" onClick={complete}>← BACK TO CLUB</button>}
+      {!ending && <Button className="game-exit" onClick={complete}>← BACK TO CLUB</Button>}
       {preview ? <EndingScreen {...bootProps} /> : <Game onComplete={complete} onEnding={bootProps.onPrepare} onReveal={bootProps.onReveal} desktopReady={desktopReady} />}
     </div>}
     <div className="ui-controls"><MotionToggle /><SoundToggle /></div>

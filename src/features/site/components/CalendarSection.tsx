@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useMonthlyCalendar } from "../../../hooks/useMonthlyCalendar";
 import type { CalendarEvent } from "../../../types/calendar.types";
 import { SiteSection } from "../../../components/layout/SiteSection";
+import { Button } from "../../../components/ui/Button";
 
 const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as const;
 
@@ -27,7 +28,7 @@ export function CalendarSection() {
   const moveMonth = (offset: number) => setCursor(new Date(year, month - 1 + offset, 1));
   const isCurrentMonth = year === today.getFullYear() && month === today.getMonth() + 1;
 
-  return <SiteSection id="calendar" className="calendar-section" eyebrow="05 / CALENDAR" title="下一次，一起出現" description="一起安排下次見面。活動開放報名後，可點選日期前往活動頁；尚未公告的場次請留意社群更新。">{data?.notice && <p className="calendar-notice">{data.notice}</p>}<div className="calendar-layout"><div className="calendar-panel"><div className="calendar-toolbar"><button onClick={() => moveMonth(-1)} aria-label="上一個月">←</button><div><strong>{year}</strong><h3>{new Intl.DateTimeFormat("zh-TW", { month: "long" }).format(cursor)}</h3></div><button onClick={() => moveMonth(1)} aria-label="下一個月">→</button></div><div className="calendar-weekdays">{weekdays.map((day) => <span key={day}>{day}</span>)}</div><div className={`calendar-grid ${loading ? "is-loading" : ""}`}>{cells.map((day, index) => {
+  return <SiteSection id="calendar" className="calendar-section" eyebrow="05 / CALENDAR" title="下一次，一起出現" description="一起安排下次見面。活動開放報名後，可點選日期前往活動頁；尚未公告的場次請留意社群更新。">{data?.notice && <p className="calendar-notice">{data.notice}</p>}<div className="calendar-layout"><div className="calendar-panel"><div className="calendar-toolbar"><Button onClick={() => moveMonth(-1)} aria-label="上一個月">←</Button><div><strong>{year}</strong><h3>{new Intl.DateTimeFormat("zh-TW", { month: "long" }).format(cursor)}</h3></div><Button onClick={() => moveMonth(1)} aria-label="下一個月">→</Button></div><div className="calendar-weekdays">{weekdays.map((day) => <span key={day}>{day}</span>)}</div><div className={`calendar-grid ${loading ? "is-loading" : ""}`}>{cells.map((day, index) => {
     if (day === null) return <span className="calendar-day is-empty" key={`empty-${index}`} />;
     const key = dateKey(year, month, day);
     const events = eventsByDay.get(key) ?? [];

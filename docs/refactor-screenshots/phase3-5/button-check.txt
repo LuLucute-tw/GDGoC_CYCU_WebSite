@@ -1,0 +1,32 @@
+Phase 3.5 extra checks: Button extraction (structure only).
+before = index-BvRpFJSA.js (commit dbd8090) served on :4175, after = index-C03PktHA.js on :4173.
+
+1. Markup (jsdom, 13 states): identical except type="button" now present on all 19 buttons
+   (normalised comparison ignoring only that attribute and attribute order: identical).
+   No CSS selector uses [type], :default, :enabled, :disabled or [disabled].
+
+2. Sound: AudioScheduledSourceNode.prototype.start instrumented in the in-app browser; audio
+   unlocked with one real click on non-interactive text; MOTION off; synthetic pointerover
+   (pointerType mouse) + mouseover for hover, element.click() for click. Sources started:
+                                   before        after
+   term switch x2                  h1 c1 each    h1 c1 each
+   calendar prev/next              h1 c1 each    h1 c1 each
+   secondary-action / nav link     h1 c1 each    h1 c1 each
+   MOTION / SOUND toggles x4       h0 c0 each    h0 c0 each
+   PLAY GAME (header)              h1 c1         h1 c1
+   project card                    h1 c2         h1 c2
+   opening continue / skip         h0 c0 each    h0 c0 each
+   ACCEPT / OPEN MODULE / feedback h1 c1 each    h1 c1 each   (CyberButton)
+   answer option                   h1 c4         h1 c4
+   BACK TO CLUB x3                 h0 c0         h0 c0
+   hero primary-action             h1 c1         h1 c1
+   total (main pass)               30            30
+   -> no sound added, removed or duplicated; delegated club-site sounds still fire (clicks bubble).
+
+3. Focus: every probed button and link focusable (21/21 both builds). Opening continue button
+   focused through its ref when the terminal item finishes: MOTION off 32 ms vs 31 ms,
+   MOTION on 4566 ms vs 4589 ms. Real Tab x7 from the brand link lands on PLAY GAME in both,
+   :focus-visible outline "solid 3px rgb(66,133,244) offset 5px" in both.
+
+4. Disabled: no button in the app uses disabled; covered by src/components/ui/Button.test.tsx
+   (disabled button does not fire onClick), plus type default, ref, handler and bubbling tests.
