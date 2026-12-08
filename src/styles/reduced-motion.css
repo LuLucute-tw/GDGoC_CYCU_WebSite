@@ -50,6 +50,10 @@ html[data-motion="reduced"] .motion-toggle__glyph {
 html[data-motion="reduced"] .club-site *,
 html[data-motion="reduced"] .club-site *::before,
 html[data-motion="reduced"] .club-site *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .001ms !important; }
+/* Scroll-driven section entrances (experience.css, animation-timeline: view()):
+   a view() timeline ignores animation-duration, so shortening it above does not
+   stop them; remove the animation so the sections render in their final state. */
+html[data-motion="reduced"] :is(.club-section .section-heading, .about-grid, .course-card, .activity-card, .vision-grid) { animation: none !important; }
 
 /* 4. OS preference, unless the visitor turned MOTION on; 5. game scene / cursor (from experience.css) */
 @media (prefers-reduced-motion: reduce) {
