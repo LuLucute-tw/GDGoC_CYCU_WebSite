@@ -1,44 +1,4 @@
 /* =========================================================
-   HUD
-========================================================= */
-
-.hud-corner {
-  position: absolute;
-  width: 70px;
-  height: 70px;
-  z-index: 4;
-  opacity: 0.6;
-}
-
-.hud-tl {
-  top: 30px;
-  left: 30px;
-  border-top: 1px solid var(--primary);
-  border-left: 1px solid var(--primary);
-}
-
-.hud-tr {
-  top: 30px;
-  right: 30px;
-  border-top: 1px solid var(--primary);
-  border-right: 1px solid var(--primary);
-}
-
-.hud-bl {
-  bottom: 30px;
-  left: 30px;
-  border-bottom: 1px solid var(--primary);
-  border-left: 1px solid var(--primary);
-}
-
-.hud-br {
-  right: 30px;
-  bottom: 30px;
-  border-bottom: 1px solid var(--primary);
-  border-right: 1px solid var(--primary);
-}
-
-/* =========================================================
    OPENING
 ========================================================= */
 
