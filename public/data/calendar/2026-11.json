@@ -1,0 +1,39 @@
+{
+  "year": 2026,
+  "month": 11,
+  "notice": "本學期最新規劃，仍待教學組確認；詳細時間、地點與報名資訊以社團公告為準。",
+  "events": [
+    {
+      "id": "event-2026-11-04",
+      "date": "2026-11-04",
+      "title": "期中送宵",
+      "type": "activity",
+      "description": "一起補充能量，準備期中考。領取方式與時間另行公告。",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-11-11",
+      "date": "2026-11-11",
+      "title": "期中考試週",
+      "type": "holiday",
+      "description": "期中考試週，社課暫停。",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-11-18",
+      "date": "2026-11-18",
+      "title": "與社員開發",
+      "type": "project",
+      "description": "一起動手做專案，主題與形式待定。",
+      "status": "tentative"
+    },
+    {
+      "id": "event-2026-11-25",
+      "date": "2026-11-25",
+      "title": "Google 企業參訪",
+      "type": "activity",
+      "description": "走進企業、認識開發現場；時間、名額與報名方式以後續公告為準。",
+      "status": "planned"
+    }
+  ]
+}

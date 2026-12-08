@@ -1,0 +1,24 @@
+import { AboutSection } from "./AboutSection";
+import { ActivitiesSection } from "./ActivitiesSection";
+import { CalendarSection } from "./CalendarSection";
+import { ClubHero } from "./ClubHero";
+import { CoursesSection } from "./CoursesSection";
+import { MembersSection } from "./MembersSection";
+import { SiteFooter } from "./SiteFooter";
+import { SiteHeader } from "./SiteHeader";
+import { VisionSection } from "./VisionSection";
+import { ClubContentContext } from "../ClubContentContext";
+import { parseClubContent } from "../../../data/content-loader";
+import { useSheetResource } from "../../../hooks/useSheetResource";
+import { useContext, useEffect, useEffectEvent } from "react";
+import { AudioUIContext } from "../../../audio/audio.types";
+
+export function ClubSite({ onPlay, onReady }: { onPlay: () => void; onReady?: () => void }) {
+  const audio = useContext(AudioUIContext);
+  const { data, error, retry } = useSheetResource("club", parseClubContent);
+  const notifyReady = useEffectEvent(() => onReady?.());
+  // A recoverable error screen must also be reachable after the boot overlay.
+  useEffect(() => { if (data || error) notifyReady(); }, [data, error]);
+  if (!data) return <div className="content-loading" role="status"><span>GDG / CYCU</span><h1>{error ?? "正在連接社群…"}</h1>{error && <button onClick={retry}>重新載入</button>}</div>;
+  return <ClubContentContext value={data}><div className="club-site" onClick={event => { if (event.target instanceof Element && event.target.closest("button, a")) audio?.play("click"); }} onPointerOver={event => { if (event.pointerType === "mouse" && event.target instanceof Element && event.target.matches("button, a")) audio?.play("hover"); }}><SiteHeader onPlay={onPlay} /><main><ClubHero onPlay={onPlay} /><AboutSection /><MembersSection /><ActivitiesSection /><CoursesSection /><CalendarSection /><VisionSection /></main><SiteFooter /></div></ClubContentContext>;
+}

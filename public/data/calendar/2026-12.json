@@ -1,0 +1,58 @@
+{
+  "year": 2026,
+  "month": 12,
+  "notice": "本學期最新規劃，仍待教學組確認；詳細時間、地點與報名資訊以社團公告為準。",
+  "events": [
+    {
+      "id": "event-2026-12-04",
+      "date": "2026-12-04",
+      "title": "聯合社課 with 中央",
+      "type": "course",
+      "description": "和中央的夥伴一起交流與學習，主題、地點及時間另行公告。",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-12-05",
+      "date": "2026-12-05",
+      "title": "Build with AI 工作坊",
+      "type": "activity",
+      "description": "規劃邀請講師帶領全天實作，運用 AI 協作開發專案。講師、專案主題與詳細時間尚待確認。",
+      "status": "planned",
+      "time": "全天"
+    },
+    {
+      "id": "event-2026-12-09",
+      "date": "2026-12-09",
+      "title": "HTML & GitHub 個人網站",
+      "type": "course",
+      "description": "建立個人網站，練習版本管理與分享自己的作品。",
+      "status": "planned",
+      "host": "琦"
+    },
+    {
+      "id": "event-2026-12-16",
+      "date": "2026-12-16",
+      "title": "wut is sql",
+      "type": "course",
+      "description": "從資料表與查詢開始，認識 SQL 與資料庫。",
+      "status": "planned",
+      "host": "陳"
+    },
+    {
+      "id": "event-2026-12-23",
+      "date": "2026-12-23",
+      "title": "聖誕節／社聯誼或社內活動",
+      "type": "activity",
+      "description": "聖誕節一起聚聚，聯誼或社內活動形式待定。",
+      "status": "tentative"
+    },
+    {
+      "id": "event-2026-12-30",
+      "date": "2026-12-30",
+      "title": "期末社大",
+      "type": "activity",
+      "description": "回顧這學期的作品與回憶，一起分享收穫。",
+      "status": "planned"
+    }
+  ]
+}

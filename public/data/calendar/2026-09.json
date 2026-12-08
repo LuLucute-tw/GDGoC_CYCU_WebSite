@@ -1,0 +1,50 @@
+{
+  "year": 2026,
+  "month": 9,
+  "notice": "本學期最新規劃，仍待教學組確認；詳細時間、地點與報名資訊以社團公告為準。",
+  "events": [
+    {
+      "id": "event-2026-09-09",
+      "date": "2026-09-09",
+      "title": "社博檢討會暨期初社大行前會",
+      "type": "meeting",
+      "description": "整理社博成果與期初社大的準備事項。",
+      "status": "planned",
+      "time": "21:30"
+    },
+    {
+      "id": "event-2026-09-10",
+      "date": "2026-09-10",
+      "title": "中央期初說明會",
+      "type": "activity",
+      "description": "認識中央社群與學期規劃，展開跨校交流。",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-09-16",
+      "date": "2026-09-16",
+      "title": "期初社大",
+      "type": "activity",
+      "description": "社團、幹部與社課介紹，互動問答、Kahoot 與匿名 QA。開始時間以公告為準。",
+      "status": "planned",
+      "location": "懷恩 105"
+    },
+    {
+      "id": "event-2026-09-23",
+      "date": "2026-09-23",
+      "title": "沒課",
+      "type": "holiday",
+      "description": "本週不安排社課。",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-09-30",
+      "date": "2026-09-30",
+      "title": "Python 上",
+      "type": "course",
+      "description": "Python 入門：從基礎語法開始動手寫程式。",
+      "status": "planned",
+      "host": "梨"
+    }
+  ]
+}

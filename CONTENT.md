@@ -1,0 +1,24 @@
+# 社團內容維護
+
+- `public/data/club.json`：介紹、展望、現任與上一屆幹部、活動、社課與社群連結。首頁載入時 Fetch 一次；請維持欄位名稱。
+- `public/data/game/questions.json`：依 python / ai / godot / web 分組。每組可新增任意數量題目；id 不可重複，answer 為從 0 起算的選項索引。答對後逐題前進，全部模組完成才寫 Cookie。
+- `public/data/game/story.json`：遊戲載入時 Fetch，包含開場、任務說明、四幕對話、答對／答錯的劇情回應和每幕完成後的銜接；問題和答案仍由 questions.json 管理。每組全部答完才解鎖一份權限，最後取得虛擬管理員卡、返回現實，接原有 Linux 開機過場。
+- `public/data/calendar/YYYY-MM.json`：只 Fetch 目前選擇月份。日期為 YYYY-MM-DD；尚未確定的時間不要填成正式開始時間。
+- 每月 `notice` 說明規劃狀態；每個活動可填 `host`、`status`（planned / tentative / confirmed）。最新學期為 2026-09 至 2027-01，仍待教學組確認；未提供的正式報名連結不預先填寫。
+- Bevy 報名開放後，在活動填入 `registrationUrl`（完整 HTTPS 網址）。日期框與清單會自動出現活動連結；同日有多場時分別顯示。tentative 活動不提供報名跳轉，確認後請更新狀態。
+- `club.json` 的 `activityRecap` 管理活動回顧照片及圖說。目前使用 2025 LINE 參訪合照；這張照片不代表本學期 Google 參訪。
+- `public/images/gdgoc-logo.png` 為提供的去背 < > 圖標，供導覽、首頁、遊戲與開機畫面共用。
+
+導覽、UI 標籤、動效設定與遊戲場景流程保留於 TypeScript／CSS，避免把不需編輯的程式設定變成額外網路請求。JSON 在使用前會檢查必要欄位；載入失敗提供重試。
+
+第一次進站（無 gdgoc_game_completed Cookie）自動進入遊戲，完成後可進入社團首頁。返回社團按鈕不會偽造完成紀錄。完成 Cookie 有效期間依 src/lib/storage.ts 設定；清除 Cookie 後會重新自動進入。
+
+音效以 Web Audio 合成，不下載音檔。首次自動開機先靜音，使用者點擊或按鍵後才解鎖。右下角可關閉音效／動畫，偏好儲存在 localStorage。動畫首次進站固定預設開啟；只有使用者手動關閉後才維持關閉。
+
+## 完成遊戲後的開機過場
+
+- 先逐行顯示 `[ OK ]` 服務啟動訊息（4.8 秒），再顯示 Logo（0.6 秒淡入＋5 秒停留）。
+- 首頁資料就緒後，圓形視窗以 Logo 為圓心展開，Logo 放大發光淡出，導覽與 Hero 同步進場（1.6 秒）。時間集中於 `src/features/ending/boot-sequence.ts`。
+- 關閉動畫仍保留開機訊息和 Logo 停留，但直接進入首頁；展開途中關閉動畫也會立即完成。
+- 首頁載入失敗會顯示可重試的錯誤畫面，不會一直停在 Logo。過場期間首頁不可操作，結束後恢復捲動與鍵盤焦點。
+- 開發時啟動 `npm run dev`，開啟 `/?preview=boot` 可單次驗證同一套過場，不會修改遊戲完成 Cookie；此預覽入口不會在正式 build 生效。

@@ -1,0 +1,23 @@
+{
+  "year": 2027,
+  "month": 1,
+  "notice": "本學期最新規劃，仍待教學組確認；詳細時間、地點與報名資訊以社團公告為準。",
+  "events": [
+    {
+      "id": "event-2027-01-06",
+      "date": "2027-01-06",
+      "title": "沒課",
+      "type": "holiday",
+      "description": "本週不安排社課。",
+      "status": "planned"
+    },
+    {
+      "id": "event-2027-01-13",
+      "date": "2027-01-13",
+      "title": "期末考試週",
+      "type": "holiday",
+      "description": "期末考試週，社課暫停。",
+      "status": "planned"
+    }
+  ]
+}

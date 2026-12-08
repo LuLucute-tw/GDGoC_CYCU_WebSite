@@ -1,0 +1,38 @@
+import type { BootCallbacks } from "../../ending/boot-sequence";
+import { useGameFlow } from "../../../hooks/useGameFlow";
+import { TOPIC_ORDER } from "../../../types/content.types";
+import { EndingScreen } from "../../ending/components/EndingScreen";
+import { HomeScreen } from "../../home/components/HomeScreen";
+import { ModuleIntroScreen } from "../../modules/components/ModuleIntroScreen";
+import { ModuleRestoredScreen } from "../../modules/components/ModuleRestoredScreen";
+import { OpeningScreen } from "../../opening/components/OpeningScreen";
+import { QuizFeedbackScreen } from "../../quiz/components/QuizFeedbackScreen";
+import { QuizScreen } from "../../quiz/components/QuizScreen";
+import { StoryIntroScreen } from "../../story/components/StoryIntroScreen";
+import { useSheetResource } from "../../../hooks/useSheetResource";
+import { parseQuestionsSheet, parseStorySheet } from "../../../data/content-loader";
+import type { GameStory, Question, TopicId } from "../../../types/content.types";
+
+export function Game({ onComplete, onEnding, onReveal, desktopReady }: BootCallbacks) {
+  const { data, error, retry } = useSheetResource("game", parseQuestionsSheet);
+  const story = useSheetResource("game", parseStorySheet);
+  if (!data || !story.data) return <div className="content-loading" role="status"><span>CYCU OS / INITRAMFS</span><h1>{error ?? story.error ?? "正在載入修復任務…"}</h1>{(error || story.error) && <button onClick={() => { retry(); story.retry(); }}>重新載入</button>}</div>;
+  return <LoadedGame plot={story.data} questions={data} onComplete={onComplete} onEnding={onEnding} onReveal={onReveal} desktopReady={desktopReady} />;
+}
+function LoadedGame({ plot, questions, onComplete, onEnding, onReveal, desktopReady }: BootCallbacks & { plot: GameStory; questions: Record<TopicId, readonly Question[]> }) {
+  const game = useGameFlow(questions, plot.opening.length);
+  const { state } = game;
+  return <div className="game-scene" key={`${state.phase}-${state.topicIndex}-${state.questionIndex}-${state.openingIndex}`}>{renderScreen()}</div>;
+  function renderScreen() {
+  switch (state.phase) {
+    case "home": return <HomeScreen home={plot.home} onStart={game.start} />;
+    case "opening": return <OpeningScreen item={plot.opening[state.openingIndex]} onNext={game.advanceOpening} onSkip={game.skipOpening} />;
+    case "story": return <StoryIntroScreen intro={plot.intro} onAccept={game.acceptProject} />;
+    case "moduleIntro": return <ModuleIntroScreen topic={game.topic} topicIndex={state.topicIndex} topicCount={TOPIC_ORDER.length} scene={plot.scenes[game.topic]} onOpen={game.openModule} />;
+    case "quiz": return <QuizScreen topic={game.topic} question={game.question} questionIndex={state.questionIndex} questionCount={game.questions.length} onAnswer={game.answer} />;
+    case "feedback": return state.feedback ? <QuizFeedbackScreen reaction={state.feedback.correct ? plot.scenes[game.topic].correctReaction : plot.scenes[game.topic].wrongReaction} feedback={state.feedback} onContinue={game.continueFeedback} /> : null;
+    case "restored": return <ModuleRestoredScreen story={plot.scenes[game.topic].restored} topic={game.topic} topicIndex={state.topicIndex} onContinue={game.continueModule} />;
+    case "ending": return <EndingScreen onPublish={onComplete ?? game.returnHome} onPrepare={onEnding} onReveal={onReveal} desktopReady={desktopReady} />;
+  }
+  }
+}

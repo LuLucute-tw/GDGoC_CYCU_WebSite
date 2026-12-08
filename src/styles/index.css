@@ -1,0 +1,11 @@
+@import "../../style.css";
+@import "./effects.css";
+@import "./site.css";
+@import "./experience.css";
+@import "./boot-completion.css";
+
+.hero h1,
+.hero p,
+.module-dialogue p {
+  white-space: pre-line;
+}

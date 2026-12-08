@@ -1,0 +1,118 @@
+{
+  "home": {
+    "eyebrow": "GDGoC CYCU // 一場開源事故",
+    "title": "JUST ONE CLONE.\nWHAT COULD GO WRONG?",
+    "subtitle": "程士袁只是想找個專案來玩，柯季仁只是說了一句「clone 下來看看」。\n結果，一個沒寫 README 的 repository，把人也一起載入了。\n\n四個模組、一台過度認真的掃地機器人。你能把朋友和專案一起救回來嗎？",
+    "gameCardTitle": "UNDEFINED SPACE",
+    "gameCardText": "互動劇情 × 四個模組的修復任務"
+  },
+  "opening": [
+    {
+      "type": "dialogue",
+      "speaker": "PROLOGUE / 程士袁 & 柯季仁",
+      "text": "這天，程士袁和柯季仁又在 GitHub 上找點子。\n列表底下，一個熟悉的 < > Logo 引起了他們的注意。\n\n程士袁：「這不是你社博看到的開源軟體開發社嗎？」\n柯季仁：「對啊。README 幾乎是空的，神祕感倒是拉滿。clone 下來看看！」"
+    },
+    {
+      "type": "terminal",
+      "lines": [
+        "guest@cycu:~$ git clone \"$REPOSITORY_URL\" unknown-project",
+        "Cloning into 'unknown-project'…",
+        "Receiving objects: 100%",
+        "guest@cycu:~$ cd unknown-project",
+        "guest@cycu:~/unknown-project$ ./launch-sandbox",
+        "[ WARN ] Four module integrity checks failed.",
+        "[ INFO ] Starting isolated simulation…",
+        "[ WARN ] User mapping: UNDEFINED",
+        "[ INFO ] Loading participant: 程士袁",
+        "[FAILED] Exit portal unavailable."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker": "程士袁 / 未定義空間",
+      "text": "「誰家好人把壞掉的東西 push 上來啊……」\n話還沒說完，螢幕突然亮得刺眼。\n\n啪嗒。外套落在椅子上，程士袁不見了。\n留在房間的柯季仁只看見終端機瘋狂捲動。\n\n再睜開眼，程士袁站在一片沒有貼圖的空間。\n「……這是把我載入到哪裡了？」"
+    },
+    {
+      "type": "terminal",
+      "lines": [
+        "[    0.000000] Linux version 6.8.0-cycu / sandbox edition",
+        "[    0.104201] Mounted simulation filesystem",
+        "[  OK  ] Started Journal Service.",
+        "[  OK  ] Started Safety Boundary Service.",
+        "[FAILED] Failed to start project-modules.service.",
+        "[ WARN ] Participant: 程士袁 / permissions: 0/4",
+        "[ WARN ] Exit depends on all four module checks.",
+        "[ INFO ] Cleanup robot: searching for unknown users.",
+        "",
+        "Recovery terminal available.",
+        "Complete each module's checks to restore one permission key."
+      ]
+    }
+  ],
+  "intro": {
+    "title": "THE PROJECT IS BROKEN.",
+    "paragraphs": [
+      "你是被拉進「未定義空間」的程士袁。朋友柯季仁還在電腦外，暫時聯絡不上。你眼前的系統把你當成不明使用者，一台掃地機器人正追著你喊「清除目標」。",
+      "你躲進維修終端機，找到一條線索：四個模組各自保管一份出口權限。每個模組有數道驗證題，必須全部通過才能取得 1/4 權限；答錯可以重試，不會失去已修復的模組。",
+      "程士袁：「原來逃生還要先過測試。行，有什麼問題放馬過來！」"
+    ]
+  },
+  "scenes": {
+    "python": {
+      "title": "ACT I / 第一台維修終端機",
+      "description": "程士袁繞過一排未載入的牆，暫時甩開掃地機器人。\n\n程士袁：「感謝多年走位訓練……這台總能用吧？」\n終端機：「Python 控制模組異常。請完成本模組的全部驗證。」\n程士袁：「原來不是猜密碼，是確認程式會怎麼跑。」\n\n先讓基礎邏輯恢復，才能開啟對外通訊。這次輪到你幫他判斷。",
+      "terminal": [
+        "$ cd /project/python",
+        "$ ./verify --module control",
+        "CONTROL LOGIC: UNVERIFIED",
+        "PERMISSION KEYS: 0/4",
+        "PASS ALL CHECKS TO RESTORE COMMUNICATION"
+      ],
+      "restored": "系統：Python 驗證全部通過。權限 1/4，對外通訊已恢復。\n\n柯季仁：「程士袁！終於連上了！你還活著！」\n程士袁：「先憋哭，先解釋我在哪裡。」\n柯季仁：「你被載入專案了。我在外面看得到日誌，但沒有遠端修復權限。」\n程士袁：「所以只能我來？」\n柯季仁：「目前是。前面出現了一條新路，我幫你查出口。」",
+      "correctReaction": "程士袁：「這條邏輯能跑。先記下來，別急著立 Flag。」",
+      "wrongReaction": "掃地機器人：「偵測到驗證失敗。」\n程士袁滑進終端機旁的維修通道，警報暫時遠去。\n「好，先看懂原因，再試一次。」"
+    },
+    "ai": {
+      "title": "ACT II / AI 說的就一定對？",
+      "description": "新道路從空白地面浮起，柯季仁的聲音從終端機傳來。\n\n柯季仁：「找到 AI 模組了，它會幫忙生修復方案。」\n程士袁：「太好了，直接叫它全部修完。」\n柯季仁：「等等，它上一份方案寫著『刪掉出口，出口就不會壞』。」\n程士袁：「……你們這專案誰審的？」\n\nAI 可以當搭檔，但方案仍要查證、測試，才能用在真正的修復上。",
+      "terminal": [
+        "$ cd /project/ai",
+        "$ ./review --generated-patch",
+        "AI PATCH: AWAITING HUMAN REVIEW",
+        "PERMISSION KEYS: 1/4",
+        "VERIFY BEFORE APPLYING"
+      ],
+      "restored": "系統：AI 方案審查通過。權限 2/4，場景資料已解鎖。\n\n程士袁：「現在這條路看起來比較像給人走的了。」\n柯季仁：「我找到以前參與這個專案的學長了，正在聯絡。」\n程士袁：「請順便問他，掃地機器人為什麼這麼敬業。」\n柯季仁：「你先去下一個終端機，我繼續追查。」",
+      "correctReaction": "柯季仁：「這份修復有驗證過，可以收。AI 負責幫忙，我們負責把關。」",
+      "wrongReaction": "警報又亮了，掃地機器人循著錯誤日誌轉過彎。\n程士袁：「先撤回這份方案！我去隔壁終端機重試！」"
+    },
+    "godot": {
+      "title": "ACT III / 原來我是測試玩家",
+      "description": "程士袁看著忽隱忽現的牆壁，開始懷疑自己是不是第一位測試者。\n\n柯季仁：「聯絡上了！這是學長做的沉浸式解謎實驗。掃地機器人只是把答錯的人送回檢查點，不會傷人。」\n程士袁：「這種事不能寫在 README 第一行嗎？」\n柯季仁：「他說出口依賴的模組壞了，要完成四組驗證才能重新啟動。」\n程士袁：「所以我又是玩家，又是除錯工程師。」\n\n接下來修復 Godot 場景，讓道路、碰撞與出口都有可以運作的世界。",
+      "terminal": [
+        "$ cd /project/world",
+        "$ godot --headless --check-only",
+        "SCENE TREE: INCOMPLETE",
+        "SAFETY CHECKPOINT: ENABLED",
+        "PERMISSION KEYS: 2/4"
+      ],
+      "restored": "系統：場景驗證完成。權限 3/4，核心區域已解鎖。\n\n那些缺了一半的牆終於接起來，掃地機器人退回充電座。\n遠方，一面巨大的邊界牆亮起了出口輪廓。\n程士袁：「原來它追我追到自己也要充電。」\n柯季仁：「只剩最後一組。我還在，陪你走完。」",
+      "correctReaction": "程士袁：「場景接起來了。這面牆現在終於像牆，不像一個建議。」",
+      "wrongReaction": "掃地機器人：「驗證未通過，返回檢查點。」\n程士袁：「知道了知道了，原來你真的只是送我回來。」"
+    },
+    "web": {
+      "title": "ACT IV / 出口也需要一份 README",
+      "description": "最後一台終端機安靜地亮著：ADMINISTRATOR REQUIRED。\n\n程士袁：「就差這台。先說，這次不會還有隱藏第五關吧？」\n柯季仁：「四組就是四組。最後要確認網站和 repository 能正確交接。」\n程士袁：「懂了，讓下一個人不用再被空白 README 坑一次。」\n\n完成 Web 與 GitHub 驗證，系統就能整合四份權限、簽發出口憑證。",
+      "terminal": [
+        "$ cd /project/web",
+        "$ ./verify --release",
+        "REPOSITORY: READY FOR REVIEW",
+        "PERMISSION KEYS: 3/4",
+        "EXIT PORTAL: WAITING FOR FINAL CHECKS"
+      ],
+      "restored": "系統：全部驗證通過。權限 4/4。ADMINISTRATOR #2 已確認。\n一張 NFC 樣式的虛擬管理員卡出現在程士袁手中。\n\n程士袁：「折騰半天，最後發一張卡給我？」\n柯季仁：「出口憑證啦。碰一下讀卡區！」\n\n卡片亮起，出口接回了租屋處。啪，程士袁落回椅子上。\n柯季仁：「歡迎回來！專案穩定了，要不要也做一個『下一位受害者』？」\n程士袁：「可以。但先寫 README，再放退出按鈕。」\n\n兩人相視一笑。終端機開始重新啟動，社群首頁即將上線。",
+      "correctReaction": "柯季仁：「這樣別人才接得下去。這次總算不是『在我電腦上可以跑』。」",
+      "wrongReaction": "終端機：「發佈檢查未通過，出口仍保持關閉。」\n程士袁：「都走到這裡了，修好再送出。這次不把問題留給下一個人。」"
+    }
+  }
+}

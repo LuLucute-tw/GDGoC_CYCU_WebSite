@@ -1,0 +1,153 @@
+/* All animated containers are viewport-sized. Relative centers keep the clip
+   and emblem aligned, including compositor interpolation at different zooms. */
+.app-shell {
+  --boot-origin-x: 50%;
+  --boot-origin-y: 40%;
+}
+.club-site-stage { min-height: 100svh; background: #070a12; }
+.club-site-stage--entered :is(.club-header,.club-hero__copy,.club-hero__visual,.community-stats) { animation: none; }
+.app-shell:has(.boot-completion) .ui-controls { z-index: 700; top: 16px; bottom: auto; }
+.club-site-stage--preparing,
+.club-site-stage--revealing {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.club-site-stage--preparing { visibility: hidden; }
+.club-site-stage--preparing .club-site-surface,
+.club-site-stage--revealing .club-site-surface {
+  height: 100dvh;
+  overflow: hidden;
+  transform-origin: var(--boot-origin-x) var(--boot-origin-y);
+}
+/* Phase classes are applied together with the logo exit; no mount-time delays. */
+.club-site-stage--revealing {
+  animation: linux-viewport-reveal var(--boot-handoff-duration) cubic-bezier(.3,0,.2,1) both;
+}
+.club-site-stage--revealing .club-site-surface {
+  animation: linux-desktop-expand var(--boot-handoff-duration) cubic-bezier(.16,1,.3,1) both;
+}
+.club-site-stage--preparing :is(.club-header,.club-hero__copy,.club-hero__visual,.community-stats) {
+  animation: none;
+}
+.club-site-stage--revealing .club-header {
+  animation: linux-panel-arrive 900ms cubic-bezier(.16,1,.3,1) 160ms both;
+}
+.club-site-stage--revealing .club-hero__copy {
+  transform-origin: 100% 45%;
+  animation: linux-copy-arrive 1050ms cubic-bezier(.16,1,.3,1) 160ms both;
+}
+.club-site-stage--revealing .club-hero__visual {
+  transform-origin: 0 45%;
+  animation: linux-visual-arrive 1050ms cubic-bezier(.16,1,.3,1) 240ms both;
+}
+.club-site-stage--revealing .community-stats {
+  animation: linux-stats-arrive 850ms cubic-bezier(.16,1,.3,1) 400ms both;
+}
+.game-experience--completing { position: fixed; inset: 0; z-index: 500; overflow: hidden; }
+.game-experience--completing .game-scene { animation: none; }
+.boot-completion { position: fixed; inset: 0; color: #d5d7d8; font-family: var(--mono); isolation: isolate; }
+.boot-blackout { position: absolute; inset: 0; background: #080808; z-index: -1; }
+.boot-console { position: absolute; inset: 0; padding: clamp(24px, 5vw, 80px); padding-bottom: 110px; overflow-y: auto; font-size: clamp(.65rem, 1.15vw, .95rem); line-height: 1.8; transition: opacity .3s ease; }
+.boot-os { margin: 0 0 20px; color: #aaa; }
+.boot-os span { color: #666; margin-left: 2em; }
+.boot-command { margin-bottom: 28px; color: #eee; }
+.boot-services { min-height: 17em; }
+.boot-service { display: flex; gap: 14px; }
+.boot-ok { flex: 0 0 auto; color: #79c878; white-space: pre; }
+.boot-ready { color: #999; }
+.boot-cursor { animation: boot-blink 1s steps(2) infinite; }
+.boot-splash { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.boot-emblem {
+  position: fixed;
+  left: var(--boot-origin-x, 50%);
+  top: var(--boot-origin-y, 40%);
+  width: 210px;
+  height: 121px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+.boot-logo-halo {
+  position: fixed;
+  left: var(--boot-origin-x, 50%);
+  top: var(--boot-origin-y, 40%);
+  width: 320px;
+  height: 320px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, #b4d2ff66, #4285f426 35%, transparent 70%);
+}
+.boot-wordmark { position: absolute; top: 56%; left: 0; width: 100%; text-align: center; }
+.boot-wordmark h1 { font-family: var(--body); font-size: clamp(1.35rem, 3.2vw, 2.3rem); font-weight: 500; letter-spacing: -.02em; margin: 0; }
+.boot-wordmark p { letter-spacing: .5em; margin: 12px 0 24px; color: white; }
+.boot-wordmark span { color: #6e7176; font-size: .6rem; letter-spacing: .2em; }
+.boot-spinner { position: absolute; left: calc(50% - 11px); top: 75%; width: 22px; height: 22px; border: 2px solid #242424; border-top-color: #d0d0d0; border-radius: 50%; animation: boot-spin 1s linear infinite; }
+.boot-session { position: absolute; top: 80%; width: 100%; text-align: center; }
+.boot-session .boot-welcome { margin: 0 16px 14px; color: #898989; font-size: .7rem; }
+.boot-session small { color: #666; font-size: .55rem; letter-spacing: .1em; }
+.boot-session-progress { width: min(200px, 50vw); height: 2px; margin: 0 auto 14px; background: #292929; overflow: hidden; }
+.boot-session-progress span { display: block; height: 100%; background: #b8c3d0; transition: width 1.3s ease; }
+.boot-footer { position: absolute; left: 24px; bottom: 40px; font-size: .55rem; color: #555; letter-spacing: .1em; }
+.boot-completion--splash .boot-console,
+.boot-completion--handoff .boot-console { opacity: 0; }
+.boot-completion--splash .boot-splash,
+.boot-completion--handoff .boot-splash { opacity: 1; }
+.boot-completion--handoff .boot-blackout { animation: boot-backdrop-exit 320ms ease both; }
+.boot-completion--handoff :is(.boot-wordmark,.boot-spinner,.boot-session,.boot-footer) { opacity: 0; transition: opacity 220ms; }
+.boot-completion--handoff .boot-emblem { animation: boot-logo-release 1050ms cubic-bezier(.3,0,.2,1) both; }
+.boot-completion--handoff .boot-logo-halo { animation: boot-halo-release 1200ms ease-out both; }
+
+@keyframes linux-viewport-reveal {
+  from { clip-path: circle(0% at var(--boot-origin-x) var(--boot-origin-y)); }
+  to { clip-path: circle(150% at var(--boot-origin-x) var(--boot-origin-y)); }
+}
+@keyframes linux-desktop-expand {
+  0% { transform: scale(.48); opacity: .4; }
+  72% { transform: scale(1.015); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes linux-panel-arrive { from { opacity: 0; transform: translateY(-60px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes linux-copy-arrive { from { opacity: 0; transform: translate(90px, 35px) scale(.75); } to { opacity: 1; transform: none; } }
+@keyframes linux-visual-arrive { from { opacity: 0; transform: translate(-90px, 35px) scale(.75); } to { opacity: 1; transform: none; } }
+@keyframes linux-stats-arrive { from { opacity: 0; transform: translateY(-24px) scale(.88); } to { opacity: 1; transform: none; } }
+@keyframes boot-logo-release {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: brightness(1) blur(0); }
+  24% { opacity: 1; filter: brightness(1.7) blur(1px) drop-shadow(0 0 18px #92bfff); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.6); filter: brightness(1.25) blur(20px); }
+}
+@keyframes boot-halo-release { 0% { opacity: 0; } 25% { opacity: .75; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(3); } }
+@keyframes boot-backdrop-exit { to { opacity: 0; } }
+@keyframes boot-blink { 50% { opacity: 0; } }
+@keyframes boot-spin { to { transform: rotate(360deg); } }
+@keyframes boot-illuminate { from { opacity: .12; filter: brightness(.3); } to { opacity: 1; filter: brightness(1); } }
+
+@media (max-width: 720px) {
+  .boot-footer { bottom: 20px; left: 0; width: 100%; text-align: center; }
+  .boot-console { padding-top: 42px; }
+  .boot-service { gap: 8px; }
+  .club-site-stage--revealing .club-hero__copy { transform-origin: 50% 100%; animation-name: linux-copy-arrive-mobile; }
+  .club-site-stage--revealing .club-hero__visual { transform-origin: 50% 0; animation-name: linux-visual-arrive-mobile; }
+}
+@keyframes linux-copy-arrive-mobile { from { opacity: 0; transform: translateY(55px) scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes linux-visual-arrive-mobile { from { opacity: 0; transform: translateY(-55px) scale(.82); } to { opacity: 1; transform: none; } }
+@media (max-height: 600px) {
+  .app-shell { --boot-origin-y: 23%; }
+  .boot-emblem { width: 140px; height: 80px; }
+  .boot-wordmark { top: 39%; }
+  .boot-wordmark p { margin: 8px 0; }
+  .boot-spinner { top: 64%; }
+  .boot-session { top: 72%; }
+  .boot-footer { display: none; }
+}
+/* The console and five-second logo hold survive reduced motion. The handoff
+   can complete without waiting for any animation or animationend event. */
+.app-shell[data-boot-motion="reduced"] :is(.club-site-stage,.club-site-surface,.club-header,.club-hero__copy,.club-hero__visual,.community-stats),
+.boot-completion--low-motion * { animation: none !important; transition: none !important; }
+.app-shell[data-boot-motion="reduced"] .club-site-stage--revealing { clip-path: none; }
+.boot-completion--low-motion :is(.boot-spinner,.boot-logo-halo) { display: none; }
+.boot-completion--low-motion.boot-completion--handoff :is(.boot-blackout,.boot-emblem) { opacity: 0; }

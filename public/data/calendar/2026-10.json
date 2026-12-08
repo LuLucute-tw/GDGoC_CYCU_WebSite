@@ -1,0 +1,43 @@
+{
+  "year": 2026,
+  "month": 10,
+  "notice": "本學期最新規劃，仍待教學組確認；詳細時間、地點與報名資訊以社團公告為準。",
+  "events": [
+    {
+      "id": "event-2026-10-07",
+      "date": "2026-10-07",
+      "title": "Python 中",
+      "type": "course",
+      "description": "延續 Python 入門，練習拆解問題與組合程式邏輯。",
+      "status": "planned",
+      "host": "梨"
+    },
+    {
+      "id": "event-2026-10-14",
+      "date": "2026-10-14",
+      "title": "Python 下",
+      "type": "course",
+      "description": "整合 Python 基礎，透過練習完成小任務。",
+      "status": "planned",
+      "host": "梨"
+    },
+    {
+      "id": "event-2026-10-21",
+      "date": "2026-10-21",
+      "title": "Build with AI",
+      "type": "course",
+      "description": "和 AI 一起 Vibe Coding：描述需求、製作原型，再測試與修正小專案。",
+      "status": "planned",
+      "host": "梨"
+    },
+    {
+      "id": "event-2026-10-28",
+      "date": "2026-10-28",
+      "title": "Godot 小遊戲專案",
+      "type": "course",
+      "description": "用 Godot 把想法變成可以操作的小遊戲。",
+      "status": "planned",
+      "host": "詹"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "activities": [
+    {
+      "index": "01",
+      "date": "RECAP",
+      "title": "社團博覽會",
+      "description": "走進校園、認識新社員，分享開源精神與本學期的技術學習路線。",
+      "tag": "COMMUNITY"
+    },
+    {
+      "index": "02",
+      "date": "SEP 10",
+      "title": "中央期初說明會",
+      "description": "認識中央的社群與學期規劃，從跨校交流開始，找到一起學習與開發的夥伴。",
+      "tag": "CROSS-CAMPUS"
+    },
+    {
+      "index": "03",
+      "date": "SEP 16",
+      "title": "期初社員大會",
+      "description": "社團與幹部介紹、社課預告、互動問答、Kahoot，以及開放匿名 QA。",
+      "tag": "GATHERING"
+    }
+  ],
+  "courses": [
+    {
+      "code": "PY",
+      "title": "Python",
+      "description": "從語法與問題拆解開始，建立可靠的程式設計基礎。"
+    },
+    {
+      "code": "AI",
+      "title": "Build with AI",
+      "description": "把 AI 變成開發搭檔：從描述想法、Vibe Coding 到測試與修改，動手做出一個小專案。工作坊的專案與講師資訊將另行公告。"
+    },
+    {
+      "code": "SQL",
+      "title": "wut is sql",
+      "description": "資料要怎麼存、怎麼找？從資料表與 SQL 查詢開始，認識資料庫如何支援你的應用程式。"
+    },
+    {
+      "code": "GD",
+      "title": "Godot 遊戲開發",
+      "description": "把想法做成可互動的場景，認識開源遊戲引擎與遊戲邏輯。"
+    },
+    {
+      "code": "WEB",
+      "title": "Web × GitHub",
+      "description": "完成網站、使用 Git 協作，讓作品能被分享、維護與延伸。"
+    }
+  ],
+  "currentOfficers": [
+    {
+      "name": "曹琦",
+      "role": "社長"
+    },
+    {
+      "name": "楊薏主",
+      "role": "副社長"
+    },
+    {
+      "name": "楊黎安",
+      "role": "顧問・教學組組員"
+    },
+    {
+      "name": "陳又嘉",
+      "role": "總務"
+    },
+    {
+      "name": "許宇凱",
+      "role": "活動組組長"
+    },
+    {
+      "name": "陳敏益",
+      "role": "教學組組長"
+    },
+    {
+      "name": "詹鈞宇",
+      "role": "教學組組員"
+    },
+    {
+      "name": "李姿靚",
+      "role": "公關組部長"
+    },
+    {
+      "name": "莊佳蓉",
+      "role": "公關組・活動組組員"
+    },
+    {
+      "name": "陳政維",
+      "role": "美宣組組長"
+    }
+  ],
+  "previousOfficers": [
+    {
+      "name": "楊黎安",
+      "role": "社長"
+    },
+    {
+      "name": "黃乙家",
+      "role": "副社長"
+    },
+    {
+      "name": "李翊甄",
+      "role": "秘書長"
+    },
+    {
+      "name": "張秝楹",
+      "role": "總務"
+    },
+    {
+      "name": "陳又嘉",
+      "role": "總務"
+    },
+    {
+      "name": "朱芯瑩",
+      "role": "總務"
+    },
+    {
+      "name": "林珈萱",
+      "role": "活動組組長"
+    },
+    {
+      "name": "郭怡楨",
+      "role": "活動組組員"
+    },
+    {
+      "name": "陳聿平",
+      "role": "活動組組員"
+    },
+    {
+      "name": "廖禹婷",
+      "role": "美宣組組長"
+    },
+    {
+      "name": "林雨臻",
+      "role": "教學組組長"
+    },
+    {
+      "name": "陳敏益",
+      "role": "教學組組員"
+    },
+    {
+      "name": "盧品諭",
+      "role": "公關部部長"
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/gdg.on.campus_cycu/"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8%E9%96%8B%E6%BA%90%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%A4%BE-x-gdg-on-campus-cycu/"
+    },
+    {
+      "label": "GDG Taiwan",
+      "href": "https://gdg.tw/about/gdsc/"
+    },
+    {
+      "label": "GDG Community",
+      "href": "https://gdg.community.dev/gdg-on-campus-chung-yuan-christian-university-taoyuan-taiwan/"
+    }
+  ],
+  "profile": {
+    "name": "中原大學開源軟體開發社",
+    "description": "由 Google 官方支持的學生技術社群。一起寫程式、探索 AI、動手做專案，找到能並肩開發的夥伴。",
+    "intro": "我們是 Google 學生開發者社群・中原大學 CYCU，也是校內的開源軟體開發社。",
+    "welcome": "無論你剛寫下第一行程式，或已經在打造自己的專案，這裡都有可以一起成長的位置。",
+    "vision": "從社課走向實際專案，讓初學者找到起點、讓有經驗的人找到舞台。持續累積開源作品與教學紀錄，讓下一屆能從我們的成果繼續前進。"
+  },
+  "activityRecap": {
+    "title": "走進 LINE，看見教室以外的開發現場",
+    "label": "2025 / COMMUNITY RECAP",
+    "description": "去年的 LINE 企業參訪合照。從社課走進業界，也把認識新夥伴、一起探索的回憶帶回社群。",
+    "image": "images/line-visit-2025.jpg",
+    "alt": "社團成員在 LINE 辦公室大型熊大裝置前的參訪合照"
+  }
+}
