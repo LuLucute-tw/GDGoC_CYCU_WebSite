@@ -1,0 +1,5 @@
+Phase 2.2 extra check: the game home screen (.project-card) is not one of the harness captures.
+Checked in the in-app browser at http://localhost:4173 (desktop pane, MOTION off, PLAY GAME -> home screen):
+  before: index-BPbTsx7q.css (commit 6c593bb)   after: index-CtWekCHx.css (this commit)
+  9 elements (.project-card-top, .project-card-bottom and descendants) x 17 computed properties + getBoundingClientRect
+  differences: 0

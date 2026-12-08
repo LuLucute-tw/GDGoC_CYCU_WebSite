@@ -207,16 +207,13 @@ button:focus-visible {
     0 0 60px rgba(139, 124, 255, 0.1);
 }
 
-.project-card-top,
-.project-card-bottom {
+.project-card-top {
   position: relative;
   z-index: 2;
 
   display: flex;
   justify-content: space-between;
-}
 
-.project-card-top {
   color: #8088a4;
   font-family: var(--mono);
   font-size: 0.7rem;
@@ -293,10 +290,13 @@ button:focus-visible {
 
 .project-card-bottom {
   position: absolute;
+  z-index: 2;
   left: 32px;
   right: 32px;
   bottom: 30px;
 
+  display: flex;
+  justify-content: space-between;
   align-items: end;
 }
 
