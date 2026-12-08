@@ -1,0 +1,3 @@
+Phase 3.3 extra check: rendered markup (jsdom) of 13 states — club/game pending, club/game error,
+club loaded, game opening/story/module/quiz/feedback/restored/home, ending — is byte-identical to
+the code before this step (commit 9a1b4d3, captured with git stash; temporary snapshot test, not committed).
