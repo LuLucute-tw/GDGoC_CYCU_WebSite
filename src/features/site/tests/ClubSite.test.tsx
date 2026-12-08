@@ -3,9 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ClubSite } from "../components/ClubSite";
 import club from "../../../../public/data/club.json";
 import { keyValueRows, sheetFetch } from "../../../test/sheets";
+import { clearSheetCache } from "../../../lib/sheets";
 
 describe("ClubSite", () => {
-  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+  afterEach(() => { cleanup(); clearSheetCache(); vi.unstubAllGlobals(); });
 
   it("shows the club as the primary experience and exposes the game entry", async () => {
     const onPlay = vi.fn();
