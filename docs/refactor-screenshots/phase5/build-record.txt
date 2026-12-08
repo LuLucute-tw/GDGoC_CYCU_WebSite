@@ -1,0 +1,46 @@
+Phase 5 (CSS relocation) — verification record
+
+Baseline: cd1f981 (end of Phase 4). Clean build (dist, node_modules/.vite, tsbuildinfo removed) before every commit.
+
+A. style.css split (82f0198 .. b7410de, 14 commits): every commit SHA-256-identical to the baseline for all 14 dist files:
+  243f5c3456f0a3bc582a7d66b43068583a52023b1c528afb42fdb6c6c64fc566 *./assets/index-CTU9eNCg.js
+  2332a5db4483c5d1002e656c975a7e795845da3546abc401c8f0f5f21800a552 *./assets/index-xgT54Qp7.css
+  1371dfcde83a9e69f44182534f949a72452ec1572ed6f67ee649f27e68c1b5f9 *./data.zip
+  8607e2c3665749d65928de74b66d021483b7fc5ed59c02849c80e974a2fa5b07 *./data/calendar/2026-09.json
+  0859bfa14c273fff80b2454f21c9688b1435cbb4a1fd779d378a18df4e4176e0 *./data/calendar/2026-10.json
+  e634c6ce41729ab413db3d71c9cb27df85bddf398ff20ed0cf8d30c7d7c68c9b *./data/calendar/2026-11.json
+  c2f71e0c22b5048734450920e10efb51382bb928ce70312df7c79f186614bfd4 *./data/calendar/2026-12.json
+  b8b7365d775502f6328e0cf6a13ac52f6d4bd1aee39912ff92555352e37c0b35 *./data/calendar/2027-01.json
+  85d91bc272e09897e3e54e4fee8ac06b5084daa193ee7b39238b6e4a165ff20a *./data/club.json
+  f4aa598f92ce0f3725b2031f3cc893c02521702da84ebe1ad1d1ee94a2141314 *./data/game/questions.json
+  594a8009a978343e96767555df34486f457f867315c5bb2defdedc46b2fcd72d *./data/game/story.json
+  3b6f498adb53e9cb2076867bb20e2c3e008f7ccb86b0c938805865a61f3979c7 *./images/gdgoc-logo.png
+  3aac391578301e1c3b53be62a3eb4fd78d308e5c24f22348e8adefff5587d4b5 *./images/line-visit-2025.jpg
+  35b9bd50d39a87bbce4f7eebf38759b0b97feb8eb63155ab2473a82389bbdbca *./index.html
+  Concatenation of the 14 new files (import order) == original style.css ignoring blank lines.
+
+B. d086c7f .club-logo/.club-brand__mark -> club-logo.css; 28c9b1c .game-experience/.game-exit -> app.css
+  Rule order changes, so bytes differ. Final build:
+  243f5c3456f0a3bc582a7d66b43068583a52023b1c528afb42fdb6c6c64fc566 *./assets/index-C-1svlPS.js
+  e108a3d183ad269180bd60406276adb212b0eb76cd25dc2d5b7068babc70383f *./assets/index-CAu4Zdao.css
+  1371dfcde83a9e69f44182534f949a72452ec1572ed6f67ee649f27e68c1b5f9 *./data.zip
+  8607e2c3665749d65928de74b66d021483b7fc5ed59c02849c80e974a2fa5b07 *./data/calendar/2026-09.json
+  0859bfa14c273fff80b2454f21c9688b1435cbb4a1fd779d378a18df4e4176e0 *./data/calendar/2026-10.json
+  e634c6ce41729ab413db3d71c9cb27df85bddf398ff20ed0cf8d30c7d7c68c9b *./data/calendar/2026-11.json
+  c2f71e0c22b5048734450920e10efb51382bb928ce70312df7c79f186614bfd4 *./data/calendar/2026-12.json
+  b8b7365d775502f6328e0cf6a13ac52f6d4bd1aee39912ff92555352e37c0b35 *./data/calendar/2027-01.json
+  85d91bc272e09897e3e54e4fee8ac06b5084daa193ee7b39238b6e4a165ff20a *./data/club.json
+  f4aa598f92ce0f3725b2031f3cc893c02521702da84ebe1ad1d1ee94a2141314 *./data/game/questions.json
+  594a8009a978343e96767555df34486f457f867315c5bb2defdedc46b2fcd72d *./data/game/story.json
+  3b6f498adb53e9cb2076867bb20e2c3e008f7ccb86b0c938805865a61f3979c7 *./images/gdgoc-logo.png
+  3aac391578301e1c3b53be62a3eb4fd78d308e5c24f22348e8adefff5587d4b5 *./images/line-visit-2025.jpg
+  a36365fec59cf7b5fc64e0b3cef3c717638668541e6c72651cbc6549c7909ed6 *./index.html
+  JS bundle content unchanged (243f5c34…); index.html identical once asset names are swapped back (35b9bd50…).
+  Bundled CSS: same 441 rules; only the 4 moved rules changed position. Crossed rules:
+    club-logo: .club-site, .club-site a, .club-site button, .club-shell, .club-section, .club-header, .club-brand, .club-brand small (none match <img>)
+    game-experience/exit: @keyframes site-spin/site-float/site-enter, site @media 1000/720/430px (no selector matches)
+  Computed-style + screenshot diff (this folder vs post-split build): 41/41 entries 0 differences; vs phase4 captures: see diff-vs-phase4-summary.txt
+  Game HOME screen (not in harness): in-app browser computed-style snapshot of 38 elements, motion off, baseline CSS vs final CSS:
+    desktop b35bd51110fef5ef == b35bd51110fef5ef; mobile 375 213e38e64bb5c766 == 213e38e64bb5c766
+
+Checks on final commit: typecheck ok, lint ok, 28/28 tests, build ok, 14/14 interactions PASS, 0 console errors.

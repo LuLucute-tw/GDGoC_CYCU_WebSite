@@ -1,0 +1,41 @@
+boot-splash-desktop.styles.json: 481 elements, 0 differences
+game-quiz-desktop.styles.json: 38 elements, 0 differences
+game-quiz-mobile.styles.json: 38 elements, 0 differences
+site-desktop.styles.json: 422 elements, 0 differences
+site-mobile.styles.json: 422 elements, 0 differences
+boot-1-console-desktop.png: 0 / 1296000 pixels differ
+boot-2-splash-desktop.png: 0 / 1296000 pixels differ
+game-1-opening-desktop-01.png: 0 / 1296000 pixels differ
+game-1-opening-mobile-01.png: 0 / 304500 pixels differ
+game-2-story-desktop-01.png: 0 / 1296000 pixels differ
+game-2-story-mobile-01.png: 0 / 304500 pixels differ
+game-2-story-mobile-02.png: 0 / 304500 pixels differ
+game-3-module-desktop-01.png: 0 / 1296000 pixels differ
+game-3-module-mobile-01.png: 0 / 304500 pixels differ
+game-3-module-mobile-02.png: 0 / 304500 pixels differ
+game-4-quiz-desktop-01.png: 0 / 1296000 pixels differ
+game-4-quiz-mobile-01.png: 0 / 304500 pixels differ
+game-5-feedback-desktop-01.png: 0 / 1296000 pixels differ
+game-5-feedback-mobile-01.png: 0 / 304500 pixels differ
+site-desktop-01.png: 0 / 1296000 pixels differ
+site-desktop-02.png: 0 / 1296000 pixels differ
+site-desktop-03.png: 0 / 1296000 pixels differ
+site-desktop-04.png: 0 / 1296000 pixels differ
+site-desktop-05.png: 0 / 1296000 pixels differ
+site-desktop-06.png: 0 / 1296000 pixels differ
+site-desktop-07.png: 0 / 1296000 pixels differ
+site-desktop-08.png: 0 / 1296000 pixels differ
+site-desktop-09.png: 0 / 1296000 pixels differ
+site-mobile-01.png: 0 / 304500 pixels differ
+site-mobile-02.png: 0 / 304500 pixels differ
+site-mobile-03.png: 0 / 304500 pixels differ
+site-mobile-04.png: 0 / 304500 pixels differ
+site-mobile-05.png: 0 / 304500 pixels differ
+site-mobile-06.png: 0 / 304500 pixels differ
+site-mobile-07.png: 0 / 304500 pixels differ
+site-mobile-08.png: 0 / 304500 pixels differ
+site-mobile-09.png: 0 / 304500 pixels differ
+site-mobile-10.png: 0 / 304500 pixels differ
+site-mobile-11.png: 0 / 304500 pixels differ
+site-mobile-12.png: 0 / 304500 pixels differ
+site-mobile-13.png: 0 / 304500 pixels differ
