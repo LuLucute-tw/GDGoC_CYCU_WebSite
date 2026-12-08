@@ -93,16 +93,6 @@ button:focus-visible {
   letter-spacing: 2px;
 }
 
-.brand-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: var(--secondary);
-  box-shadow: 0 0 14px var(--secondary);
-}
-
 .brand-muted {
   margin-left: 12px;
   color: #747d9a;
@@ -1088,8 +1078,7 @@ button:focus-visible {
    RESTORED
 ========================================================= */
 
-.restored-page,
-.ending-page {
+.restored-page {
   display: grid;
   place-items: center;
 }
@@ -1155,24 +1144,6 @@ button:focus-visible {
 .restore-progress span.done {
   border-color: rgba(121,232,189,0.35);
   color: var(--success);
-}
-
-/* =========================================================
-   ENDING
-========================================================= */
-
-.ending-terminal {
-  position: relative;
-  z-index: 2;
-
-  width: min(850px, 90vw);
-}
-
-.ending-button {
-  position: relative;
-  z-index: 2;
-
-  width: min(850px, 90vw);
 }
 
 /* =========================================================

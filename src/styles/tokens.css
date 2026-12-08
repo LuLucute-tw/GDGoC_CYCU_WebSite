@@ -7,19 +7,14 @@
 :root {
   /* ---- Game palette (moved from style.css) ---- */
   --bg: #080b16; /* index.html <meta name="theme-color"> repeats this value; HTML cannot read CSS variables. */
-  --bg-soft: #0d1222;
-  --panel: rgba(15, 21, 39, 0.78);
-  --panel-solid: #10172a;
 
   /* 主頁面與遊戲頁面共用色系 */
   --primary: #8b7cff;
   --primary-bright: #b5adff;
   --secondary: #63d8ff;
-  --accent: #cf9cff;
 
   --text: #f4f5ff;
   --muted: #9da5c0;
-  --line: rgba(173, 181, 255, 0.22);
 
   --danger: #ff6f91;
   --success: #79e8bd;
@@ -46,7 +41,6 @@
   --spring-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring-bouncy: cubic-bezier(0.16, 1.35, 0.3, 1);
   --glow-primary: rgba(139, 124, 255, 0.3);
-  --glow-secondary: rgba(99, 216, 255, 0.24);
 
   /* ---- Page-level stacking layers ----
      Small local values (-1 … 10) that only lift content above a component's own
@@ -68,6 +62,7 @@
      --muted #9da5c0  ≈ --site-muted #9ba6bd
      light blue: #7eb0ff, #a3c6ff, #9fc5ff, #a9c9ff
      near-black: #070a12, #080b16, #080c14, #080b13, #080808
-     tokens with no consumers yet: --bg-soft, --panel, --panel-solid, --accent, --line, --glow-secondary
-     (removal is a Phase 2 decision)
+   Removed in Phase 2 (no consumers): --bg-soft #0d1222, --panel rgba(15,21,39,.78),
+     --panel-solid #10172a, --accent #cf9cff, --line rgba(173,181,255,.22),
+     --glow-secondary rgba(99,216,255,.24)
 */

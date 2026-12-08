@@ -15,8 +15,7 @@
 .module-dialogue,
 .glass-card,
 .feedback-panel,
-.restore-core,
-.ending-terminal {
+.restore-core {
   animation: content-rise 720ms var(--spring-bouncy) 90ms both;
 }
 
@@ -303,7 +302,6 @@ html[data-motion="reduced"] .module-dialogue,
 html[data-motion="reduced"] .glass-card,
 html[data-motion="reduced"] .feedback-panel,
 html[data-motion="reduced"] .restore-core,
-html[data-motion="reduced"] .ending-terminal,
 html[data-motion="reduced"] .project-card,
 html[data-motion="reduced"] .orbit-core,
 html[data-motion="reduced"] .feedback-icon,
