@@ -3,6 +3,7 @@
 @import "./game/home.css";
 @import "./game/scene.css";
 @import "./game/hud.css";
+@import "./game/opening.css";
 @import "../../style.css";
 @import "./effects.css";
 @import "./site.css";
