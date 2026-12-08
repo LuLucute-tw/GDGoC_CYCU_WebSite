@@ -1,34 +1,4 @@
 /* =========================================================
-   ANIMATION
-========================================================= */
-
-@keyframes radarSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbitFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-
-  50% {
-    transform: translateY(-12px) rotate(8deg);
-  }
-}
-
-@keyframes blobFloat {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate(30px, -20px) scale(1.08);
-  }
-}
-
-/* =========================================================
    RESPONSIVE
 ========================================================= */
 
