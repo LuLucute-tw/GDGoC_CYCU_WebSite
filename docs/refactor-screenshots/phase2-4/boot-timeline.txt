@@ -1,0 +1,13 @@
+Phase 2.4 extra check: boot ending timeline after moving the cues into boot-sequence.ts.
+In-app browser, vite dev http://localhost:5173/?preview=boot, MOTION on, sampled every 10 ms
+from the moment .boot-completion mounted.
+  expected (ms)  observed  state
+  1000..3230     1029..3264  10 service lines appear (BOOT_SERVICES, unchanged)
+  3480           +3512     "Startup finished" line          BOOT_READY_AT_MS
+  4800           +4838     console -> splash                CONSOLE_DURATION_MS
+  6500           +6537     "Starting community-session.target…", progress 65   SESSION_STARTING_AT_MS
+  8200           +8226     "Session ready · 正在進入社團首頁", progress 100       SESSION_READY_AT_MS
+  10400          +10464    splash -> handoff                HANDOFF_AT_MS
+  12000          +12048    overlay removed                  + HANDOFF_DURATION_MS
+Offsets of +26..+64 ms are timer and 10 ms sampling latency. The boot chime (BOOT_CHIME_AT_MS = 5550)
+is audio and was not observed; it uses the same timer list as the cues above.
