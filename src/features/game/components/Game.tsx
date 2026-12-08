@@ -10,13 +10,17 @@ import { QuizFeedbackScreen } from "../../quiz/components/QuizFeedbackScreen";
 import { QuizScreen } from "../../quiz/components/QuizScreen";
 import { StoryIntroScreen } from "../../story/components/StoryIntroScreen";
 import { useJsonResource } from "../../../hooks/useJsonResource";
+import { ContentLoadingState } from "../../../components/ui/ContentLoadingState";
 import { parseGameStory, parseQuestions } from "../../../data/content-loader";
 import type { GameStory, Question, TopicId } from "../../../types/content.types";
 
 export function Game({ onComplete, onEnding, onReveal, desktopReady }: BootCallbacks) {
   const { data, error, retry } = useJsonResource("game/questions.json", parseQuestions);
   const story = useJsonResource("game/story.json", parseGameStory);
-  if (!data || !story.data) return <div className="content-loading" role="status"><span>CYCU OS / INITRAMFS</span><h1>{error ?? story.error ?? "正在載入修復任務…"}</h1>{(error || story.error) && <button onClick={() => { retry(); story.retry(); }}>重新載入</button>}</div>;
+  if (!data || !story.data) {
+    const failure = error ?? story.error;
+    return <ContentLoadingState label="CYCU OS / INITRAMFS" message={failure ?? "正在載入修復任務…"} onRetry={failure ? () => { retry(); story.retry(); } : undefined} />;
+  }
   return <LoadedGame plot={story.data} questions={data} onComplete={onComplete} onEnding={onEnding} onReveal={onReveal} desktopReady={desktopReady} />;
 }
 function LoadedGame({ plot, questions, onComplete, onEnding, onReveal, desktopReady }: BootCallbacks & { plot: GameStory; questions: Record<TopicId, readonly Question[]> }) {

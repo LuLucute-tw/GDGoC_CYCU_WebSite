@@ -1,0 +1,15 @@
+PASS  desktop: no horizontal overflow on club site
+PASS  desktop: nav visible and anchor navigation offsets sticky header
+PASS  desktop: officer term switch
+PASS  desktop: calendar next/previous month
+PASS  desktop: motion toggle updates html[data-motion] and storage
+PASS  desktop: sound toggle flips aria-pressed and storage
+PASS  desktop: PLAY GAME opens game, BACK TO CLUB returns without changing cookie
+PASS  mobile: no horizontal overflow on club site
+PASS  mobile: nav visible and anchor navigation offsets sticky header
+PASS  mobile: officer term switch
+PASS  mobile: calendar next/previous month
+PASS  mobile: motion toggle updates html[data-motion] and storage
+PASS  mobile: sound toggle flips aria-pressed and storage
+PASS  mobile: PLAY GAME opens game, BACK TO CLUB returns without changing cookie
+console errors: 0
