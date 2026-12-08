@@ -1,0 +1,15 @@
+
+> gdgoc-cycu-webgame@1.0.0 build
+> tsc -b && vite build
+
+[36mvite v8.3.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+[33m[plugin rolldown:vite-resolve] Module "https" has been externalized for browser compatibility, imported by "C:/Users/peter/Downloads/GDGoC_CYCU_WebSite-main/GDGoC_CYCU_WebSite-main/node_modules/public-google-sheets-parser/src/fetch.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+✓ 68 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.01 kB │ gzip:  0.59 kB
+dist/assets/index-GrnDwmjx.css   51.02 kB │ gzip: 11.94 kB
+dist/assets/index-Dp5ko_I3.js   266.14 kB │ gzip: 83.39 kB
+
+[32m✓ built in 181ms[39m

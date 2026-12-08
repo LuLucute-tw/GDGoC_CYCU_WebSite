@@ -1,0 +1,13 @@
+
+> gdgoc-cycu-webgame@1.0.0 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Users/peter/Downloads/GDGoC_CYCU_WebSite-main/GDGoC_CYCU_WebSite-main
+
+
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+   Start at  00:41:34
+   Duration  2.48s (environment 71%, setup 11%, tests 8%, transform 6%, import 3%)
+

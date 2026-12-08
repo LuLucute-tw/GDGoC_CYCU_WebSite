@@ -1,0 +1,2144 @@
+
+> gdgoc-cycu-webgame@1.0.0 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Users/peter/Downloads/GDGoC_CYCU_WebSite-main/GDGoC_CYCU_WebSite-main
+
+ ❯ src/app/App.boot.test.tsx (2 tests | 2 failed) 64ms
+   × starts the desktop with the logo release, then removes all temporary phase classes 52ms
+   × turning motion off during the reveal completes the handoff and cannot replay it on toggle 11ms
+stderr | src/features/site/tests/CalendarSection.test.tsx > CalendarSection > opens on the current month and marks today
+Error fetching spreadsheet data: TypeError: response.text is not a function
+    at PublicGoogleSheetsParser.getSpreadsheetDataUsingFetch (C:\Users\peter\Downloads\GDGoC_CYCU_WebSite-main\GDGoC_CYCU_WebSite-main\node_modules\public-google-sheets-parser\src\index.js:42:55)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at PublicGoogleSheetsParser.parse (C:\Users\peter\Downloads\GDGoC_CYCU_WebSite-main\GDGoC_CYCU_WebSite-main\node_modules\public-google-sheets-parser\src\index.js:93:33)
+
+ ❯ src/features/site/tests/ClubSite.test.tsx (3 tests | 1 failed) 1303ms
+   ❯ ClubSite (3)
+     × makes the retry screen available to the boot handoff if fetching fails 1018ms
+stderr | src/features/site/tests/CalendarSection.test.tsx > CalendarSection > fetches only the newly selected month file
+Error fetching spreadsheet data: TypeError: response.text is not a function
+    at PublicGoogleSheetsParser.getSpreadsheetDataUsingFetch (C:\Users\peter\Downloads\GDGoC_CYCU_WebSite-main\GDGoC_CYCU_WebSite-main\node_modules\public-google-sheets-parser\src\index.js:42:55)
+    at PublicGoogleSheetsParser.parse (C:\Users\peter\Downloads\GDGoC_CYCU_WebSite-main\GDGoC_CYCU_WebSite-main\node_modules\public-google-sheets-parser\src\index.js:93:33)
+
+stderr | src/features/site/tests/CalendarSection.test.tsx > CalendarSection > fetches only the newly selected month file
+Error fetching spreadsheet data: TypeError: response.text is not a function
+    at PublicGoogleSheetsParser.getSpreadsheetDataUsingFetch (C:\Users\peter\Downloads\GDGoC_CYCU_WebSite-main\GDGoC_CYCU_WebSite-main\node_modules\public-google-sheets-parser\src\index.js:42:55)
+    at PublicGoogleSheetsParser.parse (C:\Users\peter\Downloads\GDGoC_CYCU_WebSite-main\GDGoC_CYCU_WebSite-main\node_modules\public-google-sheets-parser\src\index.js:93:33)
+
+ ❯ src/features/site/tests/CalendarSection.test.tsx (3 tests | 3 failed) 3171ms
+   ❯ CalendarSection (3)
+     × opens on the current month and marks today 1060ms
+     × fetches only the newly selected month file 1087ms
+     × links published registration dates but not tentative or unsafe links 1023ms
+ ❯ src/features/game/tests/Game.test.tsx (3 tests | 3 failed) 3065ms
+   ❯ Game (3)
+     × automatically opens the game and can skip the opening sequence 1029ms
+     × returns completed players to the home screen 1018ms
+     × asks every fetched question, completes the cookie, and opens the club on the next visit 1017ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/App.boot.test.tsx > starts the desktop with the logo release, then removes all temporary phase classes
+AssertionError: expected null not to be null
+ ❯ mountBoot src/app/App.boot.test.tsx:28:52
+     26|   expect(document.querySelector(".club-site-stage--preparing")).not.to…
+     27|   expect(document.querySelector(".club-site-stage")).toHaveAttribute("…
+     28|   expect(document.querySelector(".club-hero")).not.toBeNull();
+       |                                                    ^
+     29| }
+     30|
+ ❯ src/app/App.boot.test.tsx:42:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/app/App.boot.test.tsx > turning motion off during the reveal completes the handoff and cannot replay it on toggle
+AssertionError: expected null not to be null
+ ❯ mountBoot src/app/App.boot.test.tsx:28:52
+     26|   expect(document.querySelector(".club-site-stage--preparing")).not.to…
+     27|   expect(document.querySelector(".club-site-stage")).toHaveAttribute("…
+     28|   expect(document.querySelector(".club-hero")).not.toBeNull();
+       |                                                    ^
+     29| }
+     30|
+ ❯ src/app/App.boot.test.tsx:53:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/features/site/tests/CalendarSection.test.tsx > CalendarSection > opens on the current month and marks today
+AssertionError: expected "vi.fn()" to be called with arguments: [ '/data/calendar/2026-09.json', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/data/calendar/2026-09.json",
+-   Any<Object>,
++   "https://docs.google.com/spreadsheets/d/1ocxlqvQHydSy8uqs7ROk0JnxW0HQM9d5sf-MdbuanU0/gviz/tq?sheet=calendar",
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"club-section calendar-section"[39m
+        [33mid[39m=[32m"calendar"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"club-shell"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m05 / CALENDAR[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0m下一次，一起出現[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0m一起安排下次見面。活動開放報名後，可點選日期前往活動頁；尚未公告的場次請留意社群更新。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"calendar-layout"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"calendar-panel"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"calendar-toolbar"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"上一個月"[39m
+                [36m>[39m
+                  [0m←[0m
+                [36m</button>[39m
+                [36m<div>[39m
+                  [36m<strong>[39m
+                    [0m2026[0m
+                  [36m</strong>[39m
+                  [36m<h3>[39m
+                    [0m9月[0m
+                  [36m</h3>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"下一個月"[39m
+                [36m>[39m
+                  [0m→[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"calendar-weekdays"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mSUN[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mMON[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mTUE[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mWED[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mTHU[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mFRI[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mSAT[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"calendar-grid "[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day is-empty"[39m
+                [36m/>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day is-empty"[39m
+                [36m/>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m1[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m2[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m3[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m4[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m5[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m6[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m7[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m8[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m9[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m10[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m11[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m12[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m13[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33maria-current[39m=[32m"date"[39m
+                  [33mclass[39m=[32m"calendar-day is-today "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m14[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m15[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m16[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m17[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m18[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m19[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m20[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m21[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m22[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m23[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m24[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m25[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m26[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m27[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m28[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m29[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m30[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<aside[39m
+              [33mclass[39m=[32m"calendar-agenda"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"agenda-label"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mMONTHLY LOG[0m
+                [36m</span>[39m
+                [36m<strong>[39m
+                  [0m09[0m
+                  [0m / [0m
+                  [0m2026[0m
+                [36m</strong>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"agenda-state"[39m
+              [36m>[39m
+                [0m這個月份暫時無法載入[0m
+              [36m</p>[39m
+            [36m</aside>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/features/site/tests/CalendarSection.test.tsx:37:43
+     35|     expect(screen.getByText("9月")).toBeInTheDocument();
+     36|     expect(screen.getByText("14").closest(".calendar-day")).toHaveClas…
+     37|     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/data/…
+       |                                           ^
+     38|   });
+     39|
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/features/site/tests/CalendarSection.test.tsx > CalendarSection > fetches only the newly selected month file
+AssertionError: expected last "vi.fn()" call to have been called with [ '/data/calendar/2026-10.json', …(1) ]
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"club-section calendar-section"[39m
+        [33mid[39m=[32m"calendar"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"club-shell"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"section-heading"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m05 / CALENDAR[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0m下一次，一起出現[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0m一起安排下次見面。活動開放報名後，可點選日期前往活動頁；尚未公告的場次請留意社群更新。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"calendar-layout"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"calendar-panel"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"calendar-toolbar"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"上一個月"[39m
+                [36m>[39m
+                  [0m←[0m
+                [36m</button>[39m
+                [36m<div>[39m
+                  [36m<strong>[39m
+                    [0m2026[0m
+                  [36m</strong>[39m
+                  [36m<h3>[39m
+                    [0m10月[0m
+                  [36m</h3>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"下一個月"[39m
+                [36m>[39m
+                  [0m→[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"calendar-weekdays"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mSUN[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mMON[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mTUE[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mWED[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mTHU[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mFRI[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0mSAT[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"calendar-grid "[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day is-empty"[39m
+                [36m/>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day is-empty"[39m
+                [36m/>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day is-empty"[39m
+                [36m/>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day is-empty"[39m
+                [36m/>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m1[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m2[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m3[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m4[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m5[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m6[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m7[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m8[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m9[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m10[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m11[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m12[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m13[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m14[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m15[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m16[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m17[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m18[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m19[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m20[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m21[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m22[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m23[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m24[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m25[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m26[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m27[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m28[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m29[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m30[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"calendar-day  "[39m
+                [36m>[39m
+                  [36m<b>[39m
+                    [0m31[0m
+                  [36m</b>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<aside[39m
+              [33mclass[39m=[32m"calendar-agenda"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"agenda-label"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mMONTHLY LOG[0m
+                [36m</span>[39m
+                [36m<strong>[39m
+                  [0m10[0m
+                  [0m / [0m
+                  [0m2026[0m
+                [36m</strong>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"agenda-state"[39m
+              [36m>[39m
+                [0m這個月份暫時無法載入[0m
+              [36m</p>[39m
+            [36m</aside>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected
++ Received
+
+  [
+-   "/data/calendar/2026-10.json",
+-   Any<Object>,
++   "https://docs.google.com/spreadsheets/d/1ocxlqvQHydSy8uqs7ROk0JnxW0HQM9d5sf-MdbuanU0/gviz/tq?sheet=calendar",
+  ]
+
+ ❯ src/features/site/tests/CalendarSection.test.tsx:46:43
+     44|     fireEvent.click(screen.getByRole("button", { name: "下一個月" }));
+     45|
+     46|     await waitFor(() => expect(fetchMock).toHaveBeenLastCalledWith("/d…
+       |                                           ^
+     47|     expect(screen.getByText("10月")).toBeInTheDocument();
+     48|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/features/site/tests/CalendarSection.test.tsx > CalendarSection > links published registration dates but not tentative or unsafe links
+TestingLibraryElementError: Unable to find role="link" and name "2026-09-16 期初社大：開啟活動報名頁（新分頁）"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"club-section calendar-section"[39m
+      [33mid[39m=[32m"calendar"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"club-shell"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"section-heading"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m05 / CALENDAR[0m
+          [36m</span>[39m
+          [36m<h2>[39m
+            [0m下一次，一起出現[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m一起安排下次見面。活動開放報名後，可點選日期前往活動頁；尚未公告的場次請留意社群更新。[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"calendar-layout"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"calendar-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"calendar-toolbar"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"上一個月"[39m
+              [36m>[39m
+                [0m←[0m
+              [36m</button>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0m2026[0m
+                [36m</strong>[39m
+                [36m<h3>[39m
+                  [0m9月[0m
+                [36m</h3>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"下一個月"[39m
+              [36m>[39m
+                [0m→[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"calendar-weekdays"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mSUN[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mMON[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mTUE[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mWED[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mTHU[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mFRI[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mSAT[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"calendar-grid "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day is-empty"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day is-empty"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m1[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m2[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m3[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m4[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m5[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m6[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m7[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m8[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m9[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m10[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m11[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m12[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m13[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33maria-current[39m=[32m"date"[39m
+                [33mclass[39m=[32m"calendar-day is-today "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m14[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m15[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m16[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m17[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m18[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m19[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m20[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m21[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m22[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m23[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m24[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m25[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m26[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m27[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m28[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m29[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m30[0m
+                [36m</b>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<aside[39m
+            [33mclass[39m=[32m"calendar-agenda"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"agenda-label"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mMONTHLY LOG[0m
+              [36m</span>[39m
+              [36m<strong>[39m
+                [0m09[0m
+                [0m / [0m
+                [0m2026[0m
+              [36m</strong>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"agenda-state"[39m
+            [36m>[39m
+              [0m這個月份暫時無法載入[0m
+            [36m</p>[39m
+          [36m</aside>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"club-section calendar-section"[39m
+      [33mid[39m=[32m"calendar"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"club-shell"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"section-heading"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m05 / CALENDAR[0m
+          [36m</span>[39m
+          [36m<h2>[39m
+            [0m下一次，一起出現[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m一起安排下次見面。活動開放報名後，可點選日期前往活動頁；尚未公告的場次請留意社群更新。[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"calendar-layout"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"calendar-panel"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"calendar-toolbar"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"上一個月"[39m
+              [36m>[39m
+                [0m←[0m
+              [36m</button>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0m2026[0m
+                [36m</strong>[39m
+                [36m<h3>[39m
+                  [0m9月[0m
+                [36m</h3>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"下一個月"[39m
+              [36m>[39m
+                [0m→[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"calendar-weekdays"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mSUN[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mMON[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mTUE[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mWED[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mTHU[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mFRI[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mSAT[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"calendar-grid "[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day is-empty"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day is-empty"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m1[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m2[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m3[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m4[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m5[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m6[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m7[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m8[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m9[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m10[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m11[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m12[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m13[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33maria-current[39m=[32m"date"[39m
+                [33mclass[39m=[32m"calendar-day is-today "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m14[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m15[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m16[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m17[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m18[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m19[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m20[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m21[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m22[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m23[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m24[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m25[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m26[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m27[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m28[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m29[0m
+                [36m</b>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"calendar-day  "[39m
+              [36m>[39m
+                [36m<b>[39m
+                  [0m30[0m
+                [36m</b>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<aside[39m
+            [33mclass[39m=[32m"calendar-agenda"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"agenda-label"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mMONTHLY LOG[0m
+              [36m</span>[39m
+              [36m<strong>[39m
+                [0m09[0m
+                [0m / [0m
+                [0m2026[0m
+              [36m</strong>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"agenda-state"[39m
+            [36m>[39m
+              [0m這個月份暫時無法載入[0m
+            [36m</p>[39m
+          [36m</aside>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/site/tests/CalendarSection.test.tsx:57:35
+     55|     ] }), { headers: { "content-type": "application/json" } }))));
+     56|     render(<CalendarSection />);
+     57|     const dateLink = await screen.findByRole("link", { name: "2026-09-…
+       |                                   ^
+     58|     expect(dateLink).toHaveAttribute("href", "https://gdg.community.de…
+     59|     expect(dateLink).toHaveAttribute("target", "_blank");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/features/site/tests/ClubSite.test.tsx > ClubSite > makes the retry screen available to the boot handoff if fetching fails
+TestingLibraryElementError: Unable to find role="button" and name "重新載入"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"club-site"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"club-header"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"回到首頁"[39m
+          [33mclass[39m=[32m"club-brand"[39m
+          [33mhref[39m=[32m"#top"[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m""[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"club-logo club-brand__mark"[39m
+            [33mheight[39m=[32m"244"[39m
+            [33msrc[39m=[32m"/images/gdgoc-logo.png"[39m
+            [33mwidth[39m=[32m"425"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0mGDG on Campus[0m
+            [36m<small>[39m
+              [0mCYCU[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"社團網站導覽"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#about"[39m
+          [36m>[39m
+            [0m關於我們[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#members"[39m
+          [36m>[39m
+            [0m幹部成員[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#activities"[39m
+          [36m>[39m
+            [0m活動[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#courses"[39m
+          [36m>[39m
+            [0m社課[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#calendar"[39m
+          [36m>[39m
+            [0m行事曆[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#vision"[39m
+          [36m>[39m
+            [0m未來展望[0m
+          [36m</a>[39m
+        [36m</nav>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"header-game-button"[39m
+        [36m>[39m
+          [0mPLAY GAME [0m
+          [36m<span>[39m
+            [0m↗[0m
+          [36m</span>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<main>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"club-hero"[39m
+          [33mid[39m=[32m"top"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"hero-aurora hero-aurora--one"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"hero-aurora hero-aurora--two"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"club-shell club-hero__grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"club-hero__copy"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"club-eyebrow"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0m●[0m
+                [36m</span>[39m
+                [0m GOOGLE DEVELOPER GROUPS ON CAMPUS[0m
+              [36m</div>[39m
+              [36m<h1>[39m
+                [0mOPEN SOURCE[0m
+                [36m<br />[39m
+                [36m<em>[39m
+                  [0mSTARTS HERE.[0m
+                [36m</em>[39m
+              [36m</h1>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"club-hero__lead"[39m
+              [36m>[39m
+                [0m中原大學開源軟體開發社[0m
+              [36m</p>[39m
+              [36m<p>[39m
+                [0m由 Google 官方支持的學生技術社群。一起寫程式、探索 AI、動手做專案，找到能並肩開發的夥伴。[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"club-hero__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"primary-action"[39m
+                [36m>[39m
+                  [0m進入互動體驗 [0m
+                  [36m<span>[39m
+                    [0m→[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"secondary-action"[39m
+                  [33mhref[39m=[32m"#about"[39m
+                [36m>[39m
+                  [0m認識我們[0m
+                [36m</a>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"club-hero__visual"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"community-orbit"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"orbit-label orbit-label--a"[39m
+                [36m>[39m
+                  [0mCODE[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"orbit-label orbit-label--b"[39m
+                [36m>[39m
+                  [0mAI[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"orbit-label orbit-label--c"[39m
+                [36m>[39m
+                  [0mOPEN[0m
+                [36m</span>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"community-orbit__ring ring-a"[39m
+                [36m/>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"community-orbit__ring ring-b"[39m
+                [36m/>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"community-orbit__core"[39m
+                [36m>[39m
+                  [36m<img[39m
+                    [33malt[39m=[32m""[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"club-logo "[39m
+                    [33mheight[39m=[32m"244"[39m
+                    [33msrc[39m=[32m"/images/gdgoc-logo.png"[39m
+                    [33mwidth[39m=[32m"425"[39m
+                  [36m/>[39m
+                  [36m<small>[39m
+                    [0mCYCU[0m
+                  [36m</small>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"hero-status"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mCOMMUNITY STATUS[0m
+                [36m</span>[39m
+                [36m<strong>[39m
+                  [36m<i />[39m
+                  [0m ONLINE[0m
+                [36m</strong>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"club-shell community-stats"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<strong>[39m
+                [0m01[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mLEARN[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div>...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"club-site"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"club-header"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"回到首頁"[39m
+          [33mclass[39m=[32m"club-brand"[39m
+          [33mhref[39m=[32m"#top"[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m""[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"club-logo club-brand__mark"[39m
+            [33mheight[39m=[32m"244"[39m
+            [33msrc[39m=[32m"/images/gdgoc-logo.png"[39m
+            [33mwidth[39m=[32m"425"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0mGDG on Campus[0m
+            [36m<small>[39m
+              [0mCYCU[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"社團網站導覽"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#about"[39m
+          [36m>[39m
+            [0m關於我們[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#members"[39m
+          [36m>[39m
+            [0m幹部成員[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#activities"[39m
+          [36m>[39m
+            [0m活動[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#courses"[39m
+          [36m>[39m
+            [0m社課[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#calendar"[39m
+          [36m>[39m
+            [0m行事曆[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#vision"[39m
+          [36m>[39m
+            [0m未來展望[0m
+          [36m</a>[39m
+        [36m</nav>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"header-game-button"[39m
+        [36m>[39m
+          [0mPLAY GAME [0m
+          [36m<span>[39m
+            [0m↗[0m
+          [36m</span>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<main>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"club-hero"[39m
+          [33mid[39m=[32m"top"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"hero-aurora hero-aurora--one"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"hero-aurora hero-aurora--two"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"club-shell club-hero__grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"club-hero__copy"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"club-eyebrow"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0m●[0m
+                [36m</span>[39m
+                [0m GOOGLE DEVELOPER GROUPS ON CAMPUS[0m
+              [36m</div>[39m
+              [36m<h1>[39m
+                [0mOPEN SOURCE[0m
+                [36m<br />[39m
+                [36m<em>[39m
+                  [0mSTARTS HERE.[0m
+                [36m</em>[39m
+              [36m</h1>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"club-hero__lead"[39m
+              [36m>[39m
+                [0m中原大學開源軟體開發社[0m
+              [36m</p>[39m
+              [36m<p>[39m
+                [0m由 Google 官方支持的學生技術社群。一起寫程式、探索 AI、動手做專案，找到能並肩開發的夥伴。[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"club-hero__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"primary-action"[39m
+                [36m>[39m
+                  [0m進入互動體驗 [0m
+                  [36m<span>[39m
+                    [0m→[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"secondary-action"[39m
+                  [33mhref[39m=[32m"#about"[39m
+                [36m>[39m
+                  [0m認識我們[0m
+                [36m</a>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"club-hero__visual"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"community-orbit"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"orbit-label orbit-label--a"[39m
+                [36m>[39m
+                  [0mCODE[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"orbit-label orbit-label--b"[39m
+                [36m>[39m
+                  [0mAI[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"orbit-label orbit-label--c"[39m
+                [36m>[39m
+                  [0mOPEN[0m
+                [36m</span>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"community-orbit__ring ring-a"[39m
+                [36m/>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"community-orbit__ring ring-b"[39m
+                [36m/>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"community-orbit__core"[39m
+                [36m>[39m
+                  [36m<img[39m
+                    [33malt[39m=[32m""[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"club-logo "[39m
+                    [33mheight[39m=[32m"244"[39m
+                    [33msrc[39m=[32m"/images/gdgoc-logo.png"[39m
+                    [33mwidth[39m=[32m"425"[39m
+                  [36m/>[39m
+                  [36m<small>[39m
+                    [0mCYCU[0m
+                  [36m</small>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"hero-status"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mCOMMUNITY STATUS[0m
+                [36m</span>[39m
+                [36m<strong>[39m
+                  [36m<i />[39m
+                  [0m ONLINE[0m
+                [36m</strong>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"club-shell community-stats"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<strong>[39m
+                [0m01[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mLEARN[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div>...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/site/tests/ClubSite.test.tsx:26:25
+     24|     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Networ…
+     25|     render(<ClubSite onPlay={vi.fn()} onReady={onReady} />);
+     26|     expect(await screen.findByRole("button", { name: "重新載入" })).toBeIn…
+       |                         ^
+     27|     await waitFor(() => expect(onReady).toHaveBeenCalledOnce());
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/features/game/tests/Game.test.tsx > Game > automatically opens the game and can skip the opening sequence
+TestingLibraryElementError: Unable to find role="button" and name `/skip/i`
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"content-loading"[39m
+      [33mrole[39m=[32m"status"[39m
+    [36m>[39m
+      [36m<span>[39m
+        [0mCYCU OS / INITRAMFS[0m
+      [36m</span>[39m
+      [36m<h1>[39m
+        [0m內容載入失敗，請確認連線後重試。[0m
+      [36m</h1>[39m
+      [36m<button>[39m
+        [0m重新載入[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"content-loading"[39m
+      [33mrole[39m=[32m"status"[39m
+    [36m>[39m
+      [36m<span>[39m
+        [0mCYCU OS / INITRAMFS[0m
+      [36m</span>[39m
+      [36m<h1>[39m
+        [0m內容載入失敗，請確認連線後重試。[0m
+      [36m</h1>[39m
+      [36m<button>[39m
+        [0m重新載入[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/game/tests/Game.test.tsx:22:25
+     20|   it("automatically opens the game and can skip the opening sequence",…
+     21|     render(<AudioUIProvider><Game /></AudioUIProvider>);
+     22|     expect(await screen.findByRole("button", { name: /skip/i })).toBeI…
+       |                         ^
+     23|     fireEvent.click(screen.getByRole("button", { name: /skip/i }));
+     24|     expect(screen.getByRole("heading", { name: "THE PROJECT IS BROKEN.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/features/game/tests/Game.test.tsx > Game > returns completed players to the home screen
+TestingLibraryElementError: Unable to find role="button" and name "進入 Unknown Project"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"content-loading"[39m
+      [33mrole[39m=[32m"status"[39m
+    [36m>[39m
+      [36m<span>[39m
+        [0mCYCU OS / INITRAMFS[0m
+      [36m</span>[39m
+      [36m<h1>[39m
+        [0m內容載入失敗，請確認連線後重試。[0m
+      [36m</h1>[39m
+      [36m<button>[39m
+        [0m重新載入[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"content-loading"[39m
+      [33mrole[39m=[32m"status"[39m
+    [36m>[39m
+      [36m<span>[39m
+        [0mCYCU OS / INITRAMFS[0m
+      [36m</span>[39m
+      [36m<h1>[39m
+        [0m內容載入失敗，請確認連線後重試。[0m
+      [36m</h1>[39m
+      [36m<button>[39m
+        [0m重新載入[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/game/tests/Game.test.tsx:30:25
+     28|     document.cookie = "gdgoc_game_completed=true; Path=/; SameSite=Lax…
+     29|     render(<AudioUIProvider><Game /></AudioUIProvider>);
+     30|     expect(await screen.findByRole("button", { name: "進入 Unknown Proje…
+       |                         ^
+     31|     expect(screen.queryByRole("heading", { name: "THE PROJECT IS BROKE…
+     32|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/features/game/tests/Game.test.tsx > Game > asks every fetched question, completes the cookie, and opens the club on the next visit
+TestingLibraryElementError: Unable to find role="button" and name `/skip/i`
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+      [33mdata-boot-motion[39m=[32m"full"[39m
+      [33mstyle[39m=[32m"--boot-handoff-duration: 1600ms;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"game-experience "[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"game-exit"[39m
+        [36m>[39m
+          [0m← BACK TO CLUB[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"content-loading"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCYCU OS / INITRAMFS[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0m內容載入失敗，請確認連線後重試。[0m
+          [36m</h1>[39m
+          [36m<button>[39m
+            [0m重新載入[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-controls"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"關閉動畫"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ui-toggle motion-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"motion-toggle__glyph"[39m
+          [36m>[39m
+            [0m✦[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mMOTION ON[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"關閉互動音效"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ui-toggle sound-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"sound-toggle__waves"[39m
+          [36m>[39m
+            [36m<i />[39m
+            [36m<i />[39m
+            [36m<i />[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mSOUND ON[0m
+          [36m</span>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+      [33mdata-boot-motion[39m=[32m"full"[39m
+      [33mstyle[39m=[32m"--boot-handoff-duration: 1600ms;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"game-experience "[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"game-exit"[39m
+        [36m>[39m
+          [0m← BACK TO CLUB[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"content-loading"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCYCU OS / INITRAMFS[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0m內容載入失敗，請確認連線後重試。[0m
+          [36m</h1>[39m
+          [36m<button>[39m
+            [0m重新載入[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-controls"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"關閉動畫"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ui-toggle motion-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"motion-toggle__glyph"[39m
+          [36m>[39m
+            [0m✦[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mMOTION ON[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"關閉互動音效"[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"ui-toggle sound-toggle"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"sound-toggle__waves"[39m
+          [36m>[39m
+            [36m<i />[39m
+            [36m<i />[39m
+            [36m<i />[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mSOUND ON[0m
+          [36m</span>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/game/tests/Game.test.tsx:35:34
+     33|   it("asks every fetched question, completes the cookie, and opens the…
+     34|     render(<App />);
+     35|     fireEvent.click(await screen.findByRole("button", { name: /skip/i …
+       |                                  ^
+     36|     fireEvent.click(screen.getByRole("button", { name: "ACCEPT TASK" }…
+     37|     for (const questions of Object.values(bank)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  4 failed | 3 passed (7)
+      Tests  9 failed | 16 passed (25)
+   Start at  00:40:29
+   Duration  5.40s (environment 48%, tests 36%, setup 8%, transform 5%, import 2%)
+
