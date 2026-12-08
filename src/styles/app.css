@@ -1,0 +1,3 @@
+/* App shell (src/app/App.tsx): the game container and its BACK TO CLUB button.
+   Boot-handoff overrides (.game-experience--completing) stay in boot-completion.css. */
+.game-experience { position: relative; min-height: 100vh; }.game-exit { position: fixed; z-index: var(--z-game-exit); top: 18px; left: 18px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.22); color: white; background: rgba(7,10,18,.72); backdrop-filter: blur(10px); cursor: pointer; font: 600 .62rem var(--mono); letter-spacing: .08em; }

@@ -680,8 +680,6 @@
   letter-spacing: .08em;
 }
 
-.game-experience { position: relative; min-height: 100vh; }.game-exit { position: fixed; z-index: var(--z-game-exit); top: 18px; left: 18px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.22); color: white; background: rgba(7,10,18,.72); backdrop-filter: blur(10px); cursor: pointer; font: 600 .62rem var(--mono); letter-spacing: .08em; }
-
 @keyframes site-spin { to { transform: rotate(360deg); } }
 @keyframes site-float { 50% { transform: translate3d(0, 28px, 0) scale(1.08); } }
 @keyframes site-enter { from { opacity: 0; transform: translateY(12px); } }
