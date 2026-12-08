@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { loadSheet, type SheetRow } from "../lib/sheets";
+import { ContentNotFoundError, loadJson } from "../lib/content";
 import type { CalendarEvent, CalendarEventType, CalendarMonthData } from "../types/calendar.types";
 
 interface CalendarRequestState {
@@ -10,42 +10,42 @@ interface CalendarRequestState {
 
 const EVENT_TYPES: readonly CalendarEventType[] = ["meeting", "activity", "course", "project", "holiday"];
 const EVENT_STATUSES = ["planned", "tentative", "confirmed"] as const;
+const OPTIONAL_TEXT = ["time", "location", "description", "host", "registrationUrl"] as const;
+
+const pad = (value: number) => String(value).padStart(2, "0");
+const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : undefined);
 
 /**
- * calendar 分頁的一列 → CalendarEvent。
- * 欄位：id, date (yyyy-mm-dd), title, type, description, status, time_start, time_end，
- * 另可加 location, host, registrationUrl, notice 欄。缺日期、標題或類型不符的列會略過。
+ * public/data/calendar/YYYY-MM.json 的一筆 event → CalendarEvent。
+ * 必填 date (yyyy-mm-dd)、title、type；缺少或類型不符的活動會略過，其餘欄位選填。
  */
-export function toCalendarEvent(row: SheetRow): CalendarEvent | null {
-  const date = row.date?.trim();
-  const type = row.type?.trim() as CalendarEventType;
-  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !row.title || !EVENT_TYPES.includes(type)) return null;
-  const status = EVENT_STATUSES.find(value => value === row.status?.trim());
-  const time = [row.time_start, row.time_end].map(value => value?.trim()).filter(Boolean).join("–");
-  return {
-    id: row.id ? `event-${row.id}` : `event-${date}-${row.title}`,
-    date,
-    title: row.title,
-    type,
-    ...(row.description && { description: row.description }),
-    ...(status && { status }),
-    ...(time && { time }),
-    ...(row.location && { location: row.location }),
-    ...(row.host && { host: row.host }),
-    ...(row.registrationUrl && { registrationUrl: row.registrationUrl.trim() }),
-  };
+export function toCalendarEvent(value: unknown): CalendarEvent | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const item = value as Record<string, unknown>;
+  const date = text(item.date);
+  const title = text(item.title);
+  const type = text(item.type) as CalendarEventType | undefined;
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !title || !type || !EVENT_TYPES.includes(type)) return null;
+  const status = EVENT_STATUSES.find(candidate => candidate === text(item.status));
+  const optional = Object.fromEntries(OPTIONAL_TEXT.flatMap(key => { const v = text(item[key]); return v ? [[key, v]] : []; }));
+  return { id: text(item.id) ?? `event-${date}-${title}`, date, title, type, ...(status && { status }), ...optional };
 }
 
-export function selectMonth(rows: readonly SheetRow[], year: number, month: number): CalendarMonthData {
-  const prefix = `${year}-${String(month).padStart(2, "0")}-`;
-  const monthRows = rows.filter(row => row.date?.trim().startsWith(prefix));
-  const events = monthRows.map(toCalendarEvent).filter((event): event is CalendarEvent => event !== null).sort((a, b) => a.date.localeCompare(b.date));
-  const notice = monthRows.find(row => row.notice?.trim())?.notice.trim();
+/** 驗證單月檔案；只保留日期落在該月的活動並依日期排序。 */
+export function parseCalendarMonth(value: unknown, year: number, month: number): CalendarMonthData {
+  if (!value || typeof value !== "object" || Array.isArray(value) || !Array.isArray((value as { events?: unknown }).events)) throw new Error("Invalid calendar month");
+  const root = value as { events: unknown[]; notice?: unknown };
+  const prefix = `${year}-${pad(month)}-`;
+  const events = root.events.map(toCalendarEvent)
+    .filter((event): event is CalendarEvent => event !== null && event.date.startsWith(prefix))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const notice = text(root.notice);
   return { year, month, events, ...(notice && { notice }) };
 }
 
+/** 只讀目前選擇的月份；尚未建立檔案的月份視為沒有公開活動。 */
 export function useMonthlyCalendar(year: number, month: number): CalendarRequestState {
-  const monthKey = `${year}-${String(month).padStart(2, "0")}`;
+  const monthKey = `${year}-${pad(month)}`;
   const [state, setState] = useState<CalendarRequestState & { readonly requestKey: string }>({
     data: null,
     loading: true,
@@ -55,9 +55,13 @@ export function useMonthlyCalendar(year: number, month: number): CalendarRequest
 
   useEffect(() => {
     let active = true;
-    // 整張 calendar 分頁只抓一次（loadSheet 會快取），切換月份時在本地篩選。
-    void loadSheet("calendar")
-      .then(rows => { if (active) setState({ data: selectMonth(rows, year, month), loading: false, error: null, requestKey: monthKey }); })
+    void loadJson(`calendar/${monthKey}.json`)
+      .then(value => parseCalendarMonth(value, year, month))
+      .catch(error => {
+        if (error instanceof ContentNotFoundError) return { year, month, events: [] } satisfies CalendarMonthData;
+        throw error;
+      })
+      .then(data => { if (active) setState({ data, loading: false, error: null, requestKey: monthKey }); })
       .catch(() => { if (active) setState({ data: null, loading: false, error: "這個月份暫時無法載入", requestKey: monthKey }); });
     return () => { active = false; };
   }, [month, monthKey, year]);

@@ -2,15 +2,18 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ClubSite } from "../components/ClubSite";
 import club from "../../../../public/data/club.json";
-import { keyValueRows, sheetFetch } from "../../../test/sheets";
-import { clearSheetCache } from "../../../lib/sheets";
+
+/** club.json 回傳社團內容；行事曆月份檔回傳 404，視為當月無活動。 */
+const jsonFetch = (url: string) => Promise.resolve(url.endsWith("/data/club.json")
+  ? new Response(JSON.stringify(club), { headers: { "content-type": "application/json" } })
+  : new Response("Not found", { status: 404 }));
 
 describe("ClubSite", () => {
-  afterEach(() => { cleanup(); clearSheetCache(); vi.unstubAllGlobals(); });
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
   it("shows the club as the primary experience and exposes the game entry", async () => {
     const onPlay = vi.fn();
-    vi.stubGlobal("fetch", vi.fn(sheetFetch({ club: keyValueRows(club), calendar: null })));
+    vi.stubGlobal("fetch", vi.fn(jsonFetch));
     render(<ClubSite onPlay={onPlay} />);
 
     expect(await screen.findByRole("heading", { name: /OPEN SOURCE\s*STARTS HERE/i })).toBeInTheDocument();
@@ -37,7 +40,7 @@ describe("ClubSite", () => {
       return frames.length;
     }));
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
-    vi.stubGlobal("fetch", vi.fn(sheetFetch({ club: keyValueRows(club) })));
+    vi.stubGlobal("fetch", vi.fn(jsonFetch));
     render(<ClubSite onPlay={vi.fn()} />);
     await screen.findByRole("navigation", { name: "社團網站導覽" });
     const header = document.querySelector<HTMLElement>(".club-header");

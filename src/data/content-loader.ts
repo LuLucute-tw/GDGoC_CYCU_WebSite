@@ -70,17 +70,3 @@ export function parseQuestions(value: unknown): Record<TopicId, readonly Questio
   }
   return value as Record<TopicId, readonly Question[]>;
 }
-
-/** 試算表一律回傳文字，題目的 answer 需轉回整數索引。 */
-function withNumericAnswers(value: unknown): unknown {
-  const root = record(value);
-  return Object.fromEntries(Object.entries(root).map(([topic, questions]) => [topic, Array.isArray(questions)
-    ? questions.map(question => {
-      const item = record(question);
-      return typeof item.answer === "string" && /^\d+$/.test(item.answer.trim()) ? { ...item, answer: Number(item.answer) } : item;
-    })
-    : questions]));
-}
-/** game 分頁：key 以 questions. 或 story. 開頭。 */
-export const parseQuestionsSheet = (game: Record<string, unknown>) => parseQuestions(withNumericAnswers(game.questions));
-export const parseStorySheet = (game: Record<string, unknown>) => parseGameStory(game.story);

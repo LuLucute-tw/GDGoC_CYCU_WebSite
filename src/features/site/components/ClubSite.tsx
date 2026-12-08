@@ -9,13 +9,13 @@ import { SiteHeader } from "./SiteHeader";
 import { VisionSection } from "./VisionSection";
 import { ClubContentContext } from "../ClubContentContext";
 import { parseClubContent } from "../../../data/content-loader";
-import { useSheetResource } from "../../../hooks/useSheetResource";
+import { useJsonResource } from "../../../hooks/useJsonResource";
 import { useContext, useEffect, useEffectEvent } from "react";
 import { AudioUIContext } from "../../../audio/audio.types";
 
 export function ClubSite({ onPlay, onReady }: { onPlay: () => void; onReady?: () => void }) {
   const audio = useContext(AudioUIContext);
-  const { data, error, retry } = useSheetResource("club", parseClubContent);
+  const { data, error, retry } = useJsonResource("club.json", parseClubContent);
   const notifyReady = useEffectEvent(() => onReady?.());
   // A recoverable error screen must also be reachable after the boot overlay.
   useEffect(() => { if (data || error) notifyReady(); }, [data, error]);

@@ -5,6 +5,12 @@
 > 所有路徑相對於專案根目錄。分析時未安裝 `node_modules`，**未執行任何測試或 build**。
 > 相關文件：[architecture-map.md](architecture-map.md)、[dependency-map.md](dependency-map.md)、[refactor-plan.md](refactor-plan.md)
 
+
+> **2026-12-09 更新：內容來源已由 Google Sheets 改回 `public/data/**/*.json`**（commit「refactor(content): load site and game content from public/data JSON」）。
+> 本文件中提到的 `src/lib/sheets.ts`、`src/hooks/useSheetResource.ts`、`src/test/sheets.ts`、`parseQuestionsSheet`、`parseStorySheet`、`loadSheet` 已刪除，
+> 改為 `src/lib/content.ts`（`loadJson`）、`src/hooks/useJsonResource.ts`，`useMonthlyCalendar` 改為每月讀一個檔案。
+> 與 Sheets 相關的風險／步驟（P2、R5、R13、dependency-map 第 9–11 項等）以當時狀態保留供追溯；現行資料流見 architecture-map.md §5.3。
+
 ---
 
 ## A. 開工前已存在的問題（非重構造成）

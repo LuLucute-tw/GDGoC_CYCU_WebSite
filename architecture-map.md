@@ -5,6 +5,12 @@
 > 所有路徑相對於專案根目錄。分析時未安裝 `node_modules`、專案也不是 git repo，因此**未執行任何測試或 build**。
 > 相關文件：[dependency-map.md](dependency-map.md)、[refactor-risks.md](refactor-risks.md)、[refactor-plan.md](refactor-plan.md)
 
+
+> **2026-12-09 更新：內容來源已由 Google Sheets 改回 `public/data/**/*.json`**（commit「refactor(content): load site and game content from public/data JSON」）。
+> 本文件中提到的 `src/lib/sheets.ts`、`src/hooks/useSheetResource.ts`、`src/test/sheets.ts`、`parseQuestionsSheet`、`parseStorySheet`、`loadSheet` 已刪除，
+> 改為 `src/lib/content.ts`（`loadJson`）、`src/hooks/useJsonResource.ts`，`useMonthlyCalendar` 改為每月讀一個檔案。
+> 與 Sheets 相關的風險／步驟（P2、R5、R13、dependency-map 第 9–11 項等）以當時狀態保留供追溯；現行資料流見 architecture-map.md §5.3。
+
 ---
 
 ## 1. 技術棧【事實】
@@ -115,7 +121,26 @@ src/
 | localStorage | `gdgoc:audio-enabled` | `src/audio/AudioUIProvider.tsx:4` |
 | localStorage | `gdgoc:motion-enabled` | `src/motion/MotionUIProvider.tsx:4` |
 
-### 5.3 資料流
+### 5.3 資料流（2026-12-09 起）
+
+```
+public/data/（部署後為 ${BASE_URL}data/）
+ └ loadJson(path)  fetch(…, { cache: "no-cache" })；404 或 text/html（SPA fallback）→ ContentNotFoundError   src/lib/content.ts
+     ├ club.json             → parseClubContent → useJsonResource → ClubContentContext → 各 Section
+     ├ game/questions.json   → parseQuestions   → useJsonResource ─┐
+     ├ game/story.json       → parseGameStory   → useJsonResource ─┴→ Game → useGameFlow
+     └ calendar/YYYY-MM.json → parseCalendarMonth / toCalendarEvent → useMonthlyCalendar → CalendarSection
+```
+
+- 驗證：`src/data/content-loader.ts`（club／questions／story）、`src/hooks/useMonthlyCalendar.ts`（行事曆，缺必填欄位或類型不符的活動略過）。
+- 行事曆：只抓目前顯示的月份；檔案不存在的月份顯示「本月尚無公開活動。」，其他錯誤顯示「這個月份暫時無法載入」。
+- 沒有模組層快取；`retry()` 會真的重新請求。
+- 報名連結：`src/lib/event-registration.ts` 只允許 https 且非 tentative。
+- 內容維護方式見 `CONTENT.md`（本來就描述 JSON 架構，現已與程式一致）。
+- `public-google-sheets-parser` 仍列在 `package.json` 但已無任何 import，是否移除待使用者核准。
+
+<details><summary>改版前（Google Sheets）資料流，保留供追溯</summary>
+
 
 ```
 Google Sheet（SPREADSHEET_ID 預設寫死，可由 VITE_GOOGLE_SHEET_ID 覆寫）      src/lib/sheets.ts:4
@@ -130,6 +155,8 @@ Google Sheet（SPREADSHEET_ID 預設寫死，可由 VITE_GOOGLE_SHEET_ID 覆寫�
 - 報名連結：`src/lib/event-registration.ts` 只允許 https 且非 tentative。
 - `public/data/**/*.json` **執行期未使用**（src 非測試檔中無任何引用），只被測試 import 當 fixture：`src/app/App.boot.test.tsx`、`src/features/game/tests/Game.test.tsx`、`src/features/site/tests/ClubSite.test.tsx`。
 - `CONTENT.md` 仍描述以 JSON 檔維護內容，與現行 Google Sheets 架構不符。
+
+</details>
 
 ## 6. CSS 架構與 Design Tokens【事實】
 

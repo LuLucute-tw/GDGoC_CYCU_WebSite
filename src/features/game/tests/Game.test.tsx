@@ -6,14 +6,12 @@ import club from "../../../../public/data/club.json";
 import { App } from "../../../app/App";
 import { AudioUIProvider } from "../../../audio/AudioUIProvider";
 import { Game } from "../components/Game";
-import { clearSheetCache } from "../../../lib/sheets";
-import { keyValueRows, sheetFetch } from "../../../test/sheets";
 
 describe("Game", () => {
-  afterEach(() => { cleanup(); clearSheetCache(); vi.unstubAllGlobals(); });
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
   beforeEach(() => {
-    vi.stubGlobal("fetch", vi.fn(sheetFetch({ game: keyValueRows({ questions: bank, story }), club: keyValueRows(club), calendar: null })));
+    vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve(new Response(JSON.stringify(url.includes("story.json") ? story : url.includes("questions") ? bank : url.includes("club.json") ? club : { events: [] }), { headers: { "content-type": "application/json" } }))));
     localStorage.clear();
     document.cookie = "gdgoc_intro_played=; Path=/; Max-Age=0";
     document.cookie = "gdgoc_game_completed=; Path=/; Max-Age=0";

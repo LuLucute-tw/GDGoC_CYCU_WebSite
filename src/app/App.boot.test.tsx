@@ -2,8 +2,6 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import club from "../../public/data/club.json";
 import { HANDOFF_AT_MS, HANDOFF_DURATION_MS } from "../features/ending/boot-sequence";
-import { clearSheetCache } from "../lib/sheets";
-import { keyValueRows, sheetFetch } from "../test/sheets";
 import { App } from "./App";
 
 beforeEach(() => {
@@ -12,11 +10,10 @@ beforeEach(() => {
   localStorage.clear();
   localStorage.setItem("gdgoc:motion-enabled", "true");
   vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-  vi.stubGlobal("fetch", vi.fn(sheetFetch({ club: keyValueRows(club), calendar: null })));
+  vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve(new Response(JSON.stringify(url.includes("club.json") ? club : { events: [] })))));
 });
 afterEach(() => {
   cleanup();
-  clearSheetCache();
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
