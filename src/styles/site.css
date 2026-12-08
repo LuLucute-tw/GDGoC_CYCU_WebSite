@@ -27,8 +27,6 @@
 
 .club-brand { display: flex; align-items: center; gap: 12px; margin-right: auto; font-size: .83rem; font-weight: 700; letter-spacing: .02em; }
 .club-brand small { display: block; color: var(--site-muted); font-size: .58rem; letter-spacing: .22em; }
-.club-logo { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 0 1px #ffffff80); }
-.club-brand__mark { width: 58px; height: auto; flex: 0 0 auto; }
 .community-orbit__core .club-logo { width: 90%; }
 .activity-recap {
   margin: 52px 0 0;

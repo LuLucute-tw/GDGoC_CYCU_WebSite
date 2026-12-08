@@ -1,0 +1,5 @@
+/* <ClubLogo> (src/components/ui/ClubLogo.tsx) — shared by the club site
+   (SiteHeader, ClubHero) and the game (HomeScreen, EndingScreen).
+   Site-only sizing (.community-orbit__core .club-logo) stays in site.css. */
+.club-logo { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 0 1px #ffffff80); }
+.club-brand__mark { width: 58px; height: auto; flex: 0 0 auto; }
