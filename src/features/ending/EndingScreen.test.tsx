@@ -42,12 +42,12 @@ it("reduced motion keeps the console, five-second splash hold and automatic comp
   act(() => vi.advanceTimersByTime(HANDOFF_DURATION_MS));
   expect(done).toHaveBeenCalledOnce();
 });
-it("defaults to full motion even when the system requests reduced motion", () => {
+it("defaults to MOTION OFF when the system requests reduced motion", () => {
   const originalMatchMedia = window.matchMedia;
   vi.spyOn(window, "matchMedia").mockImplementation(query => ({ ...originalMatchMedia(query), matches: true }));
   mount();
-  expect(document.querySelector(".boot-completion--low-motion")).toBeNull();
-  expect(document.documentElement.dataset.motion).toBe("full");
+  expect(document.querySelector(".boot-completion--low-motion")).not.toBeNull();
+  expect(document.documentElement.dataset.motion).toBe("reduced");
 });
 it("keeps an explicit MOTION ON preference enabled", () => {
   const originalMatchMedia = window.matchMedia;
