@@ -10,8 +10,20 @@ interface Props { item: OpeningItem; onNext: () => void; onSkip: () => void }
 export function OpeningScreen({ item, onNext, onSkip }: Props) {
   const nextRef = useRef<HTMLButtonElement>(null);
   const focusNext = useCallback(() => nextRef.current?.focus(), []);
-  return <div className="game-page opening-page linux-boot"><Button className="skip-button" onClick={onSkip}>SKIP ↗</Button><HudCorners /><div className="opening-content"><div className="opening-label">CYCU OS / 開源冒險啟動中 · 點擊或按鍵啟用鍵盤音效</div><div>
-    {item.type === "terminal" ? <TerminalWindow label="root@gdgoc:~" lines={item.lines} large onDone={focusNext} /> : <div className="dialogue-box"><div className="dialogue-speaker">{item.speaker}</div><TypewriterText className="dialogue-text" text={item.text} /></div>}
-    <Button ref={nextRef} className="continue-button" onClick={onNext}>CONTINUE</Button>
-  </div></div></div>;
+  return <div className="game-page opening-page linux-boot">
+    <Button className="skip-button" onClick={onSkip}>SKIP ↗</Button>
+    <HudCorners />
+    <div className="opening-content">
+      <div className="opening-label">CYCU OS / 開源冒險啟動中 · 點擊或按鍵啟用鍵盤音效</div>
+      <div>
+        {item.type === "terminal"
+          ? <TerminalWindow label="root@gdgoc:~" lines={item.lines} large onDone={focusNext} />
+          : <div className="dialogue-box">
+            <div className="dialogue-speaker">{item.speaker}</div>
+            <TypewriterText className="dialogue-text" text={item.text} />
+          </div>}
+        <Button ref={nextRef} className="continue-button" onClick={onNext}>CONTINUE</Button>
+      </div>
+    </div>
+  </div>;
 }
