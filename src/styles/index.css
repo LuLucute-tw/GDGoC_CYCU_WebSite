@@ -5,6 +5,7 @@
 @import "./game/hud.css";
 @import "./game/opening.css";
 @import "./game/terminal.css";
+@import "./game/story.css";
 @import "../../style.css";
 @import "./effects.css";
 @import "./site.css";
