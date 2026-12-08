@@ -17,7 +17,7 @@
 
 - React 19.3 + TypeScript 6 + Vite 8 + Vitest 5 / jsdom（`package.json`、`vite.config.ts`）。
 - **沒有** router、狀態管理套件、Tailwind、SCSS、CSS Modules（無對應設定檔，也沒有 `.scss` 檔）。樣式是純 CSS，5 個檔案經 `@import` 串接。
-- 唯一的執行期第三方套件：`public-google-sheets-parser`（使用處：`src/lib/sheets.ts`）。
+- 執行期相依只有 `react`、`react-dom`（原本的 `public-google-sheets-parser` 已於 2026-12-09 改用 JSON 後移除）。
 - 入口：`index.html` → `src/main.tsx` → `src/app/App.tsx`；全域樣式由 `src/main.tsx` 匯入 `src/styles/index.css`。
 - 字型：`index.html:12` 由 Google Fonts 載入 Inter、JetBrains Mono、Orbitron。
 
@@ -137,7 +137,7 @@ public/data/（部署後為 ${BASE_URL}data/）
 - 沒有模組層快取；`retry()` 會真的重新請求。
 - 報名連結：`src/lib/event-registration.ts` 只允許 https 且非 tentative。
 - 內容維護方式見 `CONTENT.md`（本來就描述 JSON 架構，現已與程式一致）。
-- `public-google-sheets-parser` 仍列在 `package.json` 但已無任何 import，是否移除待使用者核准。
+- `public-google-sheets-parser` 已經使用者核准自 `package.json`／`package-lock.json` 移除。
 
 <details><summary>改版前（Google Sheets）資料流，保留供追溯</summary>
 
