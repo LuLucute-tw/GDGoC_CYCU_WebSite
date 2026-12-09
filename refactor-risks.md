@@ -1,69 +1,65 @@
 # Refactor Risks
 
-> 第一階段分析文件（唯讀分析，未修改任何程式碼）。
-> 標記：**【事實】** 讀原始碼已確認；**【推測】** 依程式碼推論、未實際執行；**【待確認】** 需執行或詢問才能確定。
-> 所有路徑相對於專案根目錄。分析時未安裝 `node_modules`，**未執行任何測試或 build**。
+> 原為第一階段分析文件（重構前唯讀分析）。**2026-12-09 已更新為重構完成後的狀態**：每一項加上「現況」，檔案位置與行號改為現行程式碼（`style.css` 已拆成 `src/styles/base.css` 與 `src/styles/game/*.css`）。
+> 標記：**【事實】** 讀原始碼或實際執行已確認；**【推測】** 依程式碼推論、未實際執行。
+> 所有路徑相對於專案根目錄。commit 編號可用 `git show <hash>` 查看。
 > 相關文件：[architecture-map.md](architecture-map.md)、[dependency-map.md](dependency-map.md)、[refactor-plan.md](refactor-plan.md)
-
-
-> **2026-12-09 更新：內容來源已由 Google Sheets 改回 `public/data/**/*.json`**（commit「refactor(content): load site and game content from public/data JSON」）。
-> 本文件中提到的 `src/lib/sheets.ts`、`src/hooks/useSheetResource.ts`、`src/test/sheets.ts`、`parseQuestionsSheet`、`parseStorySheet`、`loadSheet` 已刪除，
-> 改為 `src/lib/content.ts`（`loadJson`）、`src/hooks/useJsonResource.ts`，`useMonthlyCalendar` 改為每月讀一個檔案。
-> 與 Sheets 相關的風險／步驟（P2、R5、R13、dependency-map 第 9–11 項等）以當時狀態保留供追溯；現行資料流見 architecture-map.md §5.3。
 
 ---
 
 ## A. 開工前已存在的問題（非重構造成）
 
-| ID | 問題 | 檔案 | 標記 |
-|---|---|---|---|
-| P1 | `package.json` 寫 `"public-google-sheets-parser": "^16..0"`（非合法 semver），`package-lock.json` 寫 `^1.6.0` 並解析為 1.6.0，兩者不一致 | `package.json:18`、`package-lock.json:11,3159-3163` | 不一致為【事實】；`npm install` / `npm ci` 是否失敗【待確認】 |
-| P2 | 3 個測試仍以舊版 JSON 網址 stub `fetch`，但程式已改用 Google Sheets（gviz 格式）。`CalendarSection.test` 甚至斷言呼叫 `/data/calendar/2026-09.json` | `src/features/site/tests/CalendarSection.test.tsx:8-17,37,46`、`src/features/game/tests/Game.test.tsx:14`、`src/app/App.boot.test.tsx:13` | stub 內容為【事實】；這些測試目前會失敗【推測／待確認】。對照：`src/features/site/tests/ClubSite.test.tsx` 已改用 `src/test/sheets.ts` 的 `sheetFetch` |
-| P3 | `CONTENT.md` 仍描述以 `public/data/*.json` 維護內容、「時間集中於 boot-sequence.ts」，與現況不符 | `CONTENT.md:3-6,21` | 事實 |
-| P4 | `public/data/**`、`public/data.zip` 執行期未使用，但位於 `public/` 會被複製到 build 輸出而公開 | `public/` | 未使用為【事實】；是否刻意保留【待確認】 |
-| P5 | 專案目錄不是 git repo，重構沒有回滾點 | 專案根目錄 | 事實 |
-| P6 | import 寫在檔案底部（可運作，僅風格問題） | `src/features/quiz/components/QuizFeedbackScreen.tsx:9-10` | 事實 |
-| P7 | 舊版 `script.js`、`questions.js`、`plot.js` 未被載入，但留在根目錄；與 `style.css`（現役）並列容易誤判 | 根目錄、`README.md:18` | 事實 |
+| ID | 問題（重構前） | 現況 |
+|---|---|---|
+| P1 | `package.json` 寫 `"public-google-sheets-parser": "^16..0"`（非合法 semver），與 `package-lock.json` 不一致 | ✅ 已修（`78871bb`）；之後內容改用 JSON，該套件已經核准移除（`6360d86`） |
+| P2 | 3 個測試仍以舊版 JSON 網址 stub `fetch`，但當時程式用 Google Sheets | ✅ Phase 0.3 實際執行確認（25 個測試中 9 個失敗），`00c063f` 修正；內容改回 JSON 後（`c29dc74`）測試改為直接以 `public/data` 為 fixture |
+| P3 | `CONTENT.md` 與程式不符（資料來源、「時間集中於 boot-sequence.ts」） | ✅ 內容已改回 JSON（`c29dc74`）、開機 cue 時間已集中（`3f2d197`）、`CONTENT.md` 已同步（`ea9c79c`） |
+| P4 | `public/data/**`、`public/data.zip` 執行期未使用卻會被公開 | ✅ `public/data/**` 現在是執行期內容來源；`public/data.zip`（與 `public/data` 內容完全相同）已移除（`9b68c1f`），可由 git 歷史找回 |
+| P5 | 專案目錄不是 git repo，重構沒有回滾點 | ✅ 已 `git init`（`7b244db`），每個步驟一個 commit；**尚未設定 remote、尚未 push** |
+| P6 | import 寫在檔案底部（可運作，僅風格問題） | ⏸ 未處理：`src/features/quiz/components/QuizFeedbackScreen.tsx:22-23`（Phase 4 只做空白格式調整） |
+| P7 | 舊版 `script.js`、`questions.js`、`plot.js` 未被載入，與現役 `style.css` 並列容易誤判 | 部分解決：`style.css` 已不存在（拆入 `src/styles/`）；三個舊 JS 仍在根目錄，`README.md` 已註明為未載入的舊版 |
+| P8 | 遊戲各畫面固定位置的「← BACK TO CLUB」蓋住頂列左側（Home 的 GDGoC 標誌、story／module／quiz 頂列標籤），桌機與手機皆然 | ✅ 已修（`dab06c4`）：`src/styles/app.css` 讓頂列避開按鈕；600px 以下標籤移到按鈕下方一列 |
+| P9 | `npm audit` 11 個漏洞（皆在 devDependencies） | ✅ 已修（`86ad400`）：同主版本升級 vite／vitest／eslint／typescript-eslint，audit 0 |
+| P10 | MOTION OFF 時網站 Section 的捲動進場動畫仍會播放；首次造訪不跟隨 OS「減少動態效果」 | ✅ 已修（`2b237b6`、`4a4e2e5`） |
 
 ## B. 重構風險登錄
 
-| ID | 風險 | 相關檔案 | 嚴重度 | 標記 | 緩解 |
-|---|---|---|---|---|---|
-| R1 | **開機過場**橫跨 TSX 計時器、CSS 動畫與網站 class 選取器；任一處改名、改時序、改 DOM 結構即破壞 | `src/app/App.tsx`、`src/features/ending/components/EndingScreen.tsx`、`src/features/ending/boot-sequence.ts`、`src/styles/boot-completion.css`、`src/features/site/components/ClubHero.tsx`、`src/features/site/components/SiteHeader.tsx` | 高 | 事實 | 單人負責；先建立「被選取 class 契約清單」；保留 `App.boot.test.tsx`、`EndingScreen.test.tsx` |
-| R2 | **CSS 匯入順序與覆寫**（`!important` 共 22 處）；拆檔、重排或改 CSS Modules 會改變權重（例：nav RWD 覆寫） | `src/styles/index.css`、`src/styles/site.css:177`、`src/styles/experience.css:33` | 高 | 事實 | 先建立視覺基準截圖；一次只搬一個區塊並比對 |
-| R3 | `style.css` 被當成 legacy 刪除或移動 → 遊戲所有畫面失去樣式、`:root` tokens 消失影響全站 | `style.css`、`src/styles/index.css:1` | 高 | 事實 | 文件明示其為現役；搬遷時同步更新 `@import` |
-| R4 | 全域 `html[data-motion="reduced"] *` 與另外 4 處 reduced-motion 規則疊加；合併時可能讓開機過場的 reduced 行為改變（測試要求 reduced 仍保留 console 與 5 秒 Logo） | `style.css:1329-1336`、`src/styles/site.css:195`、`src/styles/effects.css:302`、`src/styles/experience.css:37-40`、`src/styles/boot-completion.css:149-153` | 中高 | 事實 | 統一後跑 motion 相關測試＋手動切換 MOTION ON/OFF |
-| R5 | **內容管線**改動同時影響三個分頁與測試替身；Sheet 欄位契約改變需同步通知內容維護者 | `src/lib/sheets.ts`、`src/hooks/useSheetResource.ts`、`src/hooks/useMonthlyCalendar.ts`、`src/data/content-loader.ts`、`src/test/sheets.ts` | 高 | 事實 | 列為最後階段，不與 UI 重構並行；欄位契約凍結 |
-| R6 | 改 cookie / localStorage key 名稱 → 既有訪客重新被強制導入遊戲、失去音效／動畫偏好 | `src/lib/storage.ts`、`src/audio/AudioUIProvider.tsx:4`、`src/motion/MotionUIProvider.tsx:4` | 中 | 事實 | key 視為公開契約；如需改名必須寫遷移讀取 |
-| R7 | 統一 token 時合併近似色造成可見色差（如 `--muted #9da5c0` vs `--site-muted #9ba6bd`、四種淺藍） | `style.css:1-23`、`src/styles/site.css:1-15` | 中 | 推測 | 先建立「別名」不改值，視覺審查後再收斂 |
-| R8 | 把 `.club-site` scoped tokens 提升到 `:root` 時與遊戲 tokens 撞名 | `src/styles/site.css:1-15` | 低中 | 目前無同名為【事實】 | 提升時保留命名空間前綴 |
-| R9 | 抽共用 Button 時遺失音效副作用、`aria-pressed`、`aria-label` 或 `type="button"` | `src/components/ui/CyberButton.tsx`、`src/features/quiz/components/QuizScreen.tsx`、`src/features/home/components/HomeScreen.tsx`、`src/features/site/components/ClubSite.tsx:23`、`MotionToggle.tsx`、`SoundToggle.tsx` | 中 | 推測 | 先決定音效策略（元件內建 vs 事件委派）再抽元件 |
-| R10 | 移除或改寫 `Game.tsx` 的 `key` 重掛載 → 打字機不重播、進場動畫不觸發、元件內部 state 殘留 | `src/features/game/components/Game.tsx:25` | 中 | 事實（依賴存在）；實際視覺影響【推測】 | 視為行為契約 |
-| R11 | 測試以中文文案、heading、按鈕名稱、class 名稱定位；改文案或 class 即紅燈 | 所有 `*.test.ts(x)` | 中 | 事實 | 改動前先列出被斷言的字串／class |
-| R12 | React 19 專屬 API 限制版本與替代方案 | `useEffectEvent`：`ClubSite.tsx`、`EndingScreen.tsx`、`useTypewriter.ts`；`<Context value>`：兩個 Provider、`ClubSite.tsx`；`inert`：`App.tsx:39` | 中 | 事實 | 不降版 |
-| R13 | 抽出 `useSheetResource` 呼叫或包裝時傳入 inline `validate` → 無限重抓 | `src/hooks/useSheetResource.ts:15` | 中 | 推測 | 文件化「validate 必須穩定」或改為 ref |
-| R14 | `EndingScreen` 寫死的毫秒值與測試精確對時；調整時序常數會連帶改測試 | `src/features/ending/components/EndingScreen.tsx`、`src/features/ending/EndingScreen.test.tsx`、`src/app/App.boot.test.tsx` | 中 | 事實 | 先把常數集中到 `boot-sequence.ts`（不改值），再談調整 |
-| R15 | 搬動 `.club-logo` / `.club-brand__mark` 到網站專屬檔案時，遊戲 Home 與開機畫面的 Logo 樣式消失 | `src/styles/site.css:38-40`、`HomeScreen.tsx:8`、`EndingScreen.tsx:71` | 中 | 事實 | 搬到共用層 |
+| ID | 風險 | 相關檔案（現行） | 嚴重度 | 現況／緩解 |
+|---|---|---|---|---|
+| R1 | **開機過場**橫跨 TSX 計時器、CSS 動畫與網站 class 選取器；任一處改名、改時序、改 DOM 結構即破壞 | `src/app/App.tsx`、`src/features/ending/components/EndingScreen.tsx`、`src/features/ending/boot-sequence.ts`、`src/styles/boot-completion.css`、`ClubHero.tsx`、`SiteHeader.tsx` | 高 | 仍存在。Phase 6.1 新增 `src/app/App.boot-contract.test.tsx`（被選取 class 契約＋各階段實際 DOM），並以 7 種刻意破壞驗證測試會失敗 |
+| R2 | **CSS 匯入順序與覆寫**（`!important` 原 22 處，目前 25 處，其中 14 處在 `reduced-motion.css`）；重排會改變權重（例：nav RWD 覆寫） | `src/styles/index.css`、`src/styles/site.css:688`、`src/styles/experience.css:33` | 高 | 仍存在。Phase 5 拆檔時維持原順序，以 clean build SHA-256 與 computed-style 比對證明無變化；README 標註「不可重排」 |
+| R3 | `style.css` 被當成 legacy 刪除或移動 → 遊戲失去樣式、`:root` tokens 消失 | （原）`style.css` | — | ✅ 已解除：tokens 在 `src/styles/tokens.css`，其餘拆入 `src/styles/base.css` 與 `src/styles/game/*.css`，`style.css` 已刪除（`b7410de`） |
+| R4 | reduced-motion 規則分散多處，合併時可能改變開機過場的 reduced 行為 | `src/styles/reduced-motion.css`、`src/styles/boot-completion.css:148-150`（`[data-boot-motion]`） | 中 | ✅ 已集中（`527206d`），開機過場自己的規則保留在 boot-completion.css；以 motion 相關測試＋10 種 MOTION/OS 情境（CDP）驗證 |
+| R5 | **內容管線**改動同時影響網站、遊戲、行事曆與測試；欄位契約改變需同步通知內容維護者 | `src/lib/content.ts`、`src/hooks/useJsonResource.ts`、`src/hooks/useMonthlyCalendar.ts`、`src/data/content-loader.ts`、`CONTENT.md` | 高 | 仍存在。內容來源已由 Google Sheets 改為 `public/data/**/*.json`（`c29dc74`），欄位契約記在 CONTENT.md |
+| R6 | 改 cookie / localStorage key 名稱 → 既有訪客重新被強制導入遊戲、失去偏好 | `src/lib/storage.ts`、`src/audio/AudioUIProvider.tsx:4`、`src/motion/MotionUIProvider.tsx:4` | 中 | 仍存在；重構期間 key 未改 |
+| R7 | 統一 token 時合併近似色造成可見色差 | `src/styles/tokens.css`（檔尾註解列出候選） | 中 | 未合併（需視覺審查，屬改版） |
+| R8 | 把 `.club-site` scoped tokens 提升到 `:root` 時撞名 | `src/styles/tokens.css` | — | ✅ 已提升（`baa8861`），保留 `--site-*`／`--gdg-*` 前綴，computed-style 0 差異 |
+| R9 | 抽共用 Button 時遺失音效副作用、`aria-pressed`、`aria-label` 或 `type="button"` | `src/components/ui/Button.tsx`、`CyberButton.tsx`、`QuizScreen.tsx`、`HomeScreen.tsx`、`ClubSite.tsx:24`、`MotionToggle.tsx`、`SoundToggle.tsx` | 中 | ✅ Phase 3.5 只統一原生語意（`Button.test.tsx`），音效觸發方式保持原樣 |
+| R10 | 移除或改寫 `Game.tsx` 的 `key` 重掛載 → 打字機不重播、進場動畫不觸發 | `src/features/game/components/Game.tsx:29` | 中 | 仍存在；視為行為契約，未改動 |
+| R11 | 測試以中文文案、heading、按鈕名稱、class 名稱定位；改文案或 class 即紅燈 | 所有 `*.test.ts(x)` | 中 | 仍存在 |
+| R12 | React 19 專屬 API 限制版本 | `useEffectEvent`：`ClubSite.tsx`、`EndingScreen.tsx`、`useTypewriter.ts`；`<Context value>`：兩個 Provider、`ClubSite.tsx:24`；`inert`：`App.tsx:40` | 中 | 仍存在；不降版 |
+| R13 | 包裝資源 hook 時傳入 inline `validate` → 無限重抓 | `src/hooks/useJsonResource.ts:19` | 中 | Phase 6.2 決定不改程式碼，於 CONTENT.md 記載「validate 必須是穩定的函式」 |
+| R14 | `EndingScreen` 寫死的毫秒值與測試精確對時 | `src/features/ending/boot-sequence.ts`、`EndingScreen.tsx:9`（`BOOT_SERVICES`）、`EndingScreen.test.tsx`、`App.boot.test.tsx` | 中 | 4 個 cue 時間已集中到 `boot-sequence.ts`（`3f2d197`，值不變）；10 筆 `BOOT_SERVICES` 依 Phase 6.1 決定留在元件內 |
+| R15 | 搬動 `.club-logo` / `.club-brand__mark` 到網站專屬檔案時，遊戲 Home 與開機畫面的 Logo 樣式消失 | `src/styles/club-logo.css`、`HomeScreen.tsx:11`、`EndingScreen.tsx:71` | — | ✅ 已移到共用層 `club-logo.css`（`d086c7f`） |
+| R16 | BACK TO CLUB 的寬度與頂列留白（`--game-exit-clearance: 158px`）是兩處獨立的數字 | `src/styles/app.css` | 低 | 新增於 `dab06c4`；改按鈕文字或字級時需同步調整 |
 
 ## C. 可能破壞既有功能的具體點（快速檢查表）
 
-- 改名任何一個 class：`.club-brand`、`.club-header`、`.club-hero__copy`、`.club-hero__visual`、`.community-stats`、`.content-loading`、`.club-site-stage*`、`.boot-*`、`.calendar-day`、`.is-today`、`.game-scene`。
-- 調整 `src/styles/index.css` 的 `@import` 順序。
-- 刪除／移動 `style.css`。
+- 改名任何一個 class：`.club-brand`、`.club-header`、`.club-hero__copy`、`.club-hero__visual`、`.community-stats`、`.content-loading`、`.club-site-stage*`、`.boot-*`、`.calendar-day`、`.is-today`、`.game-scene`、`.game-exit`、`.game-topbar`、`.site-header`。
+- 調整 `src/styles/index.css` 的 `@import` 順序（包含 `game/*.css` 之間的順序）。
 - 改動 `Game.tsx` 的 `key`、`App.tsx` 的 `inert` / `aria-hidden` / 焦點還原。
 - 修改 cookie / localStorage key。
-- 修改 Sheet 名稱（`club`、`game`、`calendar`）或欄位。
-- 改動 `SPREADSHEET_ID` 預設值（`src/lib/sheets.ts:4`）。
-- 修改中文文案或按鈕文字（測試定位依據）。
+- 修改 `public/data` 的檔名、路徑或欄位（見 CONTENT.md）。
+- 修改中文文案或按鈕文字（測試定位依據；「← BACK TO CLUB」另影響頂列留白）。
 - 移除 `AudioUIProvider` 包覆（多個元件會 throw）。
 
-## D. 待確認清單
+## D. 待確認清單（原第一階段問題）
 
-1. 在 P1 狀態下 `npm install` 能否成功；`npm run validate` 的目前結果（需先能安裝）。
-2. P2 三個測試目前是否失敗、失敗原因是否如推測。
-3. `public/data/**`、`public/data.zip`、`script.js`、`questions.js`、`plot.js` 能否移除或移到非公開位置（測試仍以 `public/data` 為 fixture）。
-4. 部署目標與 `BASE_URL`（專案內無部署設定檔可查）。
-5. 重構範圍是否包含視覺改版，或只做結構整理（決定 token 收斂策略）。
-6. Google Sheet 欄位契約能否變動、由誰維護。
-7. 遊戲（紫／青）與網站（Google 四色）兩套視覺是否要保留為兩個主題。
-8. 是否接受在 Phase 0 執行 `git init` 並修改 `package.json`（屬於設定檔修改，需另行授權）。
+1. ✅ P1 修正後 `npm ci` 可成功；`typecheck`／`lint`／`test`／`build` 每階段實際執行並記錄。
+2. ✅ P2 三個測試檔在 Phase 0.3 實際失敗（9／25），已修正。
+3. ✅ `public/data/**` 為執行期內容來源；`public/data.zip` 已移除；`script.js`、`questions.js`、`plot.js` 保留在根目錄（未決定刪除）。
+4. ⏸ 部署目標與 `BASE_URL`：專案內仍無部署設定檔，未確認。
+5. ✅ 本次重構只做結構整理、不改版（使用者規則）；BACK TO CLUB 重疊修正與兩個 motion 修正是個別核准的行為修正。
+6. ✅ 不再使用 Google Sheet；內容以 `public/data` 的 JSON 維護（CONTENT.md）。
+7. 遊戲（紫／青）與網站（Google 四色）兩套配色目前並存於 `tokens.css`，未收斂。
+8. ✅ Phase 0 的 `git init` 與 `package.json` 修改已經使用者授權並完成。
