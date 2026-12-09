@@ -1,3 +1,15 @@
 /* App shell (src/app/App.tsx): the game container and its BACK TO CLUB button.
    Boot-handoff overrides (.game-experience--completing) stay in boot-completion.css. */
 .game-experience { position: relative; min-height: 100vh; }.game-exit { position: fixed; z-index: var(--z-game-exit); top: 18px; left: 18px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.22); color: white; background: rgba(7,10,18,.72); backdrop-filter: blur(10px); cursor: pointer; font: 600 .62rem var(--mono); letter-spacing: .08em; }
+
+/* BACK TO CLUB is fixed over the top-left corner of every game screen, so each
+   screen's top bar keeps its first label clear of it: 18px offset + ~122px button
+   + 18px gap. Below 600px there is no room beside the button, so the top-bar
+   labels drop to a row underneath it instead. */
+.game-experience { --game-exit-clearance: 158px; }
+.game-experience .site-header { padding-left: max(var(--game-exit-clearance), 6vw); }
+.game-experience .game-topbar { padding-left: var(--game-exit-clearance); }
+@media (max-width: 600px) {
+  .game-experience .site-header { padding-left: var(--game-exit-clearance); }
+  .game-experience .game-topbar { height: auto; min-height: 64px; padding: 64px 18px 16px; }
+}
