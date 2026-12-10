@@ -13,13 +13,15 @@ import { useJsonResource } from "../../../hooks/useJsonResource";
 import { ContentLoadingState } from "../../../components/ui/ContentLoadingState";
 import { parseGameStory, parseQuestions } from "../../../data/content-loader";
 import type { GameStory, Question, TopicId } from "../../../types/content.types";
+import { useI18n } from "../../../i18n/useI18n";
 
 export function Game({ onComplete, onEnding, onReveal, desktopReady }: BootCallbacks) {
+  const { messages } = useI18n();
   const { data, error, retry } = useJsonResource("game/questions.json", parseQuestions);
   const story = useJsonResource("game/story.json", parseGameStory);
   if (!data || !story.data) {
     const failure = error ?? story.error;
-    return <ContentLoadingState label="CYCU OS / INITRAMFS" message={failure ?? "正在載入修復任務…"} onRetry={failure ? () => { retry(); story.retry(); } : undefined} />;
+    return <ContentLoadingState label="CYCU OS / INITRAMFS" message={failure ?? messages.loading.game} onRetry={failure ? () => { retry(); story.retry(); } : undefined} />;
   }
   return <LoadedGame plot={story.data} questions={data} onComplete={onComplete} onEnding={onEnding} onReveal={onReveal} desktopReady={desktopReady} />;
 }

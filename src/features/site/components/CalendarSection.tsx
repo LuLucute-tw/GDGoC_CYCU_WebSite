@@ -4,6 +4,7 @@ import { useMonthlyCalendar } from "../../../hooks/useMonthlyCalendar";
 import type { CalendarEvent } from "../../../types/calendar.types";
 import { SiteSection } from "../../../components/layout/SiteSection";
 import { Button } from "../../../components/ui/Button";
+import { useI18n } from "../../../i18n/useI18n";
 
 const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as const;
 
@@ -13,6 +14,8 @@ function dateKey(year: number, month: number, day: number): string {
 
 export function CalendarSection() {
   const today = useMemo(() => new Date(), []);
+  const { messages } = useI18n();
+  const text = messages.calendar;
   const [cursor, setCursor] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const year = cursor.getFullYear();
   const month = cursor.getMonth() + 1;
@@ -32,19 +35,19 @@ export function CalendarSection() {
     id="calendar"
     className="calendar-section"
     eyebrow="05 / CALENDAR"
-    title="下一次，一起出現"
-    description="一起安排下次見面。活動開放報名後，可點選日期前往活動頁；尚未公告的場次請留意社群更新。"
+    title={text.title}
+    description={text.description}
   >
     {data?.notice && <p className="calendar-notice">{data.notice}</p>}
     <div className="calendar-layout">
       <div className="calendar-panel">
         <div className="calendar-toolbar">
-          <Button onClick={() => moveMonth(-1)} aria-label="上一個月">←</Button>
+          <Button onClick={() => moveMonth(-1)} aria-label={text.previousMonth}>←</Button>
           <div>
             <strong>{year}</strong>
-            <h3>{new Intl.DateTimeFormat("zh-TW", { month: "long" }).format(cursor)}</h3>
+            <h3>{new Intl.DateTimeFormat(messages.dateLocale, { month: "long" }).format(cursor)}</h3>
           </div>
-          <Button onClick={() => moveMonth(1)} aria-label="下一個月">→</Button>
+          <Button onClick={() => moveMonth(1)} aria-label={text.nextMonth}>→</Button>
         </div>
         <div className="calendar-weekdays">
           {weekdays.map((day) => <span key={day}>{day}</span>)}
@@ -68,7 +71,7 @@ export function CalendarSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-current={isToday ? "date" : undefined}
-              aria-label={`${key} ${linked[0].title}：開啟活動報名頁（新分頁）`}
+              aria-label={text.registerDay(key, linked[0].title)}
             >
               {content}
               <span className="calendar-link-arrow" aria-hidden="true">↗</span>
@@ -99,9 +102,9 @@ export function CalendarSection() {
             <span>{event.type.toUpperCase()}</span>
             <h4>
               {event.title}
-              {event.status === "tentative" && <span className="event-tentative">待定</span>}
+              {event.status === "tentative" && <span className="event-tentative">{text.tentative}</span>}
             </h4>
-            {event.host && <p>帶領：{event.host}</p>}
+            {event.host && <p>{text.host(event.host)}</p>}
             {(event.time || event.location) && <p>{[event.time, event.location].filter(Boolean).join(" · ")}</p>}
             <small>{event.description}</small>
             {eventRegistrationUrl(event) && <a
@@ -109,9 +112,9 @@ export function CalendarSection() {
               href={eventRegistrationUrl(event)}
               target="_blank"
               rel="noopener noreferrer"
-            >活動資訊與報名 ↗</a>}
+            >{text.register} ↗</a>}
           </div>
-        </article>) : <p className="agenda-state">本月尚無公開活動。</p>)}
+        </article>) : <p className="agenda-state">{text.empty}</p>)}
       </aside>
     </div>
   </SiteSection>;

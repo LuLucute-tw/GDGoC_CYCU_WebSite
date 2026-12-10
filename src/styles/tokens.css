@@ -45,7 +45,7 @@
   /* ---- Page-level stacking layers ----
      Small local values (-1 … 10) that only lift content above a component's own
      decorative layers stay as literals next to their component. */
-  --z-ui-controls: 50;     /* .ui-controls (MOTION / SOUND) */
+  --z-ui-controls: 50;     /* .ui-controls (LANG / MOTION / SOUND) */
   --z-site-header: 100;    /* sticky .club-header */
   --z-boot-overlay: 500;   /* .game-experience--completing during the boot handoff */
   --z-boot-controls: 700;  /* .ui-controls raised above the boot overlay */

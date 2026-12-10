@@ -13,3 +13,8 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => false,
   }),
 });
+
+// jsdom reports en-US; the app follows the browser language, and existing tests assert the original
+// zh-TW copy. English rendering is covered explicitly in src/i18n/i18n.test.tsx.
+Object.defineProperty(window.navigator, "languages", { configurable: true, value: ["zh-TW"] });
+Object.defineProperty(window.navigator, "language", { configurable: true, value: "zh-TW" });

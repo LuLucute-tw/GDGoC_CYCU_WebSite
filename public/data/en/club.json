@@ -1,0 +1,180 @@
+{
+  "activities": [
+    {
+      "index": "01",
+      "date": "RECAP",
+      "title": "Club Fair",
+      "description": "Out on campus to meet new members and share the open-source spirit and this semester's learning path.",
+      "tag": "COMMUNITY"
+    },
+    {
+      "index": "02",
+      "date": "SEP 10",
+      "title": "NCU Kick-off Session",
+      "description": "Getting to know NCU's community and semester plans: cross-campus exchange is where we find people to learn and build with.",
+      "tag": "CROSS-CAMPUS"
+    },
+    {
+      "index": "03",
+      "date": "SEP 16",
+      "title": "Semester Kick-off Meeting",
+      "description": "Club and officer introductions, a preview of courses, interactive Q&A, Kahoot and an open anonymous Q&A.",
+      "tag": "GATHERING"
+    }
+  ],
+  "courses": [
+    {
+      "code": "PY",
+      "title": "Python",
+      "description": "Start with syntax and breaking problems down, and build a solid programming foundation."
+    },
+    {
+      "code": "AI",
+      "title": "Build with AI",
+      "description": "Turn AI into a development partner: from describing an idea and vibe coding to testing and revising, build a small project yourself. Workshop project and speaker details will be announced separately."
+    },
+    {
+      "code": "SQL",
+      "title": "wut is sql",
+      "description": "How is data stored, and how do you find it? Start with tables and SQL queries and see how databases power your apps."
+    },
+    {
+      "code": "GD",
+      "title": "Godot Game Development",
+      "description": "Turn ideas into interactive scenes while learning an open-source game engine and game logic."
+    },
+    {
+      "code": "WEB",
+      "title": "Web × GitHub",
+      "description": "Build a website and collaborate with Git, so your work can be shared, maintained and extended."
+    }
+  ],
+  "currentOfficers": [
+    {
+      "name": "曹琦",
+      "role": "President"
+    },
+    {
+      "name": "楊薏主",
+      "role": "Vice President"
+    },
+    {
+      "name": "楊黎安",
+      "role": "Advisor · Teaching Team"
+    },
+    {
+      "name": "陳又嘉",
+      "role": "Treasurer"
+    },
+    {
+      "name": "許宇凱",
+      "role": "Events Lead"
+    },
+    {
+      "name": "陳敏益",
+      "role": "Teaching Lead"
+    },
+    {
+      "name": "詹鈞宇",
+      "role": "Teaching Team"
+    },
+    {
+      "name": "李姿靚",
+      "role": "PR Lead"
+    },
+    {
+      "name": "莊佳蓉",
+      "role": "PR · Events Team"
+    },
+    {
+      "name": "陳政維",
+      "role": "Design Lead"
+    }
+  ],
+  "previousOfficers": [
+    {
+      "name": "楊黎安",
+      "role": "President"
+    },
+    {
+      "name": "黃乙家",
+      "role": "Vice President"
+    },
+    {
+      "name": "李翊甄",
+      "role": "Secretary General"
+    },
+    {
+      "name": "張秝楹",
+      "role": "Treasurer"
+    },
+    {
+      "name": "陳又嘉",
+      "role": "Treasurer"
+    },
+    {
+      "name": "朱芯瑩",
+      "role": "Treasurer"
+    },
+    {
+      "name": "林珈萱",
+      "role": "Events Lead"
+    },
+    {
+      "name": "郭怡楨",
+      "role": "Events Team"
+    },
+    {
+      "name": "陳聿平",
+      "role": "Events Team"
+    },
+    {
+      "name": "廖禹婷",
+      "role": "Design Lead"
+    },
+    {
+      "name": "林雨臻",
+      "role": "Teaching Lead"
+    },
+    {
+      "name": "陳敏益",
+      "role": "Teaching Team"
+    },
+    {
+      "name": "盧品諭",
+      "role": "PR Lead"
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/gdg.on.campus_cycu/"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8%E9%96%8B%E6%BA%90%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%A4%BE-x-gdg-on-campus-cycu/"
+    },
+    {
+      "label": "GDG Taiwan",
+      "href": "https://gdg.tw/about/gdsc/"
+    },
+    {
+      "label": "GDG Community",
+      "href": "https://gdg.community.dev/gdg-on-campus-chung-yuan-christian-university-taoyuan-taiwan/"
+    }
+  ],
+  "profile": {
+    "name": "CYCU Open Source Software Development Club",
+    "description": "A student tech community supported by Google. Write code, explore AI, build projects, and find teammates to develop alongside.",
+    "intro": "We are Google Developer Groups on Campus · Chung Yuan Christian University (CYCU), and also the university's Open Source Software Development Club.",
+    "welcome": "Whether you just wrote your first line of code or are already building your own project, there's a place here to grow together.",
+    "vision": "From courses to real projects: beginners find a starting point, and experienced members find a stage. We keep building open-source work and teaching records, so the next team can carry on from what we leave behind."
+  },
+  "activityRecap": {
+    "title": "Inside LINE: a development scene beyond the classroom",
+    "label": "2025 / COMMUNITY RECAP",
+    "description": "Our group photo from last year's visit to LINE. We stepped from club courses into industry, and brought home memories of meeting new people and exploring together.",
+    "image": "images/line-visit-2025.jpg",
+    "alt": "Club members posing for a group photo in front of a giant Brown bear installation at the LINE office"
+  }
+}

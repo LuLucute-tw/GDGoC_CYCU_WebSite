@@ -178,6 +178,17 @@
   animation: motion-spark 2.4s ease-in-out infinite;
 }
 
+/* LANG toggle: the glyph names the language it switches to (EN / 中); it stays visible on narrow screens. */
+.lang-toggle__glyph {
+  display: inline-grid;
+  place-content: center;
+  min-width: 1.6em;
+  color: var(--secondary);
+  font-family: var(--body);
+  font-weight: 700;
+  line-height: 1;
+}
+
 .sound-toggle__waves {
   height: 12px;
   display: flex;

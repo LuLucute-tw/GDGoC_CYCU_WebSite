@@ -4,17 +4,19 @@ import { TerminalWindow } from "../../../components/ui/TerminalWindow";
 import { TypewriterText } from "../../../components/ui/TypewriterText";
 import type { OpeningItem } from "../../../types/content.types";
 import { Button } from "../../../components/ui/Button";
+import { useI18n } from "../../../i18n/useI18n";
 
 interface Props { item: OpeningItem; onNext: () => void; onSkip: () => void }
 
 export function OpeningScreen({ item, onNext, onSkip }: Props) {
   const nextRef = useRef<HTMLButtonElement>(null);
   const focusNext = useCallback(() => nextRef.current?.focus(), []);
+  const { messages } = useI18n();
   return <div className="game-page opening-page linux-boot">
     <Button className="skip-button" onClick={onSkip}>SKIP ↗</Button>
     <HudCorners />
     <div className="opening-content">
-      <div className="opening-label">CYCU OS / 開源冒險啟動中 · 點擊或按鍵啟用鍵盤音效</div>
+      <div className="opening-label">{messages.game.openingLabel}</div>
       <div>
         {item.type === "terminal"
           ? <TerminalWindow label="root@gdgoc:~" lines={item.lines} large onDone={focusNext} />

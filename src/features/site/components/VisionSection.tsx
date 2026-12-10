@@ -1,9 +1,11 @@
 import { useClubContent } from "../ClubContentContext";
 import { SiteSection } from "../../../components/layout/SiteSection";
+import { useI18n } from "../../../i18n/useI18n";
 
 export function VisionSection() {
   const { socialLinks, profile } = useClubContent();
-  return <SiteSection id="vision" className="vision-section" eyebrow="06 / NEXT" title="讓下一個人，能從我們的成果繼續前進。">
+  const { messages } = useI18n();
+  return <SiteSection id="vision" className="vision-section" eyebrow="06 / NEXT" title={messages.vision.title}>
     <div className="vision-grid">
       <div className="vision-copy">
         <p>{profile.vision}</p>

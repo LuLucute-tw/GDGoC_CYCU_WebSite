@@ -1,0 +1,114 @@
+{
+  "python": [
+    {
+      "id": "python-1",
+      "question": "At midnight, the club's Discord bot printed \"snack\" three times. Which line of Python is the most suspicious?",
+      "options": [
+        "print(\"snack\" * 3)",
+        "print(\"snack\" / 3)",
+        "delete(\"snack\")",
+        "sudo snack"
+      ],
+      "answer": 0,
+      "correctText": "Multiplying a string by an integer repeats it. The bot isn't broken, it's just hungry.",
+      "wrongText": "Almost there! Think about what this would actually do, then try again."
+    },
+    {
+      "id": "python-2",
+      "question": "The bot asks how many pizza slices you want, and input() receives \"2\". To add one more slice, what do you do first?",
+      "options": [
+        "Wipe the screen clean",
+        "int(value) + 1",
+        "value + \"1\"",
+        "Reinstall Python"
+      ],
+      "answer": 1,
+      "correctText": "input() returns a string, so convert it with int() first. \"2\" + \"1\" only gets you \"21\" slices!",
+      "wrongText": "Almost there! Think about what this would actually do, then try again."
+    }
+  ],
+  "ai": [
+    {
+      "id": "ai-1",
+      "question": "An AI says \"Chung Yuan Christian University is on Mars\" and attaches a convincing-looking citation. What do you do?",
+      "options": [
+        "Book a rocket ticket",
+        "Trust it, it has a citation",
+        "Open the original source and check",
+        "Ask again until it says Earth"
+      ],
+      "answer": 2,
+      "correctText": "AI can produce citations that don't exist. Checking the original source matters more than how confident it sounds.",
+      "wrongText": "Almost there! Think about what this would actually do, then try again."
+    },
+    {
+      "id": "ai-2",
+      "question": "You ask an AI to fix a bug. Which prompt is most likely to get a useful answer?",
+      "options": [
+        "HELP!!!",
+        "You are the greatest engineer in the universe",
+        "Just fix it",
+        "Include a minimal snippet, the error message and the expected result"
+      ],
+      "answer": 3,
+      "correctText": "A reproducible example and the expected behaviour let teammates and AI pinpoint the problem.",
+      "wrongText": "Almost there! Think about what this would actually do, then try again."
+    }
+  ],
+  "godot": [
+    {
+      "id": "godot-1",
+      "question": "Your Godot character falls through the floor the moment it spawns and starts a journey to the centre of the earth. What do you check first?",
+      "options": [
+        "Collision shapes and collision layer settings",
+        "The character's star sign",
+        "Whether the background music is hype enough",
+        "Paint the floor thicker"
+      ],
+      "answer": 0,
+      "correctText": "Check the CollisionShape and the collision layers/masks so the character and the floor interact correctly.",
+      "wrongText": "Almost there! Think about what this would actually do, then try again."
+    },
+    {
+      "id": "godot-2",
+      "question": "You want ten slimes to share one set of settings but move independently. What fits best?",
+      "options": [
+        "Copy the project folder ten times",
+        "Make a slime scene you can instance repeatedly",
+        "Have ten people each draw one slime",
+        "Play the animation in a slide deck"
+      ],
+      "answer": 1,
+      "correctText": "Make the slime a scene and create several instances: you reuse the structure while each keeps its own state.",
+      "wrongText": "Almost there! Think about what this would actually do, then try again."
+    }
+  ],
+  "web": [
+    {
+      "id": "web-1",
+      "question": "A classmate sends you final_REALLY_final_v8.zip. To end this cycle, what do you do first?",
+      "options": [
+        "Rename it v9_final_final.zip",
+        "Pin it in the group chat",
+        "Track versions with Git and collaborate on GitHub",
+        "Ask everyone to stop changing the code"
+      ],
+      "answer": 2,
+      "correctText": "Git tracks changes, and GitHub supports collaboration and review. No more guessing which file name is newest.",
+      "wrongText": "Almost there! Think about what this would actually do, then try again."
+    },
+    {
+      "id": "web-2",
+      "question": "You accidentally pushed an API key to a public GitHub repository. Is deleting that line enough?",
+      "options": [
+        "Yes, pretend it never happened",
+        "Rename the repository",
+        "Ask everyone to close their eyes",
+        "Revoke and rotate the key now, then clean up the leaked history"
+      ],
+      "answer": 3,
+      "correctText": "A key that was public should be treated as leaked. Revoke and rotate it first; deleting it from the current file doesn't erase the history.",
+      "wrongText": "Almost there! Think about what this would actually do, then try again."
+    }
+  ]
+}

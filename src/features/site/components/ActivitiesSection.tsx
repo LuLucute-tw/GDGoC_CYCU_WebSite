@@ -1,14 +1,16 @@
 import { useClubContent } from "../ClubContentContext";
 import { SiteSection } from "../../../components/layout/SiteSection";
+import { useI18n } from "../../../i18n/useI18n";
 
 export function ActivitiesSection() {
   const { activities, activityRecap } = useClubContent();
+  const { messages } = useI18n();
   return <SiteSection
     id="activities"
     className="activities-section"
     eyebrow="03 / EVENTS"
-    title="不只聽課，更要一起發生"
-    description="從社群聚會、趣味互動到真實專案，每次活動都是認識夥伴與交換想法的入口。"
+    title={messages.activities.title}
+    description={messages.activities.description}
   >
     <div className="activity-list">
       {activities.map((activity) => <article className="activity-card" key={activity.index}>

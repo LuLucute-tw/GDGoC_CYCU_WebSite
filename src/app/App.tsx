@@ -10,9 +10,11 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 import { HANDOFF_DURATION_MS } from "../features/ending/boot-sequence";
 import { EndingScreen } from "../features/ending/components/EndingScreen";
 import { Button } from "../components/ui/Button";
+import { I18nProvider } from "../i18n/I18nProvider";
+import { LanguageToggle } from "../components/ui/LanguageToggle";
 
 export function App() {
-  return <MotionUIProvider><AudioUIProvider><AppShell /></AudioUIProvider></MotionUIProvider>;
+  return <I18nProvider><MotionUIProvider><AudioUIProvider><AppShell /></AudioUIProvider></MotionUIProvider></I18nProvider>;
 }
 
 function AppShell() {
@@ -44,6 +46,6 @@ function AppShell() {
       {!ending && <Button className="game-exit" onClick={complete}>← BACK TO CLUB</Button>}
       {preview ? <EndingScreen {...bootProps} /> : <Game onComplete={complete} onEnding={bootProps.onPrepare} onReveal={bootProps.onReveal} desktopReady={desktopReady} />}
     </div>}
-    <div className="ui-controls"><MotionToggle /><SoundToggle /></div>
+    <div className="ui-controls"><LanguageToggle /><MotionToggle /><SoundToggle /></div>
   </div>;
 }

@@ -1,0 +1,23 @@
+{
+  "year": 2027,
+  "month": 1,
+  "notice": "This semester's latest plan, still pending confirmation by the teaching team. Club announcements are final for times, venues and registration.",
+  "events": [
+    {
+      "id": "event-2027-01-06",
+      "date": "2027-01-06",
+      "title": "No class",
+      "type": "holiday",
+      "description": "No club course this week.",
+      "status": "planned"
+    },
+    {
+      "id": "event-2027-01-13",
+      "date": "2027-01-13",
+      "title": "Final Exam Week",
+      "type": "holiday",
+      "description": "Final exam week; club courses are paused.",
+      "status": "planned"
+    }
+  ]
+}

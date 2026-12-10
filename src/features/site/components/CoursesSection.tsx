@@ -1,15 +1,17 @@
 import type { CSSProperties } from "react";
 import { useClubContent } from "../ClubContentContext";
 import { SiteSection } from "../../../components/layout/SiteSection";
+import { useI18n } from "../../../i18n/useI18n";
 
 export function CoursesSection() {
   const { courses } = useClubContent();
+  const { messages } = useI18n();
   return <SiteSection
     id="courses"
     className="courses-section"
     eyebrow="04 / COURSES"
-    title="把好奇心變成實作能力"
-    description="社課從觀念出發，以練習與作品收尾。你不需要先成為高手，只需要願意開始。"
+    title={messages.courses.title}
+    description={messages.courses.description}
   >
     <div className="course-grid">
       {courses.map((course, index) => <article

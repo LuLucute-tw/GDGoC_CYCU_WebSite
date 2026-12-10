@@ -1,0 +1,43 @@
+{
+  "year": 2026,
+  "month": 10,
+  "notice": "This semester's latest plan, still pending confirmation by the teaching team. Club announcements are final for times, venues and registration.",
+  "events": [
+    {
+      "id": "event-2026-10-07",
+      "date": "2026-10-07",
+      "title": "Python II",
+      "type": "course",
+      "description": "Continuing intro Python: practise breaking down problems and composing program logic.",
+      "status": "planned",
+      "host": "梨"
+    },
+    {
+      "id": "event-2026-10-14",
+      "date": "2026-10-14",
+      "title": "Python III",
+      "type": "course",
+      "description": "Bring the Python basics together and finish small tasks through practice.",
+      "status": "planned",
+      "host": "梨"
+    },
+    {
+      "id": "event-2026-10-21",
+      "date": "2026-10-21",
+      "title": "Build with AI",
+      "type": "course",
+      "description": "Vibe coding with AI: describe what you need, build a prototype, then test and fix a small project.",
+      "status": "planned",
+      "host": "梨"
+    },
+    {
+      "id": "event-2026-10-28",
+      "date": "2026-10-28",
+      "title": "Godot Mini-game Project",
+      "type": "course",
+      "description": "Use Godot to turn an idea into a small playable game.",
+      "status": "planned",
+      "host": "詹"
+    }
+  ]
+}

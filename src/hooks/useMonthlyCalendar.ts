@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ContentNotFoundError, loadJson } from "../lib/content";
+import { ContentNotFoundError, loadLocalizedJson } from "../lib/content";
+import { useI18n } from "../i18n/useI18n";
 import type { CalendarEvent, CalendarEventType, CalendarMonthData } from "../types/calendar.types";
 
 interface CalendarRequestState {
@@ -45,27 +46,28 @@ export function parseCalendarMonth(value: unknown, year: number, month: number):
 
 /** 只讀目前選擇的月份；尚未建立檔案的月份視為沒有公開活動。 */
 export function useMonthlyCalendar(year: number, month: number): CalendarRequestState {
+  const { locale, messages } = useI18n();
   const monthKey = `${year}-${pad(month)}`;
-  const [state, setState] = useState<CalendarRequestState & { readonly requestKey: string }>({
+  const requestKey = `${locale}:${monthKey}`;
+  const [state, setState] = useState<{ readonly data: CalendarMonthData | null; readonly failed: boolean; readonly requestKey: string }>({
     data: null,
-    loading: true,
-    error: null,
+    failed: false,
     requestKey: "",
   });
 
   useEffect(() => {
     let active = true;
-    void loadJson(`calendar/${monthKey}.json`)
+    void loadLocalizedJson(`calendar/${monthKey}.json`, locale)
       .then(value => parseCalendarMonth(value, year, month))
       .catch(error => {
         if (error instanceof ContentNotFoundError) return { year, month, events: [] } satisfies CalendarMonthData;
         throw error;
       })
-      .then(data => { if (active) setState({ data, loading: false, error: null, requestKey: monthKey }); })
-      .catch(() => { if (active) setState({ data: null, loading: false, error: "這個月份暫時無法載入", requestKey: monthKey }); });
+      .then(data => { if (active) setState({ data, failed: false, requestKey }); })
+      .catch(() => { if (active) setState({ data: null, failed: true, requestKey }); });
     return () => { active = false; };
-  }, [month, monthKey, year]);
+  }, [locale, month, monthKey, requestKey, year]);
 
-  if (state.requestKey !== monthKey) return { data: null, loading: true, error: null };
-  return state;
+  if (state.requestKey !== requestKey) return { data: null, loading: true, error: null };
+  return { data: state.data, loading: false, error: state.failed ? messages.calendar.failed : null };
 }

@@ -1,0 +1,118 @@
+{
+  "home": {
+    "eyebrow": "GDGoC CYCU // AN OPEN-SOURCE INCIDENT",
+    "title": "JUST ONE CLONE.\nWHAT COULD GO WRONG?",
+    "subtitle": "Cheng Shi-Yuan just wanted a project to play with. Ke Ji-Ren only said, \"Clone it and take a look.\"\nThen a repository with no README loaded the person in along with it.\n\nFour modules and one overly dedicated cleaning robot. Can you rescue both your friend and the project?",
+    "gameCardTitle": "UNDEFINED SPACE",
+    "gameCardText": "Interactive story × a four-module repair mission"
+  },
+  "opening": [
+    {
+      "type": "dialogue",
+      "speaker": "PROLOGUE / Cheng Shi-Yuan & Ke Ji-Ren",
+      "text": "That day, Cheng Shi-Yuan and Ke Ji-Ren were browsing GitHub for ideas again.\nAt the bottom of the list, a familiar < > logo caught their eye.\n\nCheng Shi-Yuan: \"Isn't that the open-source club you saw at the club fair?\"\nKe Ji-Ren: \"Yep. The README is basically empty, but the mystery is maxed out. Let's clone it and see!\""
+    },
+    {
+      "type": "terminal",
+      "lines": [
+        "guest@cycu:~$ git clone \"$REPOSITORY_URL\" unknown-project",
+        "Cloning into 'unknown-project'…",
+        "Receiving objects: 100%",
+        "guest@cycu:~$ cd unknown-project",
+        "guest@cycu:~/unknown-project$ ./launch-sandbox",
+        "[ WARN ] Four module integrity checks failed.",
+        "[ INFO ] Starting isolated simulation…",
+        "[ WARN ] User mapping: UNDEFINED",
+        "[ INFO ] Loading participant: Cheng Shi-Yuan",
+        "[FAILED] Exit portal unavailable."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker": "Cheng Shi-Yuan / UNDEFINED SPACE",
+      "text": "\"Who pushes broken stuff like this…\"\nBefore he could finish, the screen flared blindingly bright.\n\nThud. A jacket dropped onto the chair, and Cheng Shi-Yuan was gone.\nKe Ji-Ren, left alone in the room, could only watch the terminal scroll like mad.\n\nWhen Cheng Shi-Yuan opened his eyes, he was standing in a space with no textures.\n\"…Where exactly did this thing load me into?\""
+    },
+    {
+      "type": "terminal",
+      "lines": [
+        "[    0.000000] Linux version 6.8.0-cycu / sandbox edition",
+        "[    0.104201] Mounted simulation filesystem",
+        "[  OK  ] Started Journal Service.",
+        "[  OK  ] Started Safety Boundary Service.",
+        "[FAILED] Failed to start project-modules.service.",
+        "[ WARN ] Participant: Cheng Shi-Yuan / permissions: 0/4",
+        "[ WARN ] Exit depends on all four module checks.",
+        "[ INFO ] Cleanup robot: searching for unknown users.",
+        "",
+        "Recovery terminal available.",
+        "Complete each module's checks to restore one permission key."
+      ]
+    }
+  ],
+  "intro": {
+    "title": "THE PROJECT IS BROKEN.",
+    "paragraphs": [
+      "You are Cheng Shi-Yuan, pulled into the \"Undefined Space.\" Your friend Ke Ji-Ren is still outside the computer and can't reach you for now. The system in front of you treats you as an unknown user, and a cleaning robot is chasing you, shouting \"Remove target.\"",
+      "You duck into a maintenance terminal and find a clue: each of the four modules holds one share of the exit permission. Every module has several verification questions, and you must pass all of them to earn 1/4 of the permission. Wrong answers can be retried, and you never lose a module you've already repaired.",
+      "Cheng Shi-Yuan: \"So escaping means passing the tests first. Fine. Bring it on!\""
+    ]
+  },
+  "scenes": {
+    "python": {
+      "title": "ACT I / THE FIRST MAINTENANCE TERMINAL",
+      "description": "Cheng Shi-Yuan slips around a row of walls that never loaded and shakes off the cleaning robot for now.\n\nCheng Shi-Yuan: \"Thank you, years of dodging practice… this one has to work, right?\"\nTerminal: \"Python control module malfunction. Complete every check in this module.\"\nCheng Shi-Yuan: \"So it's not about guessing a password. It's about knowing how the code runs.\"\n\nGet the basic logic running again before outside communication can reopen. This time, it's your turn to make the call for him.",
+      "terminal": [
+        "$ cd /project/python",
+        "$ ./verify --module control",
+        "CONTROL LOGIC: UNVERIFIED",
+        "PERMISSION KEYS: 0/4",
+        "PASS ALL CHECKS TO RESTORE COMMUNICATION"
+      ],
+      "restored": "System: All Python checks passed. Permission 1/4. Outside communication restored.\n\nKe Ji-Ren: \"Cheng Shi-Yuan! Finally connected! You're alive!\"\nCheng Shi-Yuan: \"Hold the tears. First explain where I am.\"\nKe Ji-Ren: \"You got loaded into the project. I can see the logs from out here, but I don't have remote repair permissions.\"\nCheng Shi-Yuan: \"So it's all on me?\"\nKe Ji-Ren: \"For now. A new path just appeared ahead. I'll look for the exit.\"",
+      "correctReaction": "Cheng Shi-Yuan: \"This logic runs. Noting it down. No jinxing it yet.\"",
+      "wrongReaction": "Cleaning robot: \"Verification failure detected.\"\nCheng Shi-Yuan slides into a maintenance shaft beside the terminal, and the alarm fades for now.\n\"Okay. Understand why first, then try again.\""
+    },
+    "ai": {
+      "title": "ACT II / IF AI SAYS IT, IT MUST BE TRUE?",
+      "description": "A new road rises out of the blank ground, and Ke Ji-Ren's voice comes through the terminal.\n\nKe Ji-Ren: \"Found the AI module. It generates repair plans.\"\nCheng Shi-Yuan: \"Great, just have it fix everything.\"\nKe Ji-Ren: \"Wait. Its last plan said, 'Delete the exit, and the exit can't break.'\"\nCheng Shi-Yuan: \"…Who reviews code on this project?\"\n\nAI can be a partner, but its plans still need checking and testing before they're used for a real fix.",
+      "terminal": [
+        "$ cd /project/ai",
+        "$ ./review --generated-patch",
+        "AI PATCH: AWAITING HUMAN REVIEW",
+        "PERMISSION KEYS: 1/4",
+        "VERIFY BEFORE APPLYING"
+      ],
+      "restored": "System: AI patch review passed. Permission 2/4. Scene data unlocked.\n\nCheng Shi-Yuan: \"Now this path actually looks like it's meant for people.\"\nKe Ji-Ren: \"I found a senior who used to work on this project. Getting in touch now.\"\nCheng Shi-Yuan: \"While you're at it, ask why the cleaning robot is so dedicated.\"\nKe Ji-Ren: \"Head to the next terminal. I'll keep digging.\"",
+      "correctReaction": "Ke Ji-Ren: \"This fix has been verified. We can take it. AI helps; we're the ones who sign off.\"",
+      "wrongReaction": "The alarm lights up again, and the cleaning robot rounds the corner, following the error log.\nCheng Shi-Yuan: \"Roll back that patch! I'll retry at the terminal next door!\""
+    },
+    "godot": {
+      "title": "ACT III / TURNS OUT I'M THE PLAYTESTER",
+      "description": "Watching the walls flicker in and out, Cheng Shi-Yuan starts to wonder whether he's the very first tester.\n\nKe Ji-Ren: \"Got through! It's an immersive puzzle experiment the senior built. The cleaning robot only sends people who answer wrong back to a checkpoint. It doesn't hurt anyone.\"\nCheng Shi-Yuan: \"Couldn't that go on the first line of the README?\"\nKe Ji-Ren: \"He says the modules the exit depends on are broken. All four sets of checks have to pass before it restarts.\"\nCheng Shi-Yuan: \"So I'm the player and the debugger.\"\n\nNext, repair the Godot scene so the roads, the collisions and the exit have a world that works.",
+      "terminal": [
+        "$ cd /project/world",
+        "$ godot --headless --check-only",
+        "SCENE TREE: INCOMPLETE",
+        "SAFETY CHECKPOINT: ENABLED",
+        "PERMISSION KEYS: 2/4"
+      ],
+      "restored": "System: Scene verification complete. Permission 3/4. Core area unlocked.\n\nThe half-built walls finally join up, and the cleaning robot retreats to its charging dock.\nIn the distance, a huge boundary wall lights up with the outline of an exit.\nCheng Shi-Yuan: \"It chased me so hard it needs a recharge itself.\"\nKe Ji-Ren: \"Just one set left. I'm still here. I'll see you through.\"",
+      "correctReaction": "Cheng Shi-Yuan: \"The scene is connected. This wall finally feels like a wall, not a suggestion.\"",
+      "wrongReaction": "Cleaning robot: \"Verification failed. Returning to checkpoint.\"\nCheng Shi-Yuan: \"Yeah, yeah. So you really are just sending me back.\""
+    },
+    "web": {
+      "title": "ACT IV / EVEN THE EXIT NEEDS A README",
+      "description": "The last terminal glows quietly: ADMINISTRATOR REQUIRED.\n\nCheng Shi-Yuan: \"Just this one left. Tell me now, there's no hidden fifth level, right?\"\nKe Ji-Ren: \"Four sets means four sets. The last one checks that the website and the repository can be handed over properly.\"\nCheng Shi-Yuan: \"Got it. So the next person doesn't get burned by an empty README again.\"\n\nPass the Web and GitHub checks, and the system can combine all four permissions and issue an exit credential.",
+      "terminal": [
+        "$ cd /project/web",
+        "$ ./verify --release",
+        "REPOSITORY: READY FOR REVIEW",
+        "PERMISSION KEYS: 3/4",
+        "EXIT PORTAL: WAITING FOR FINAL CHECKS"
+      ],
+      "restored": "System: All checks passed. Permission 4/4. ADMINISTRATOR #2 confirmed.\nA virtual administrator card, styled like an NFC card, appears in Cheng Shi-Yuan's hand.\n\nCheng Shi-Yuan: \"All that trouble, and in the end I get a card?\"\nKe Ji-Ren: \"It's the exit credential. Tap it on the reader!\"\n\nThe card lights up, and the exit connects back to the apartment. Thump. Cheng Shi-Yuan lands back in his chair.\nKe Ji-Ren: \"Welcome back! The project is stable. Want to make a 'next victim' edition too?\"\nCheng Shi-Yuan: \"Sure. But write the README first, then add the exit button.\"\n\nThey look at each other and laugh. The terminal starts rebooting, and the community homepage is about to go live.",
+      "correctReaction": "Ke Ji-Ren: \"Now someone else can actually pick this up. For once it's not 'works on my machine.'\"",
+      "wrongReaction": "Terminal: \"Release checks failed. The exit stays closed.\"\nCheng Shi-Yuan: \"We've come this far. Fix it, then ship it. This time we don't leave the problem for the next person.\""
+    }
+  }
+}

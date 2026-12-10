@@ -2,14 +2,16 @@ import type { GameStory } from "../../../types/content.types";
 import { ClubLogo } from "../../../components/ui/ClubLogo";
 import { useAudioUI } from "../../../audio/useAudioUI";
 import { Button } from "../../../components/ui/Button";
+import { useI18n } from "../../../i18n/useI18n";
 
 export function HomeScreen({ onStart, home }: { onStart: () => void; home: GameStory["home"] }) {
   const { play } = useAudioUI();
+  const { messages } = useI18n();
   return <div className="home-page">
     <div className="home-noise" />
     <header className="site-header">
       <div className="brand-mark"><ClubLogo className="club-brand__mark" />GDGoC <span className="brand-muted">OPEN SOURCE</span></div>
-      <nav className="top-nav" aria-label="主要導覽">
+      <nav className="top-nav" aria-label={messages.game.homeNav}>
         <span>ABOUT</span>
         <span>PROJECTS</span>
         <span>COMMUNITY</span>
@@ -26,7 +28,7 @@ export function HomeScreen({ onStart, home }: { onStart: () => void; home: GameS
           className="project-card"
           onMouseEnter={() => play("hover")}
           onClick={() => { play("launch"); onStart(); }}
-          aria-label="進入 Unknown Project"
+          aria-label={messages.game.enterProject}
         >
           <div className="project-card-top">
             <span>PROJECT 001</span>

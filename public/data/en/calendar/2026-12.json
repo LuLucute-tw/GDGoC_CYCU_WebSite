@@ -1,0 +1,58 @@
+{
+  "year": 2026,
+  "month": 12,
+  "notice": "This semester's latest plan, still pending confirmation by the teaching team. Club announcements are final for times, venues and registration.",
+  "events": [
+    {
+      "id": "event-2026-12-04",
+      "date": "2026-12-04",
+      "title": "Joint Course with NCU",
+      "type": "course",
+      "description": "Exchange and learn with our NCU friends; topic, venue and time to be announced.",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-12-05",
+      "date": "2026-12-05",
+      "title": "Build with AI Workshop",
+      "type": "activity",
+      "description": "A planned full-day hands-on session led by an invited speaker, building a project with AI. Speaker, project topic and schedule still to be confirmed.",
+      "status": "planned",
+      "time": "All day"
+    },
+    {
+      "id": "event-2026-12-09",
+      "date": "2026-12-09",
+      "title": "HTML & GitHub Personal Website",
+      "type": "course",
+      "description": "Build a personal website and practise version control and sharing your work.",
+      "status": "planned",
+      "host": "琦"
+    },
+    {
+      "id": "event-2026-12-16",
+      "date": "2026-12-16",
+      "title": "wut is sql",
+      "type": "course",
+      "description": "Start with tables and queries to get to know SQL and databases.",
+      "status": "planned",
+      "host": "陳"
+    },
+    {
+      "id": "event-2026-12-23",
+      "date": "2026-12-23",
+      "title": "Christmas Social or Club Event",
+      "type": "activity",
+      "description": "Get together for Christmas; social or in-club format to be decided.",
+      "status": "tentative"
+    },
+    {
+      "id": "event-2026-12-30",
+      "date": "2026-12-30",
+      "title": "End-of-Semester Meeting",
+      "type": "activity",
+      "description": "Look back on this semester's projects and memories, and share what we gained.",
+      "status": "planned"
+    }
+  ]
+}

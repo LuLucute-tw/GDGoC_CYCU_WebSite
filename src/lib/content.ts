@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, type Locale } from "../i18n/locales";
+
 /** 內容 JSON 放在 public/data/，部署後位於 `${BASE_URL}data/`。 */
 export function contentUrl(path: string): string {
   return `${import.meta.env.BASE_URL}data/${path}`;
@@ -21,4 +23,18 @@ export async function loadJson(path: string): Promise<unknown> {
   if (response.status === 404 || response.headers.get("content-type")?.includes("text/html")) throw new ContentNotFoundError(path);
   if (!response.ok) throw new Error(`Failed to load ${path}: HTTP ${response.status}`);
   return response.json();
+}
+
+/**
+ * zh-TW 是原始內容（public/data/…）；其他語言放在 public/data/<locale>/ 下、路徑相同。
+ * 某語言的檔案還沒建立時，改讀原始 zh-TW 檔，避免例如新增月份行事曆後英文版顯示「沒有活動」。
+ */
+export async function loadLocalizedJson(path: string, locale: Locale): Promise<unknown> {
+  if (locale === DEFAULT_LOCALE) return loadJson(path);
+  try {
+    return await loadJson(`${locale}/${path}`);
+  } catch (error) {
+    if (error instanceof ContentNotFoundError) return loadJson(path);
+    throw error;
+  }
 }

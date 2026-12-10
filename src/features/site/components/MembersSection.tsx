@@ -4,6 +4,7 @@ type Officer = { name: string; role: string };
 import { SectionHeading } from "../../../components/layout/SectionHeading";
 import { SiteSection } from "../../../components/layout/SiteSection";
 import { Button } from "../../../components/ui/Button";
+import { useI18n } from "../../../i18n/useI18n";
 
 function OfficerCard({ officer, index }: { officer: Officer; index: number }) {
   return <article className="officer-card">
@@ -18,21 +19,22 @@ function OfficerCard({ officer, index }: { officer: Officer; index: number }) {
 export function MembersSection() {
   const { currentOfficers, previousOfficers } = useClubContent();
   const [term, setTerm] = useState<"current" | "previous">("current");
+  const { messages } = useI18n();
   const officers = term === "current" ? currentOfficers : previousOfficers;
   return <SiteSection id="members" className="members-section">
     <div className="members-heading">
-      <SectionHeading eyebrow="02 / TEAM" title="把社群運轉起來的人" description="每一場活動、每一堂社課與每一個專案，都來自不同角色的協作。" />
-      <div className="term-switch" role="group" aria-label="選擇幹部屆別">
+      <SectionHeading eyebrow="02 / TEAM" title={messages.members.title} description={messages.members.description} />
+      <div className="term-switch" role="group" aria-label={messages.members.termGroup}>
         <Button
           className={term === "current" ? "active" : ""}
           aria-pressed={term === "current"}
           onClick={() => setTerm("current")}
-        >現任幹部</Button>
+        >{messages.members.current}</Button>
         <Button
           className={term === "previous" ? "active" : ""}
           aria-pressed={term === "previous"}
           onClick={() => setTerm("previous")}
-        >歷屆幹部</Button>
+        >{messages.members.previous}</Button>
       </div>
     </div>
     <div className="officer-grid" key={term}>

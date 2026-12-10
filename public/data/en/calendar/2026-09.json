@@ -1,0 +1,50 @@
+{
+  "year": 2026,
+  "month": 9,
+  "notice": "This semester's latest plan, still pending confirmation by the teaching team. Club announcements are final for times, venues and registration.",
+  "events": [
+    {
+      "id": "event-2026-09-09",
+      "date": "2026-09-09",
+      "title": "Club Fair Review & Kick-off Prep Meeting",
+      "type": "meeting",
+      "description": "Wrap up the club fair and prepare for the semester kick-off meeting.",
+      "status": "planned",
+      "time": "21:30"
+    },
+    {
+      "id": "event-2026-09-10",
+      "date": "2026-09-10",
+      "title": "NCU Kick-off Session",
+      "type": "activity",
+      "description": "Meet NCU's community and semester plans to start cross-campus exchange.",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-09-16",
+      "date": "2026-09-16",
+      "title": "Semester Kick-off Meeting",
+      "type": "activity",
+      "description": "Club, officer and course introductions, interactive Q&A, Kahoot and anonymous Q&A. Start time per announcement.",
+      "status": "planned",
+      "location": "Huai-En 105"
+    },
+    {
+      "id": "event-2026-09-23",
+      "date": "2026-09-23",
+      "title": "No class",
+      "type": "holiday",
+      "description": "No club course this week.",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-09-30",
+      "date": "2026-09-30",
+      "title": "Python I",
+      "type": "course",
+      "description": "Intro to Python: start writing code from the basic syntax.",
+      "status": "planned",
+      "host": "梨"
+    }
+  ]
+}

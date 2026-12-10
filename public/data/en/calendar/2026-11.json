@@ -1,0 +1,39 @@
+{
+  "year": 2026,
+  "month": 11,
+  "notice": "This semester's latest plan, still pending confirmation by the teaching team. Club announcements are final for times, venues and registration.",
+  "events": [
+    {
+      "id": "event-2026-11-04",
+      "date": "2026-11-04",
+      "title": "Midterm Snack Drop",
+      "type": "activity",
+      "description": "Refuel together before midterms. Pickup details and time to be announced.",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-11-11",
+      "date": "2026-11-11",
+      "title": "Midterm Exam Week",
+      "type": "holiday",
+      "description": "Midterm exam week; club courses are paused.",
+      "status": "planned"
+    },
+    {
+      "id": "event-2026-11-18",
+      "date": "2026-11-18",
+      "title": "Build with Members",
+      "type": "project",
+      "description": "Build a project together; topic and format to be decided.",
+      "status": "tentative"
+    },
+    {
+      "id": "event-2026-11-25",
+      "date": "2026-11-25",
+      "title": "Google Company Visit",
+      "type": "activity",
+      "description": "Visit a company and see real development work; time, places and registration per later announcement.",
+      "status": "planned"
+    }
+  ]
+}
