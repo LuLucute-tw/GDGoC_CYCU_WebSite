@@ -33,6 +33,26 @@ cookie. This route is disabled in production builds.
 Site, game and calendar content are JSON files under `public/data/`, fetched at runtime and
 validated before use. See [CONTENT.md](CONTENT.md) for the fields and rules.
 
+## Languages (i18n)
+
+The site and game are available in Traditional Chinese (`zh-TW`, the original) and English (`en`),
+without an i18n library:
+
+- UI text that lives in code is in `src/i18n/messages.ts` (one dictionary per locale; the English one
+  is type-checked against the zh-TW shape, so a missing key fails `npm run typecheck`).
+- Content translations sit beside the originals under `public/data/en/` with the same file names.
+  A missing English file falls back to the zh-TW one.
+- The **LANG** toggle (bottom right, next to MOTION / SOUND) switches language and saves the choice in
+  `localStorage` (`gdgoc:locale`). Without a saved choice, the first browser language that is Chinese or
+  English decides; anything else gets English.
+- Switching keeps the page and game progress: new-language content loads in the background.
+- Stylised English HUD labels (OPEN MODULE, PROJECT: UNKNOWN, MOTION ON, …) are part of the design and
+  stay English in both languages.
+
+To add a language: add it to `LOCALES` in `src/i18n/locales.ts`, add its dictionary to
+`src/i18n/messages.ts`, and add `public/data/<locale>/`. `src/i18n/content-parity.test.ts` checks that
+every translated file has the same structure, ids, answers and dates as the original.
+
 ## Project layout
 
 | Path | Contents |
@@ -44,6 +64,7 @@ validated before use. See [CONTENT.md](CONTENT.md) for the fields and rules.
 | `src/lib/` | `content.ts` (JSON fetch), `storage.ts` (cookies / localStorage keys), registration-link rules |
 | `src/data/` | Content validators (`content-loader.ts`) |
 | `src/motion/`, `src/audio/` | MOTION and SOUND preferences; sounds are synthesised with Web Audio |
+| `src/i18n/` | Locales, UI dictionaries, `I18nProvider` / `useI18n` (see Languages) |
 | `src/styles/` | All CSS, imported through `index.css` |
 
 ### Styles

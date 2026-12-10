@@ -9,11 +9,19 @@
 - `club.json` 的 `activityRecap` 管理活動回顧照片及圖說。目前使用 2025 LINE 參訪合照；這張照片不代表本學期 Google 參訪。
 - `public/images/gdgoc-logo.png` 為提供的去背 < > 圖標，供導覽、首頁、遊戲與開機畫面共用。
 
+## 英文版內容（i18n）
+
+- 英文翻譯放在 `public/data/en/`，檔名與路徑與原始檔相同（例如 `public/data/en/calendar/2026-12.json`）。中文原始檔仍是主要內容。
+- **修改中文內容時，請同步修改對應的英文檔。** 英文檔只翻譯文字欄位；`id`、`answer`、`date`、`type`、`status`、`index`、`tag`、`code`、`href`、`image`、`label`、`host`、幹部 `name` 等欄位必須和中文檔完全相同，陣列項目數與順序也要一致（`src/i18n/content-parity.test.ts` 會檢查，`npm test` 不一致即失敗）。
+- 新增月份行事曆時若還沒有英文版，英文頁面會改讀中文檔，不會顯示成「沒有活動」；補上英文檔後即改用英文。
+- 程式內的介面文字（導覽、按鈕、Section 標題等）在 `src/i18n/messages.ts`，兩種語言並列。
+- 英文翻譯由 Claude 草擬，人名採拼音（遊戲角色：程士袁 Cheng Shi-Yuan、柯季仁 Ke Ji-Ren）；正式公開前建議請社員校對。
+
 導覽、UI 標籤、動效設定與遊戲場景流程保留於 TypeScript／CSS，避免把不需編輯的程式設定變成額外網路請求。JSON 在使用前會檢查必要欄位（規則見 `src/data/content-loader.ts`、`src/hooks/useMonthlyCalendar.ts`）；載入或驗證失敗提供重試。每次請求都會向伺服器確認是否有新版，部署新的 JSON 後訪客重新整理即可看到。
 
 第一次進站（無 gdgoc_game_completed Cookie）自動進入遊戲，完成後可進入社團首頁。返回社團按鈕不會偽造完成紀錄。完成 Cookie 有效期間依 src/lib/storage.ts 設定；清除 Cookie 後會重新自動進入。
 
-音效以 Web Audio 合成，不下載音檔。首次自動開機先靜音，使用者點擊或按鍵後才解鎖。右下角可關閉音效／動畫，偏好儲存在 localStorage。動畫在使用者未手動切換前跟隨作業系統的「減少動態效果」設定（即時跟隨；系統要求減少動態時預設關閉）；使用者手動切換後一律以儲存的偏好為準。
+音效以 Web Audio 合成，不下載音檔。首次自動開機先靜音，使用者點擊或按鍵後才解鎖。右下角可切換語言（LANG）、關閉音效／動畫，偏好儲存在 localStorage。語言在使用者未手動切換前依瀏覽器語言決定（中文 → 繁體中文，其他 → 英文）。動畫在使用者未手動切換前跟隨作業系統的「減少動態效果」設定（即時跟隨；系統要求減少動態時預設關閉）；使用者手動切換後一律以儲存的偏好為準。
 
 ## 完成遊戲後的開機過場
 

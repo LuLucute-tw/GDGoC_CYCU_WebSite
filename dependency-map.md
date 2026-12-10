@@ -113,6 +113,8 @@ QuizFeedbackScreen → features/game/model/game.types（跨 feature 匯入型別
 | 14 | 首次自動開機時音效需使用者互動才解鎖；`hover/typing/boot` 在 AudioContext 未 running 時靜默 | `src/audio/AudioUIProvider.tsx:16-37` | 事實 |
 | 15 | `ActivitiesSection`、`ClubLogo` 以 `import.meta.env.BASE_URL` 組圖片路徑；圖片路徑來自內容（`activityRecap.image`） | `src/features/site/components/ActivitiesSection.tsx:27`、`src/components/ui/ClubLogo.tsx:2` | 事實 |
 | 16 | BACK TO CLUB（`position: fixed`）的寬度寫在 `--game-exit-clearance: 158px`；改按鈕文字或字級需同步調整 | `src/styles/app.css` | 事實 |
+| 17 | 英文內容檔必須與 zh-TW 原始檔結構、id、答案、日期一致；遊戲切換語言時只換文字、保留 reducer 的索引進度 | `public/data/en/**`、`src/i18n/content-parity.test.ts` | 事實 |
+| 18 | 測試環境把 `navigator.languages` 固定為 `zh-TW`（jsdom 預設 en-US），既有測試才會以中文渲染 | `src/test/setup.ts` | 事實 |
 
 ## 5. 不應任意替換的套件／API
 

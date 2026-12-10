@@ -31,6 +31,7 @@ src/
   app/        App.tsx（頂層狀態機＋layout）, App.boot.test.tsx, App.boot-contract.test.tsx
   audio/      AudioUIProvider.tsx, audio.types.ts, useAudioUI.ts
   motion/     MotionUIProvider.tsx, MotionUIProvider.test.tsx, motion.types.ts, useMotionUI.ts
+  i18n/       locales.ts, messages.ts（zh-TW / en 介面文字）, I18nProvider.tsx, i18n.types.ts, useI18n.ts, 測試
   components/
     layout/   GameTopBar.tsx, HudCorners.tsx, SectionHeading.tsx, SiteSection.tsx
     ui/       Button.tsx（+test）, ClubLogo.tsx, ContentLoadingState.tsx, CyberButton.tsx, MotionToggle.tsx,
@@ -120,6 +121,7 @@ src/
 | localStorage | `gdgoc:intro-played`、`gdgoc_intro_played`（legacy 讀取） | `src/lib/storage.ts` |
 | localStorage | `gdgoc:audio-enabled` | `src/audio/AudioUIProvider.tsx:4` |
 | localStorage | `gdgoc:motion-enabled`（未設定時跟隨 OS） | `src/motion/MotionUIProvider.tsx:4` |
+| localStorage | `gdgoc:locale`（`zh-TW` / `en`；未設定時依瀏覽器語言） | `src/i18n/locales.ts` |
 
 ### 5.3 資料流
 
@@ -135,6 +137,7 @@ public/data/（部署後為 ${BASE_URL}data/）
 - 驗證：`src/data/content-loader.ts`（`parseGameStory`:24、`parseClubContent`:43、`parseQuestions`:57）、`src/hooks/useMonthlyCalendar.ts`（行事曆，缺必填欄位或類型不符的活動略過）。
 - 行事曆：只抓目前顯示的月份；檔案不存在的月份顯示「本月尚無公開活動。」，其他錯誤顯示「這個月份暫時無法載入」。
 - 沒有模組層快取；`retry()` 會真的重新請求。
+- 語言：`loadLocalizedJson(path, locale)`（`src/lib/content.ts`）在英文時讀 `public/data/en/<path>`，檔案不存在則改讀原始 zh-TW 檔。切換語言時 `useJsonResource` 先保留原本的內容直到新語言載入完成，遊戲不會重新掛載。
 - `useJsonResource` 的 `validate` 在 effect 依賴陣列中（`src/hooks/useJsonResource.ts:19`），呼叫端必須傳穩定參考（目前皆為模組層函式；CONTENT.md 有記載）。
 - 報名連結：`src/lib/event-registration.ts` 只允許 https 且非 tentative。
 - 內容維護方式見 `CONTENT.md`。
