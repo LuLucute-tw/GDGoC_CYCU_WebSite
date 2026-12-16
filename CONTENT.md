@@ -1,5 +1,18 @@
 # 社團內容維護
 
+## 內容放在哪裡
+
+網站執行時依序讀取兩個來源（`src/lib/content.ts`）：
+
+1. **內容主機 `https://static.gdg-cycu.org/data/<路徑>`**：正式內容。更新這裡的 JSON，訪客重新整理即可看到，不需要重新部署網站。
+2. **網站內建備援 `public/data/<路徑>`**：隨網站一起部署。內容主機無法連線、被瀏覽器擋下（CORS）、出錯，或還沒有該檔案（例如英文版 `en/…`）時使用。
+
+兩邊的路徑一樣，例如 `game/story.json` 對應 `https://static.gdg-cycu.org/data/game/story.json` 與 `public/data/game/story.json`。改內容時請兩邊同步，備援才不會過期。下面以 `public/data/` 說明欄位。
+
+> 網站與內容主機不同網域，內容主機必須回傳 `Access-Control-Allow-Origin`（允許網站的網域），瀏覽器才讀得到；否則網站會一直使用備援副本。
+
+## 檔案與欄位
+
 - `public/data/club.json`：介紹、展望、現任與上一屆幹部、活動、社課與社群連結。首頁載入時 Fetch 一次；請維持欄位名稱。`socialLinks` 的 `href` 必須是 https 網址，否則整份檔案驗證失敗、首頁顯示可重試的錯誤畫面。
 - `public/data/game/questions.json`：依 python / ai / godot / web 分組。每組至少一題、可新增任意數量；每題需有 `id`、`question`、`options`（至少 2 個）、`answer`、`correctText`、`wrongText`。id 在所有分組間不可重複，answer 為從 0 起算的選項索引。答對後逐題前進，全部模組完成才寫 Cookie。
 - `public/data/game/story.json`：遊戲載入時 Fetch，包含開場、任務說明、四幕對話、答對／答錯的劇情回應和每幕完成後的銜接；問題和答案仍由 questions.json 管理。每組全部答完才解鎖一份權限，最後取得虛擬管理員卡、返回現實，接原有 Linux 開機過場。
