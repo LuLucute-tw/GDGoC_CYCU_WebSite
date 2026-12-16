@@ -1,6 +1,6 @@
 /// <reference types="node" />
 /**
- * Boot transition class contract (refactor-risks.md R1).
+ * Boot transition class contract.
  *
  * boot-completion.css animates the boot by selecting classes that are rendered by
  * App.tsx, EndingScreen, Game, ClubSite, SiteHeader and ClubHero, and App.tsx

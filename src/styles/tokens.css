@@ -57,8 +57,7 @@
    so new rules should pick from this set:
      max-width: 430px | 600px | 720px | 900px | 1000px;  max-height: 600px
 
-   Near-duplicate values left untouched in Phase 1 (merging would change pixels;
-   see refactor-risks.md R7):
+   Near-duplicate values kept on purpose (merging them would change pixels):
      --muted #9da5c0  ≈ --site-muted #9ba6bd
      light blue: #7eb0ff, #a3c6ff, #9fc5ff, #a9c9ff
      near-black: #070a12, #080b16, #080c14, #080b13, #080808

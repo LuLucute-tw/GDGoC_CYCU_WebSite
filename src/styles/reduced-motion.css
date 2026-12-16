@@ -13,7 +13,7 @@
 
    Not here: the boot handoff's reduced mode in boot-completion.css
    (.app-shell[data-boot-motion] / .boot-completion--low-motion). It is part of
-   the boot sequence (refactor-risks.md R1) and stays with it.
+   the boot sequence and stays with it (see App.boot-contract.test.tsx).
    ========================================================= */
 
 /* 1. Global fallback (from style.css) */

@@ -3,3 +3,19 @@ dist/
 coverage/
 .vite/
 *.tsbuildinfo
+
+# Local environment
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# Internal refactor notes and verification captures (kept locally, not published)
+/architecture-map.md
+/dependency-map.md
+/refactor-plan.md
+/refactor-risks.md
+/docs/refactor-screenshots/
