@@ -6,6 +6,8 @@
 
 **中原大學開源軟體開發社 官方網站**
 
+🌐 **[www.gdg-cycu.org](https://www.gdg-cycu.org/)**
+
 [Instagram](https://www.instagram.com/gdg.on.campus_cycu/) ·
 [LinkedIn](https://www.linkedin.com/company/%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8%E9%96%8B%E6%BA%90%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%A4%BE-x-gdg-on-campus-cycu/) ·
 [GDG Community](https://gdg.community.dev/gdg-on-campus-chung-yuan-christian-university-taoyuan-taiwan/)
