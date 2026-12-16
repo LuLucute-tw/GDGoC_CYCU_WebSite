@@ -1,3 +1,0 @@
-Phase 3.2 extra check: rendered markup (jsdom) of 12 states — club/game pending, club/game error,
-club loaded, game opening/story/module/quiz/feedback/home, ending — is byte-identical to the
-pre-Phase-3 baseline (temporary snapshot test, not committed).

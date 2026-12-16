@@ -34,7 +34,7 @@ describe("CalendarSection", () => {
     expect(screen.getByText("2026")).toBeInTheDocument();
     expect(screen.getByText("9月")).toBeInTheDocument();
     expect(screen.getByText("14").closest(".calendar-day")).toHaveClass("is-today");
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/data/calendar/2026-09.json", expect.any(Object)));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("https://static.gdg-cycu.org/data/calendar/2026-09.json", expect.any(Object)));
   });
 
   it("fetches only the newly selected month file", async () => {
@@ -43,7 +43,7 @@ describe("CalendarSection", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "下一個月" }));
 
-    await waitFor(() => expect(fetchMock).toHaveBeenLastCalledWith("/data/calendar/2026-10.json", expect.any(Object)));
+    await waitFor(() => expect(fetchMock).toHaveBeenLastCalledWith("https://static.gdg-cycu.org/data/calendar/2026-10.json", expect.any(Object)));
     expect(screen.getByText("10月")).toBeInTheDocument();
   });
 
