@@ -2,7 +2,7 @@ import type { Locale } from "./locales";
 
 /**
  * UI text that lives in code. Content that club officers edit (club profile, members, courses,
- * game story, quiz, calendar) lives in public/data instead — see CONTENT.md.
+ * game story, quiz, calendar) lives on the content host (static.gdg-cycu.org/data) instead — see CONTENT.md.
  * Stylised English HUD labels (OPEN MODULE, PROJECT: UNKNOWN, MOTION ON …) are part of the design
  * and stay in English in every locale.
  */

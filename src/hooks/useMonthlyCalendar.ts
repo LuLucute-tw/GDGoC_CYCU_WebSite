@@ -17,7 +17,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : undefined);
 
 /**
- * public/data/calendar/YYYY-MM.json 的一筆 event → CalendarEvent。
+ * data/calendar/YYYY-MM.json 的一筆 event → CalendarEvent。
  * 必填 date (yyyy-mm-dd)、title、type；缺少或類型不符的活動會略過，其餘欄位選填。
  */
 export function toCalendarEvent(value: unknown): CalendarEvent | null {

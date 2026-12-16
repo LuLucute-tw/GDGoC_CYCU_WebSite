@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import story from "../../../../public/data/game/story.json";
-import bank from "../../../../public/data/game/questions.json";
-import club from "../../../../public/data/club.json";
+import story from "../../../test/fixtures/data/game/story.json";
+import bank from "../../../test/fixtures/data/game/questions.json";
+import club from "../../../test/fixtures/data/club.json";
 import { App } from "../../../app/App";
 import { AudioUIProvider } from "../../../audio/AudioUIProvider";
 import { Game } from "../components/Game";

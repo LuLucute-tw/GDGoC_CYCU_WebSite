@@ -8,7 +8,7 @@ interface Props {
   onRetry?: () => void;
 }
 
-/** Full-screen placeholder while public/data content loads, or a retryable error. */
+/** Full-screen placeholder while content JSON loads, or a retryable error. */
 export function ContentLoadingState({ label, message, onRetry }: Props) {
   const { messages } = useI18n();
   return <div className="content-loading" role="status"><span>{label}</span><h1>{message}</h1>{onRetry && <Button onClick={onRetry}>{messages.loading.retry}</Button>}</div>;

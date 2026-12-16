@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ClubSite } from "../components/ClubSite";
-import club from "../../../../public/data/club.json";
+import club from "../../../test/fixtures/data/club.json";
 
 /** club.json 回傳社團內容；行事曆月份檔回傳 404，視為當月無活動。 */
 const jsonFetch = (url: string) => Promise.resolve(url.endsWith("/data/club.json")

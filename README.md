@@ -30,7 +30,7 @@ npm run dev
 
 ## 內容維護
 
-社團介紹、幹部、遊戲劇情、題目與行事曆都是 JSON，正式內容放在 `static.gdg-cycu.org`，`public/data/` 為備援副本。
+社團介紹、幹部、遊戲劇情、題目與行事曆都是 JSON，放在內容主機 `static.gdg-cycu.org/data/`，更新後不需重新部署。
 格式與規則見 [CONTENT.md](CONTENT.md)。
 
 ## 部署

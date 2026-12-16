@@ -6,7 +6,7 @@ import { parseClubContent, parseGameStory, parseQuestions } from "../data/conten
 import { parseCalendarMonth } from "../hooks/useMonthlyCalendar";
 import { LOCALES, DEFAULT_LOCALE } from "./locales";
 
-const DATA = join(process.cwd(), "public/data");
+const DATA = join(process.cwd(), "src/test/fixtures/data");
 /** Fields that identify or drive behaviour (ids, answers, dates, links…) and must not change in a translation. */
 const INVARIANT = new Set(["id", "answer", "date", "type", "status", "index", "tag", "code", "href", "image", "label", "host", "year", "month"]);
 /** Officer names are proper names and stay as written; the club's own profile.name is translated. */

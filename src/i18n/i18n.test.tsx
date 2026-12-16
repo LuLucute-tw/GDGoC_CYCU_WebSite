@@ -9,9 +9,9 @@ import { ClubSite } from "../features/site/components/ClubSite";
 import { I18nProvider } from "./I18nProvider";
 import { browserLocale, LOCALE_PREFERENCE_KEY } from "./locales";
 
-const DATA = join(process.cwd(), "public/data");
+const DATA = join(process.cwd(), "src/test/fixtures/data");
 
-/** Serves public/data from disk; paths listed in `missing` answer 404 like a static host. */
+/** Serves the content fixtures from disk; paths listed in `missing` answer 404 like a static host. */
 function diskFetch(missing: readonly string[] = []) {
   return vi.fn((url: string) => {
     const path = url.slice(url.indexOf("/data/") + "/data/".length);

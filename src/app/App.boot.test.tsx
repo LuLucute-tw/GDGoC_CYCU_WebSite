@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import club from "../../public/data/club.json";
+import club from "../test/fixtures/data/club.json";
 import { HANDOFF_AT_MS, HANDOFF_DURATION_MS } from "../features/ending/boot-sequence";
 import { App } from "./App";
 

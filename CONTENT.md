@@ -2,21 +2,17 @@
 
 ## 內容放在哪裡
 
-網站執行時依序讀取兩個來源（`src/lib/content.ts`）：
+所有內容 JSON 都放在內容主機 **`https://static.gdg-cycu.org/data/`**，網站執行時直接讀取（`src/lib/content.ts`）。更新 JSON 後訪客重新整理即可看到，不需要重新部署網站。本 repository 不放內容副本；下文的 `data/…` 都是指內容主機上的路徑。
 
-1. **內容主機 `https://static.gdg-cycu.org/data/<路徑>`**：正式內容。更新這裡的 JSON，訪客重新整理即可看到，不需要重新部署網站。
-2. **網站內建備援 `public/data/<路徑>`**：隨網站一起部署。內容主機無法連線、被瀏覽器擋下（CORS）、出錯，或還沒有該檔案（例如英文版 `en/…`）時使用。
-
-兩邊的路徑一樣，例如 `game/story.json` 對應 `https://static.gdg-cycu.org/data/game/story.json` 與 `public/data/game/story.json`。改內容時請兩邊同步，備援才不會過期。下面以 `public/data/` 說明欄位。
-
-> 網站與內容主機不同網域，內容主機必須回傳 `Access-Control-Allow-Origin`（允許網站的網域），瀏覽器才讀得到；否則網站會一直使用備援副本。
+- 內容主機必須回傳 `Access-Control-Allow-Origin`（允許網站的網域，開發時也要允許 `http://localhost:5173`），瀏覽器才讀得到；否則首頁與遊戲會顯示可重試的載入失敗畫面。
+- `src/test/fixtures/data/` 是測試用的內容樣本，網站不會讀取；改了欄位格式時請一併更新，讓測試反映新格式。
 
 ## 檔案與欄位
 
-- `public/data/club.json`：介紹、展望、現任與上一屆幹部、活動、社課與社群連結。首頁載入時 Fetch 一次；請維持欄位名稱。`socialLinks` 的 `href` 必須是 https 網址，否則整份檔案驗證失敗、首頁顯示可重試的錯誤畫面。
-- `public/data/game/questions.json`：依 python / ai / godot / web 分組。每組至少一題、可新增任意數量；每題需有 `id`、`question`、`options`（至少 2 個）、`answer`、`correctText`、`wrongText`。id 在所有分組間不可重複，answer 為從 0 起算的選項索引。答對後逐題前進，全部模組完成才寫 Cookie。
-- `public/data/game/story.json`：遊戲載入時 Fetch，包含開場、任務說明、四幕對話、答對／答錯的劇情回應和每幕完成後的銜接；問題和答案仍由 questions.json 管理。每組全部答完才解鎖一份權限，最後取得虛擬管理員卡、返回現實，接原有 Linux 開機過場。
-- `public/data/calendar/YYYY-MM.json`：只 Fetch 目前選擇月份；沒有檔案的月份顯示為沒有活動（不是錯誤）。每個活動必填 `date`（YYYY-MM-DD，且須落在該檔案的月份）、`title`、`type`（meeting / activity / course / project / holiday），缺少或不符的活動會被略過；尚未確定的時間不要填成正式開始時間。
+- `data/club.json`：介紹、展望、現任與上一屆幹部、活動、社課與社群連結。首頁載入時 Fetch 一次；請維持欄位名稱。`socialLinks` 的 `href` 必須是 https 網址，否則整份檔案驗證失敗、首頁顯示可重試的錯誤畫面。
+- `data/game/questions.json`：依 python / ai / godot / web 分組。每組至少一題、可新增任意數量；每題需有 `id`、`question`、`options`（至少 2 個）、`answer`、`correctText`、`wrongText`。id 在所有分組間不可重複，answer 為從 0 起算的選項索引。答對後逐題前進，全部模組完成才寫 Cookie。
+- `data/game/story.json`：遊戲載入時 Fetch，包含開場、任務說明、四幕對話、答對／答錯的劇情回應和每幕完成後的銜接；問題和答案仍由 questions.json 管理。每組全部答完才解鎖一份權限，最後取得虛擬管理員卡、返回現實，接原有 Linux 開機過場。
+- `data/calendar/YYYY-MM.json`：只 Fetch 目前選擇月份；沒有檔案的月份顯示為沒有活動（不是錯誤）。每個活動必填 `date`（YYYY-MM-DD，且須落在該檔案的月份）、`title`、`type`（meeting / activity / course / project / holiday），缺少或不符的活動會被略過；尚未確定的時間不要填成正式開始時間。
 - 每月 `notice` 說明規劃狀態；每個活動可填 `host`、`status`（planned / tentative / confirmed）。最新學期為 2026-09 至 2027-01，仍待教學組確認；未提供的正式報名連結不預先填寫。
 - Bevy 報名開放後，在活動填入 `registrationUrl`（完整 HTTPS 網址；非 https 不會產生連結）。日期框與清單會自動出現活動連結；同日有多場時分別顯示。tentative 活動不提供報名跳轉，確認後請更新狀態。
 - `club.json` 的 `activityRecap` 管理活動回顧照片及圖說。目前使用 2025 LINE 參訪合照；這張照片不代表本學期 Google 參訪。
@@ -24,8 +20,8 @@
 
 ## 英文版內容（i18n）
 
-- 英文翻譯放在 `public/data/en/`，檔名與路徑與原始檔相同（例如 `public/data/en/calendar/2026-12.json`）。中文原始檔仍是主要內容。
-- **修改中文內容時，請同步修改對應的英文檔。** 英文檔只翻譯文字欄位；`id`、`answer`、`date`、`type`、`status`、`index`、`tag`、`code`、`href`、`image`、`label`、`host`、幹部 `name` 等欄位必須和中文檔完全相同，陣列項目數與順序也要一致（`src/i18n/content-parity.test.ts` 會檢查，`npm test` 不一致即失敗）。
+- 英文翻譯放在 `data/en/`，檔名與路徑與原始檔相同（例如 `data/en/calendar/2026-12.json`）。中文原始檔仍是主要內容。
+- **修改中文內容時，請同步修改對應的英文檔。** 英文檔只翻譯文字欄位；`id`、`answer`、`date`、`type`、`status`、`index`、`tag`、`code`、`href`、`image`、`label`、`host`、幹部 `name` 等欄位必須和中文檔完全相同，陣列項目數與順序也要一致（`src/i18n/content-parity.test.ts` 以測試樣本檢查這些規則）。
 - 新增月份行事曆時若還沒有英文版，英文頁面會改讀中文檔，不會顯示成「沒有活動」；補上英文檔後即改用英文。
 - 程式內的介面文字（導覽、按鈕、Section 標題等）在 `src/i18n/messages.ts`，兩種語言並列。
 - 英文翻譯由 Claude 草擬，人名採拼音（遊戲角色：程士袁 Cheng Shi-Yuan、柯季仁 Ke Ji-Ren）；正式公開前建議請社員校對。
